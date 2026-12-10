@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>ORRERY // GLOBE_01</title>
+<meta name="theme-color" content="#0a0a0a">
+<style>
+  :root {
+    --bg: #0a0a0a; --fg: #e9e5da; --dim: #6b6a64; --line: #2a2a28; --accent: #ff4f1a;
+    --mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", "IBM Plex Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  body.invert { --bg: #e9e5da; --fg: #0a0a0a; --dim: #8a877d; --line: #c9c5b9; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: var(--bg); color: var(--fg); overflow: hidden; }
+  body { font: 11px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .04em;
+         -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; display: block; }
+  canvas.dragging { cursor: grabbing; }
+  .hud { position: fixed; pointer-events: none; padding: 14px 16px; }
+  .tl { top: 0; left: 0; padding-top: max(14px, env(safe-area-inset-top)); }
+  .tr { top: 0; right: 0; text-align: right; padding-top: max(14px, env(safe-area-inset-top)); }
+  .bl { bottom: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: flex-end;
+        gap: 12px; flex-wrap: wrap; padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+  .title { font-weight: 700; font-size: 13px; }
+  .title b { background: var(--fg); color: var(--bg); padding: 0 4px; margin-right: 6px; }
+  .dim { color: var(--dim); }
+  .acc { color: var(--accent); }
+  .row { white-space: pre; }
+  .controls { display: flex; gap: 0; pointer-events: auto; flex-wrap: wrap; }
+  button { font: inherit; text-transform: inherit; letter-spacing: inherit; color: var(--fg); background: var(--bg);
+           border: 1px solid var(--fg); margin-left: -1px; padding: 6px 10px; cursor: pointer; border-radius: 0; }
+  button:first-child { margin-left: 0; }
+  button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+  button:active { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .probe { min-height: 1.4em; }
+  .hud .row, .hud .title { width: fit-content; background: var(--bg); padding: 0 3px; }
+  .tr .row { margin-left: auto; }
+  .probe:empty { background: none; }
+  .loading { position: fixed; inset: 0; display: grid; place-items: center; pointer-events: none; color: var(--dim); }
+  @media (max-width: 560px) {
+    body { font-size: 10px; }
+    .tr .hide-sm { display: none; }
+    button { padding: 8px 9px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div class="hud tl">
+  <div class="title"><b>■</b>ORRERY // GLOBE_01</div>
+  <div class="dim row">EARTH . NE 1:50M . TERRARIUM DEM</div>
+  <div class="dim row" id="grid">GRID --×--</div>
+</div>
+
+<div class="hud tr">
+  <div class="row" id="lon">LON ---</div>
+  <div class="row" id="lat">LAT ---</div>
+  <div class="row" id="zoom">ZOOM 1.00X</div>
+  <div class="row dim" id="scale">1 CELL ≈ -- KM</div>
+  <div class="row dim hide-sm" id="fps">FPS --</div>
+</div>
+
+
+<div class="hud bl">
+  <div>
+    <div class="row probe acc" id="probe"></div>
+    <div class="row dim">DRAG/SCROLL ROTATE . PINCH/±  ZOOM . DBL-TAP FLY TO . [M] MODE [T] TOPO</div>
+  </div>
+  <div class="controls">
+    <button data-mode="block" aria-pressed="true">░▒▓█</button>
+    <button data-mode="ascii" aria-pressed="false">.:+#@</button>
+    <button data-mode="bit" aria-pressed="false">0/1</button>
+    <button id="topo" aria-pressed="true">TOPO</button>
+    <button id="zin">+</button>
+    <button id="zout">−</button>
+    <button id="spin" aria-pressed="true">SPIN</button>
+    <button id="inv" aria-pressed="false">INV</button>
+  </div>
+</div>
+<div class="loading" id="loading">LOADING LAND MASK_</div>
+
+<script>
+(() => {
+  // ---------- rasters ----------
+  // land.png: 4096×2048 equirect land mask. elev.png: 2048×1024, R = elevation code
+  // (128 = sea level, sqrt-scaled to +8000 m / -11000 m), G = hillshade (flat ≈ 158).
+  function loadPixels(src) {
+    return new Promise((res, rej) => {
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement("canvas"); c.width = img.width; c.height = img.height;
+        const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(img, 0, 0);
+        res({ w: img.width, h: img.height, px: g.getImageData(0, 0, img.width, img.height).data });
+      };
+      img.onerror = rej; img.src = src;
+    });
+  }
+  // mip chain of single-channel Uint8 maps (2×2 box average) so zoomed-out views don't alias
+  function mips(base, w, h, minW = 128) {
+    const out = [{ d: base, w, h }];
+    while (w > minW) {
+      const pw = w, src = out[out.length - 1].d; w >>= 1; h >>= 1;
+      const d = new Uint8Array(w * h);
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const k = 2 * y * pw + 2 * x;
+        d[y * w + x] = (src[k] + src[k + 1] + src[k + pw] + src[k + pw + 1] + 2) >> 2;
+      }
+      out.push({ d, w, h });
+    }
+    return out;
+  }
+  const channel = (img, ch) => { const n = img.w * img.h, d = new Uint8Array(n); for (let i = 0; i < n; i++) d[i] = img.px[i * 4 + ch]; return d; };
+  function sample(chain, lvl, lon, lat) {
+    const m = chain[Math.min(lvl, chain.length - 1)];
+    let u = Math.floor((lon + Math.PI) / (2 * Math.PI) * m.w) % m.w; if (u < 0) u += m.w;
+    let v = Math.floor((Math.PI / 2 - lat) / Math.PI * m.h); if (v < 0) v = 0; else if (v >= m.h) v = m.h - 1;
+    return m.d[v * m.w + u];
+  }
+  const levelFor = (chain, cellAng) => chain ? Math.max(0, Math.floor(Math.log2(cellAng * chain[0].w / (2 * Math.PI) * 0.8))) : 0;
+  const codeToM = c => c >= 128 ? ((c - 128) / 127) ** 2 * 8000 : -(((127 - c) / 127) ** 2) * 11000;
+
+  let LAND = null, ELEV = null, HS = null;
+
+  // ---------- character sets ----------
+  const MODES = {
+    block: { land: " .:░▒▓█", ocean: "  ·", grat: "·", node: "+", halo: "░", star: ".*" },
+    ascii: { land: " .:-=+*#%@", ocean: "  .", grat: ".", node: "+", halo: ".", star: ".+" },
+    bit:   { land: " .01", ocean: "  .", grat: ".", node: "+", halo: ".", star: ".:" },
+  };
+  let mode = "block", topo = true;
+  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => (v + 0.5) / 16);
+
+  // ---------- canvas / grid ----------
+  const cv = document.getElementById("c");
+  const ctx = cv.getContext("2d", { alpha: false });
+  const FONT = getComputedStyle(document.documentElement).getPropertyValue("--mono");
+  let W, H, dpr, fs, cw, chh, cols, rows, atlas, glyphIndex, colors;
+  let cells, shade, lonA, latA, ev, hsA, band;
+
+  function mix(a, b, t) {
+    const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+    const [x, y] = [p(a), p(b)];
+    return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join("");
+  }
+  function readColors() {
+    const s = getComputedStyle(document.body);
+    const g = n => s.getPropertyValue(n).trim();
+    colors = { bg: g("--bg"), fg: g("--fg"), dim: g("--dim"), line: g("--line"), acc: g("--accent") };
+    // soft tints for topo contours: blends toward the background so relief reads as a shade, not an edge
+    colors.grayMajor = mix(colors.fg, colors.bg, 0.45);
+    colors.grayMinor = mix(colors.fg, colors.bg, 0.22);
+  }
+
+  function buildAtlas() {
+    const chars = new Set(["◆"]);
+    for (const m of Object.values(MODES)) for (const k in m) for (const c of m[k]) chars.add(c);
+    const palette = [colors.fg, colors.dim, colors.line, colors.acc, colors.grayMajor, colors.grayMinor];
+    const list = [...chars];
+    const gw = Math.ceil(cw * dpr), gh = Math.ceil(chh * dpr);
+    atlas = document.createElement("canvas");
+    atlas.width = gw * list.length; atlas.height = gh * palette.length;
+    const a = atlas.getContext("2d");
+    a.font = `${fs * dpr}px ${FONT}`; a.textAlign = "center"; a.textBaseline = "middle";
+    glyphIndex = {};
+    list.forEach((c, i) => {
+      glyphIndex[c] = i;
+      palette.forEach((col, j) => {
+        a.save(); a.beginPath(); a.rect(i * gw, j * gh, gw, gh); a.clip();
+        a.fillStyle = col; a.fillText(c, i * gw + gw / 2, j * gh + gh / 2 + dpr * 0.5);
+        a.restore();
+      });
+    });
+    atlas.gw = gw; atlas.gh = gh;
+  }
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    fs = W < 560 ? 9 : W < 1100 ? 11 : 12;
+    ctx.font = `${fs}px ${FONT}`;
+    cw = Math.max(4, ctx.measureText("M").width);
+    chh = fs * 1.05;
+    cols = Math.ceil(W / cw); rows = Math.ceil(H / chh);
+    readColors(); buildAtlas();
+    const n = cols * rows;
+    cells = new Int8Array(n); shade = new Float32Array(n); lonA = new Float32Array(n); latA = new Float32Array(n);
+    ev = new Uint8Array(n); hsA = new Uint8Array(n); band = new Int16Array(n);
+    document.getElementById("grid").textContent = `GRID ${cols}×${rows} . ${n} CELLS`;
+  }
+
+  // ---------- view state ----------
+  const ZMIN = 0.5, ZMAX = 40;
+  let yaw = 1.75, pitch = 0.38, zoom = 1, vyaw = 0, vpitch = 0;
+  let spin = true, lastInput = -1e9, fly = null;
+  const T_EMPTY = 0, T_OCEAN = 1, T_LAND = 2, T_HALO = 3;
+  const radius = () => Math.min(W, H) * (W < 560 ? 0.44 : 0.38) * zoom;
+  const center = () => [W / 2, H / 2 + (W < 560 ? -10 : 0)];
+
+  // view = Rx(pitch)·Ry(yaw)·globe  →  globe = Ry(-yaw)·Rx(-pitch)·view
+  function toGeo(x, y, z, out) {
+    const cp = Math.cos(-pitch), sp = Math.sin(-pitch), cy = Math.cos(-yaw), sy = Math.sin(-yaw);
+    const y1 = y * cp - z * sp, z1 = y * sp + z * cp;
+    const x2 = x * cy + z1 * sy, z2 = -x * sy + z1 * cy;
+    out[0] = Math.atan2(x2, z2); out[1] = Math.asin(Math.max(-1, Math.min(1, y1)));
+    return out;
+  }
+
+  const L = (() => { const v = [-0.38, 0.42, 0.82], n = Math.hypot(...v); return v.map(c => c / n); })();
+  const geo = [0, 0];
+  const GRAT_STEPS = [0.25, 0.5, 1, 2, 5, 10, 15, 30].map(d => d * Math.PI / 180);
+  const CONTOURS = [250, 500, 1000];
+  const MAJOR = 2000;
+  function hash(a, b) { let h = (a * 374761393 + b * 668265263) | 0; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
+
+  function frame(t) {
+    const [cx, cy] = center(), R = radius();
+    const cellAng = cw / R;
+    const gratStep = GRAT_STEPS.find(s => s * R / cw >= 10) || GRAT_STEPS[GRAT_STEPS.length - 1];
+    const gratTol = 0.5 * chh / R;
+    // elevation is sampled one mip level softer than the cell size so relief doesn't shimmer while spinning
+    const lvlLand = levelFor(LAND, cellAng), lvlElev = levelFor(ELEV, cellAng) + 1;
+    const useTopo = topo && ELEV;
+    // contour interval: aim for ~1 line per few cells of relief at this zoom
+    const kmPerCell = cellAng * 6371;
+    const cInt = CONTOURS.find(c => c >= kmPerCell * 25) || 1000;
+    const m = MODES[mode];
+
+    // pass 1: classify + shade
+    for (let r = 0; r < rows; r++) {
+      const y = -((r + 0.5) * chh - cy) / R;
+      for (let c = 0; c < cols; c++) {
+        const i = r * cols + c;
+        const x = ((c + 0.5) * cw - cx) / R;
+        const d2 = x * x + y * y;
+        if (d2 >= 1) { cells[i] = d2 < 1 + 0.09 / Math.min(zoom, 3) ? T_HALO : T_EMPTY; shade[i] = d2; continue; }
+        const z = Math.sqrt(1 - d2);
+        toGeo(x, y, z, geo);
+        const lon = geo[0], lat = geo[1];
+        lonA[i] = lon; latA[i] = lat;
+        const lam = Math.max(0, x * L[0] + y * L[1] + z * L[2]);
+        const rim = Math.pow(1 - z, 3);
+        let s = Math.min(1, lam * 0.95 + rim * 0.25);
+        const land = sample(LAND, lvlLand, lon, lat) >= 128;
+        if (ELEV) {
+          const e = sample(ELEV, lvlElev, lon, lat); ev[i] = e;
+          const h = sample(HS, lvlElev, lon, lat); hsA[i] = h;
+          if (useTopo) {
+            // gentle relief: hillshade nudges brightness ±~15% instead of driving it
+            if (land) s = Math.min(1, s * (0.85 + 0.15 * Math.min(1.6, h / 158)));
+            const mtr = codeToM(e);
+            band[i] = land ? Math.floor(mtr / cInt) * 4 + (Math.floor(mtr / MAJOR) & 3) : Math.floor(mtr / 2000) * 4;
+          }
+        }
+        shade[i] = s;
+        cells[i] = land ? T_LAND : T_OCEAN;
+      }
+    }
+
+    // pass 2: draw
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = colors.bg; ctx.fillRect(0, 0, cv.width, cv.height);
+    const gw = atlas.gw, gh = atlas.gh, pw = cw * dpr, ph = chh * dpr;
+    const put = (ch, colRow, c, r) => {
+      const gi = glyphIndex[ch]; if (gi === undefined || ch === " ") return;
+      ctx.drawImage(atlas, gi * gw, colRow * gh, gw, gh, Math.round(c * pw), Math.round(r * ph), gw, gh);
+    };
+    const C_FG = 0, C_DIM = 1, C_LINE = 2, C_ACC = 3, C_GRAY_MAJOR = 4, C_GRAY_MINOR = 5;
+    const starShift = Math.floor(yaw * 18);
+    const isOcean = j => cells[j] === T_OCEAN;
+    // contour: 0 = none, 1 = minor, 2 = major (crosses a multiple of MAJOR metres).
+    // Only the right/down neighbours are checked so lines stay one cell thick.
+    const contour = (i, c, r) => {
+      let k = 0;
+      for (const j of [c < cols - 1 ? i + 1 : -1, r < rows - 1 ? i + cols : -1]) {
+        if (j < 0 || cells[j] !== cells[i] || band[j] >> 2 === band[i] >> 2) continue;
+        k = Math.max(k, (band[j] & 3) !== (band[i] & 3) ? 2 : 1);
+      }
+      return k;
+    };
+
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const i = r * cols + c, type = cells[i];
+        const bay = BAYER[(r & 3) * 4 + (c & 3)];
+        if (type === T_EMPTY) {
+          const h = hash(c + starShift, r);
+          if (h < 0.006) put(m.star[h < 0.0015 ? 1 : 0], (t * 0.001 + h * 900) % 3 < 0.25 ? C_FG : C_LINE, c, r);
+          continue;
+        }
+        if (type === T_HALO) {
+          const k = 1 - (shade[i] - 1) / (0.09 / Math.min(zoom, 3));
+          if (k * 0.7 > bay) put(m.halo, C_LINE, c, r);
+          continue;
+        }
+        const s = shade[i];
+        if (type === T_LAND) {
+          const coast = (c > 0 && isOcean(i - 1)) || (c < cols - 1 && isOcean(i + 1)) ||
+                        (r > 0 && isOcean(i - cols)) || (r < rows - 1 && isOcean(i + cols));
+          const ramp = m.land, n = ramp.length - 1;
+          const f = (0.2 + 0.8 * s) * n; let k = Math.floor(f);
+          if (f - k > bay) k++; if (k > n) k = n; if (k < 2) k = 2;
+          const dark = s < 0.08;
+          if (coast) { put(ramp[Math.max(k, Math.min(n, 3))], dark ? C_DIM : C_ACC, c, r); continue; }
+          const ct = useTopo && band[i] >= 0 ? contour(i, c, r) : 0;
+          // contours keep the cell's own glyph and only shift colour, so they read as a tint, not a cut
+          if (ct === 2 && !dark) { put(ramp[k], C_GRAY_MAJOR, c, r); continue; }
+          if (ct === 1 && !dark && zoom >= 3) { put(ramp[k], C_GRAY_MINOR, c, r); continue; }
+          put(ramp[k], dark ? C_DIM : C_FG, c, r);
+        } else {
+          const lon = lonA[i], lat = latA[i];
+          const dLat = Math.abs(lat / gratStep - Math.round(lat / gratStep)) * gratStep;
+          const dLon = Math.abs(lon / gratStep - Math.round(lon / gratStep)) * gratStep * Math.cos(lat);
+          const onLat = dLat < gratTol, onLon = dLon < gratTol;
+          if (onLat && onLon) { put(m.node, C_DIM, c, r); continue; }
+          if ((onLat || onLon) && (c + r) % 2 === 0) { put(m.grat, C_LINE, c, r); continue; }
+          let f = s * 0.9;
+          if (useTopo) {
+            const shallow = ev[i] / 127; // 1 at the shoreline → 0 in the trenches
+            f *= 0.35 + 0.9 * shallow * shallow;
+            if (contour(i, c, r)) { put(m.grat, C_DIM, c, r); continue; }
+          }
+          const ramp = m.ocean, n = ramp.length - 1;
+          f *= n; let k = Math.floor(f); if (f - k > bay) k++; if (k > n) k = n;
+          put(ramp[k], C_LINE, c, r);
+        }
+      }
+    }
+
+    if (probe.active && probe.c >= 0) put("◆", C_ACC, probe.c, probe.r);
+  }
+
+  // ---------- interaction ----------
+  const pointers = new Map();
+  let pinchDist = 0, lastTap = null;
+  const probe = { active: false, c: -1, r: -1, x: 0, y: 0 };
+  const clampP = p => Math.max(-1.45, Math.min(1.45, p));
+  const setZoom = z => { zoom = Math.max(ZMIN, Math.min(ZMAX, z)); };
+  const touch = () => { lastInput = performance.now(); fly = null; };
+
+  function geoAt(px, py) {
+    const [cx, cy] = center(), R = radius();
+    const x = (px - cx) / R, y = -(py - cy) / R, d2 = x * x + y * y;
+    if (d2 >= 1) return null;
+    return toGeo(x, y, Math.sqrt(1 - d2), [0, 0]);
+  }
+  function flyTo(px, py, zf) {
+    const g = geoAt(px, py); if (!g) return;
+    let ty = -g[0];
+    ty += Math.round((yaw - ty) / (2 * Math.PI)) * 2 * Math.PI;
+    fly = { y0: yaw, p0: pitch, z0: zoom, y1: ty, p1: clampP(g[1]), z1: Math.max(ZMIN, Math.min(ZMAX, zoom * zf)), t0: performance.now(), dur: 750 };
+    vyaw = vpitch = 0; lastInput = performance.now() + 750;
+  }
+
+  cv.addEventListener("pointerdown", e => {
+    cv.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, t: performance.now(), sx: e.clientX, sy: e.clientY, t0: performance.now() });
+    cv.classList.add("dragging"); vyaw = vpitch = 0; touch();
+    if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinchDist = Math.hypot(a.x - b.x, a.y - b.y); }
+  });
+  cv.addEventListener("pointermove", e => {
+    probe.x = e.clientX; probe.y = e.clientY; probe.active = true;
+    const p = pointers.get(e.pointerId); if (!p) return;
+    const now = performance.now(), dt = Math.max(1, now - p.t);
+    if (pointers.size === 2) {
+      p.x = e.clientX; p.y = e.clientY; p.t = now;
+      const [a, b] = [...pointers.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (pinchDist > 0) setZoom(zoom * d / pinchDist); pinchDist = d; touch(); return;
+    }
+    const R = radius();
+    const dx = (e.clientX - p.x) / R, dy = (e.clientY - p.y) / R;
+    yaw += dx; pitch = clampP(pitch + dy);
+    vyaw = dx / dt * 16; vpitch = dy / dt * 16;
+    p.x = e.clientX; p.y = e.clientY; p.t = now; touch();
+  });
+  const end = e => {
+    const p = pointers.get(e.pointerId);
+    const wasMulti = pointers.size > 1;
+    pointers.delete(e.pointerId);
+    if (pointers.size < 2) pinchDist = 0;
+    if (!pointers.size) cv.classList.remove("dragging");
+    if (p && performance.now() - p.t > 80) { vyaw = vpitch = 0; }
+    const tap = p && !wasMulti && Math.hypot(e.clientX - p.sx, e.clientY - p.sy) < 8 && performance.now() - p.t0 < 300;
+    if (tap && e.pointerType !== "mouse") {
+      const now = performance.now();
+      if (lastTap && now - lastTap.t < 320 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 30) {
+        flyTo(e.clientX, e.clientY, 2); lastTap = null;
+      } else lastTap = { t: now, x: e.clientX, y: e.clientY };
+      probe.x = e.clientX; probe.y = e.clientY; probe.active = true;
+    } else if (e.pointerType !== "mouse") probe.active = false;
+    lastInput = Math.max(lastInput, performance.now());
+  };
+  cv.addEventListener("pointerup", end);
+  cv.addEventListener("pointercancel", end);
+  cv.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") probe.active = false; });
+  cv.addEventListener("dblclick", e => flyTo(e.clientX, e.clientY, e.shiftKey ? 0.5 : 2));
+  cv.addEventListener("wheel", e => {
+    e.preventDefault(); touch();
+    if (e.ctrlKey) { setZoom(zoom * Math.exp(-e.deltaY * 0.01)); return; }
+    const k = e.deltaMode === 1 ? 16 : 1;
+    vyaw += -(e.deltaY + e.deltaX) * k * 0.00035 / zoom;
+    vpitch = 0;
+  }, { passive: false });
+
+  document.getElementById("zin").onclick = () => { setZoom(zoom * 1.5); touch(); };
+  document.getElementById("zout").onclick = () => { setZoom(zoom / 1.5); touch(); };
+  const spinBtn = document.getElementById("spin");
+  spinBtn.onclick = () => { spin = !spin; spinBtn.setAttribute("aria-pressed", spin); };
+  const topoBtn = document.getElementById("topo");
+  topoBtn.onclick = () => { topo = !topo; topoBtn.setAttribute("aria-pressed", topo); };
+  const invBtn = document.getElementById("inv");
+  invBtn.onclick = () => {
+    const on = document.body.classList.toggle("invert"); invBtn.setAttribute("aria-pressed", on);
+    document.querySelector('meta[name=theme-color]').content = on ? "#e9e5da" : "#0a0a0a";
+    readColors(); buildAtlas();
+  };
+  const modeBtns = [...document.querySelectorAll("[data-mode]")];
+  const setMode = md => { mode = md; modeBtns.forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === md)); };
+  modeBtns.forEach(b => b.onclick = () => setMode(b.dataset.mode));
+  addEventListener("keydown", e => {
+    const keys = Object.keys(MODES);
+    if (e.key === "m" || e.key === "M") setMode(keys[(keys.indexOf(mode) + 1) % keys.length]);
+    if (e.key === "t" || e.key === "T") topoBtn.onclick();
+    if (e.key === "+" || e.key === "=") setZoom(zoom * 1.5);
+    if (e.key === "-") setZoom(zoom / 1.5);
+    if (e.key === " ") spinBtn.onclick();
+    if (e.key === "i" || e.key === "I") invBtn.onclick();
+    if (e.key === "ArrowLeft") vyaw -= 0.04 / zoom; if (e.key === "ArrowRight") vyaw += 0.04 / zoom;
+    if (e.key === "ArrowUp") vpitch -= 0.03 / zoom; if (e.key === "ArrowDown") vpitch += 0.03 / zoom;
+    touch();
+  });
+  addEventListener("resize", resize);
+
+  // ---------- HUD ----------
+  const $ = id => document.getElementById(id);
+  const fmt = (rad, pos, neg) => { const d = rad * 180 / Math.PI; return `${Math.abs(d).toFixed(2).padStart(6, "0")}°${d >= 0 ? pos : neg}`; };
+  let hudT = 0, hashT = 0, frames = 0, fpsT = performance.now();
+  function hud(now) {
+    frames++;
+    if (now - fpsT > 500) { $("fps").textContent = `FPS ${Math.round(frames * 1000 / (now - fpsT))}`; frames = 0; fpsT = now; }
+    if (now - hudT < 80) return; hudT = now;
+    toGeo(0, 0, 1, geo);
+    $("lon").textContent = `CTR LON ${fmt(geo[0], "E", "W")}`;
+    $("lat").textContent = `CTR LAT ${fmt(geo[1], "N", "S")}`;
+    $("zoom").textContent = `ZOOM ${zoom.toFixed(2)}X`;
+    if (now - lastInput < 1200 && now - hashT > 400) {  // shareable view: #lat,lon,zoom
+      hashT = now;
+      history.replaceState(null, "", `#${(geo[1] * 180 / Math.PI).toFixed(2)},${(geo[0] * 180 / Math.PI).toFixed(2)},${zoom.toFixed(2)}`);
+    }
+    const km = cw / radius() * 6371;
+    $("scale").textContent = `1 CELL ≈ ${km >= 10 ? Math.round(km) : km.toFixed(1)} KM`;
+    let txt = "";
+    if (probe.active) {
+      const c = Math.floor(probe.x / cw), r = Math.floor(probe.y / chh), i = r * cols + c;
+      if (c >= 0 && c < cols && r >= 0 && r < rows && (cells[i] === T_LAND || cells[i] === T_OCEAN)) {
+        probe.c = c; probe.r = r;
+        const land = cells[i] === T_LAND;
+        let elev = "";
+        if (ELEV) {
+          const mtr = Math.round(codeToM(sample(ELEV, 0, lonA[i], latA[i])) / 10) * 10;
+          elev = ` . ${mtr >= 0 ? "+" : "−"}${Math.abs(mtr).toLocaleString("en-US")} M`;
+        }
+        txt = `◆ ${fmt(latA[i], "N", "S")} ${fmt(lonA[i], "E", "W")} // ${land ? "LAND" : "WATER"}${elev}`;
+      } else probe.c = -1;
+    }
+    $("probe").textContent = txt;
+  }
+
+  // ---------- loop ----------
+  const ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  let prev = performance.now();
+  function loop(now) {
+    const dt = Math.min(64, now - prev) / 16.67; prev = now;
+    if (fly) {
+      const k = Math.min(1, (now - fly.t0) / fly.dur), e = ease(k);
+      yaw = fly.y0 + (fly.y1 - fly.y0) * e; pitch = fly.p0 + (fly.p1 - fly.p0) * e;
+      zoom = Math.exp(Math.log(fly.z0) + (Math.log(fly.z1) - Math.log(fly.z0)) * e);
+      if (k >= 1) fly = null;
+    } else if (!pointers.size) {
+      yaw += vyaw * dt; pitch = clampP(pitch + vpitch * dt);
+      const fr = Math.pow(0.92, dt); vyaw *= fr; vpitch *= fr;
+      // resume auto-spin ~2 s after the last interaction (1.5 s idle + 0.5 s ease-in)
+      const idle = now - lastInput;
+      if (spin && idle > 1500) yaw += 0.0025 / Math.sqrt(zoom) * dt * Math.min(1, (idle - 1500) / 500);
+    }
+    frame(now); hud(now);
+    requestAnimationFrame(loop);
+  }
+
+  const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  fontsReady.then(() => loadPixels("land.png")).then(img => {
+    LAND = mips(channel(img, 0), img.w, img.h);
+    $("loading").remove();
+    const h = location.hash.slice(1).split(",").map(Number);
+    if (h.length >= 2 && h.every(Number.isFinite)) {
+      pitch = clampP(h[0] * Math.PI / 180); yaw = -h[1] * Math.PI / 180; if (h[2]) setZoom(h[2]);
+      lastInput = performance.now() + 3000;
+    }
+    resize(); requestAnimationFrame(loop);
+    return loadPixels("elev.png");
+  }).then(img => {
+    ELEV = mips(channel(img, 0), img.w, img.h);
+    HS = mips(channel(img, 1), img.w, img.h);
+  }).catch(err => { $("loading").textContent = "LOAD FAILED: " + err; console.error(err); });
+})();
+</script>
+</body>
+</html>

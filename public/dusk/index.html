@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dusk — Dim your monitor after sunset</title>
+<meta name="description" content="A tiny macOS menu bar app that dims your external monitor's real backlight after sunset. Free download.">
+<link rel="icon" href="/dusk/icon.png">
+<link rel="stylesheet" href="/assets/css/mac-app.css">
+</head>
+<body style="--accent: #f08a5d; --bg-top: #2a1a24;">
+<main>
+  <nav><a href="/">&larr; slooops.com</a></nav>
+
+  <div class="app-head">
+    <img src="/dusk/icon.png" alt="">
+    <div>
+      <h1>Dusk</h1>
+      <p class="eyebrow">Mac menu bar app · Free</p>
+    </div>
+  </div>
+
+  <p class="lede">Your Mac dims its own screen at night, but your external monitor stays blinding.
+  Dusk turns down the monitor's actual backlight after sunset and brings it back up at sunrise.</p>
+
+  <div class="download">
+    <a href="/dusk/Dusk.zip" download>Download for Mac</a>
+    <span>Version 1.0 · Apple Silicon · macOS 13 or later</span>
+  </div>
+
+  <h2>What it does</h2>
+  <ul>
+    <li>One brightness by day, another after dark, timed to your local sunrise and sunset.</li>
+    <li>Changes the monitor's own brightness over DDC/CI, not a dark overlay.</li>
+    <li>A slider in the menu bar for adjusting by hand.</li>
+    <li>Sets brightness again after sleep and when you plug a display in.</li>
+  </ul>
+
+  <h2>Install</h2>
+  <ol>
+    <li>Dusk talks to your monitor through <a href="https://github.com/waydabber/m1ddc" target="_blank">m1ddc</a>.
+      Install it with Homebrew: <code>brew install m1ddc</code></li>
+    <li>Unzip the download and drag <strong>Dusk</strong> into Applications.</li>
+    <li>Open it and allow location access so it can work out sunset. Without it, Dusk assumes 7 AM and 7 PM.</li>
+  </ol>
+
+  <h2>Won't work with</h2>
+  <ul>
+    <li>Intel Macs.</li>
+    <li>Apple Studio Display, Pro Display XDR and LG UltraFine. Use your Mac's brightness keys for those.</li>
+    <li>DisplayLink docks and some USB-C hubs, which don't pass DDC through.</li>
+    <li>Monitors with DDC/CI turned off in their on-screen menu.</li>
+  </ul>
+
+  <div class="links">
+    <a href="https://github.com/slooops/Dusk" target="_blank">Source on GitHub</a>
+  </div>
+</main>
+</body>
+</html>
