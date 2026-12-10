@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Dough — Security Policy</title>
+<link rel="stylesheet" href="/daily-dough/daily-dough.css">
+</head>
+<body>
+<main>
+  <nav><a href="/daily-dough/">&larr; Daily Dough</a></nav>
+  <h1>Security Policy</h1>
+  <p class="eyebrow">Effective December 4, 2026 · Reviewed at least once a year</p>
+
+  <div class="card">
+    <p><strong>The short version:</strong> Daily Dough reads bank data through Plaid to show you a
+    daily spending number. That data is encrypted in transit and at rest, only one person can reach
+    the systems that hold it, and you can delete it at any time. This page describes how that's
+    done and what happens if something goes wrong.</p>
+  </div>
+
+  <h2>Who is responsible</h2>
+  <p>Daily Dough is built and run by Jacob Sloop, who owns this policy and is the security contact.
+  Report a security concern to
+  <a href="mailto:jacobsloop@gmail.com?subject=Daily%20Dough%20security">jacobsloop@gmail.com</a>.
+  No one else has access to Daily Dough's code, infrastructure, or data.</p>
+
+  <h2>Data we handle</h2>
+  <ul>
+    <li>From Plaid, once you connect an account: account names and types, the last digits of
+    account numbers, balances, and transactions.</li>
+    <li>What you enter: paycheck amount and schedule, rent, bills, and ignore rules.</li>
+    <li>Plaid access tokens, which let Daily Dough read your accounts. They are never sent to the
+    app on your phone.</li>
+  </ul>
+  <p>Daily Dough can read account data but can't move money, and never sees your bank login.</p>
+
+  <h2>Access control</h2>
+  <ul>
+    <li>Access to production systems is limited to the owner. There are no shared accounts.</li>
+    <li>Multi-factor authentication is required on every account that touches Daily Dough: Plaid,
+    GitHub, Vercel, Neon, Apple Developer, and the owner's email.</li>
+    <li>The owner's computer uses full-disk encryption (FileVault), locks automatically, and stays
+    on current macOS security updates.</li>
+    <li>Access is reviewed at least once a year and whenever a service is added. Unused access
+    and keys are removed.</li>
+    <li>Every request to Daily Dough's API must carry the app's key. Plaid's webhooks are accepted
+    only with a valid Plaid signature.</li>
+  </ul>
+
+  <h2>Encryption</h2>
+  <ul>
+    <li><strong>In transit:</strong> all traffic between the app, the server, the database and
+    Plaid uses TLS (HTTPS). Unencrypted connections are not accepted.</li>
+    <li><strong>At rest:</strong> the database (Neon Postgres) encrypts all stored data. Plaid
+    access tokens are additionally encrypted by Daily Dough with AES-256-GCM before they are
+    stored, using a key kept separately from the database.</li>
+    <li><strong>Secrets:</strong> API keys and encryption keys are stored as encrypted, write-only
+    secrets in the hosting provider (Vercel), never in source code or logs.</li>
+  </ul>
+
+  <h2>Development and vulnerability management</h2>
+  <ul>
+    <li>Source code is kept in a private repository with access limited to the owner.</li>
+    <li>Changes are reviewed and tested before they are released.</li>
+    <li>Dependencies are scanned automatically (GitHub Dependabot alerts and security updates),
+    and checked with <code>npm audit</code> before each release.</li>
+    <li>Security fixes are applied within 7 days for critical issues, 30 days for high, and 90
+    days for others. When a fix isn't possible yet, the risk is assessed and written down, along
+    with why it doesn't affect user data, until it can be fixed.</li>
+    <li>Logs never include access tokens, keys, or account numbers.</li>
+  </ul>
+
+  <h2>Service providers</h2>
+  <p>Daily Dough relies on Plaid (bank connections), Vercel (server hosting), Neon (database) and
+  Apple (app distribution). Each is used only for its stated purpose, and none receives data
+  beyond what it needs to provide that service.</p>
+
+  <h2>Incident response</h2>
+  <p>If a security incident is suspected, the owner will:</p>
+  <ul>
+    <li>Contain it: rotate affected keys and, if bank access may be exposed, revoke the Plaid
+    connections involved.</li>
+    <li>Investigate what was affected, using the hosting, database and Plaid logs.</li>
+    <li>Notify affected users and Plaid without undue delay, and within 72 hours of confirming
+    an incident that affects user data.</li>
+    <li>Fix the cause and record what happened and what changed.</li>
+  </ul>
+
+  <h2>Retention and deletion</h2>
+  <ul>
+    <li>Bank data is kept only while an account is connected.</li>
+    <li>Disconnecting accounts in the app revokes Daily Dough's access through Plaid and deletes
+    the connected accounts and their transactions.</li>
+    <li>To delete everything else, including budget settings and history, email the contact
+    above. Requests are completed within 30 days.</li>
+  </ul>
+  <p>See the <a href="/daily-dough/privacy">Privacy Policy</a> for what data is collected and how
+  it's used.</p>
+
+  <h2>Changes</h2>
+  <p>This policy is reviewed at least once a year and after any significant change to how Daily
+  Dough handles data. Updates are posted here with a new effective date.</p>
+
+  <footer><a href="/daily-dough/privacy">Privacy Policy</a> · <a href="/daily-dough/support">Support</a></footer>
+</main>
+</body>
+</html>
