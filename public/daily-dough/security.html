@@ -10,12 +10,11 @@
 <main>
   <nav><a href="/daily-dough/">&larr; Daily Dough</a></nav>
   <h1>Security Policy</h1>
-  <p class="eyebrow">Effective December 4, 2026 · Reviewed at least once a year</p>
+  <p class="eyebrow">Effective December 12, 2026 · Reviewed at least once a year</p>
 
   <div class="card">
     <p><strong>The short version:</strong> Daily Dough reads bank data through Plaid to show you a
-    daily spending number. That data is encrypted in transit and at rest, only one person can reach
-    the systems that hold it, and you can delete it at any time. This page describes how that's
+    daily spending number. That data is kept on your iPhone, not on our server; the server holds only an encrypted token for each bank connection. Everything is encrypted in transit and at rest, only one person can reach the systems involved, and you can delete it at any time. This page describes how that's
     done and what happens if something goes wrong.</p>
   </div>
 
@@ -32,7 +31,10 @@
     <li>What you enter: paycheck amount and schedule, rent, bills, and ignore rules.</li>
     <li>Plaid access tokens, which let Daily Dough read your accounts. They are never sent to the
     app on your phone.</li>
-  </ul>
+      </ul>
+      <p>Account and transaction data, and everything you enter, is stored only on your iPhone. The
+      server stores only the encrypted Plaid access tokens and the public keys that identify genuine
+      app installs. It relays bank updates from Plaid to the phone without keeping them.</p>
   <p>Daily Dough can read account data but can't move money, and never sees your bank login.</p>
 
   <h2>Access control</h2>
@@ -44,15 +46,20 @@
     on current macOS security updates.</li>
     <li>Access is reviewed at least once a year and whenever a service is added. Unused access
     and keys are removed.</li>
-    <li>Every request to Daily Dough's API must carry the app's key. Plaid's webhooks are accepted
-    only with a valid Plaid signature.</li>
+    <li>Zero trust: every request to Daily Dough's API is verified. The app proves it is a genuine,
+        unmodified copy on a real Apple device with Apple App Attest, using a key held in the device's
+        Secure Enclave, and receives a signed session token that expires after one hour. Each proof
+        must advance a counter, so a captured one can't be replayed. There is no shared API key.</li>
+        <li>Plaid's webhooks are accepted only with a valid Plaid signature.</li>
   </ul>
 
   <h2>Encryption</h2>
   <ul>
     <li><strong>In transit:</strong> all traffic between the app, the server, the database and
     Plaid uses TLS (HTTPS). Unencrypted connections are not accepted.</li>
-    <li><strong>At rest:</strong> the database (Neon Postgres) encrypts all stored data. Plaid
+    <li><strong>At rest:</strong> on the phone, bank and budget data is protected by iOS data
+        protection, and the app is locked with Face ID. On the server, the database (Neon Postgres)
+        encrypts all stored data. Plaid
     access tokens are additionally encrypted by Daily Dough with AES-256-GCM before they are
     stored, using a key kept separately from the database.</li>
     <li><strong>Secrets:</strong> API keys and encryption keys are stored as encrypted, write-only
@@ -63,8 +70,8 @@
   <ul>
     <li>Source code is kept in a private repository with access limited to the owner.</li>
     <li>Changes are reviewed and tested before they are released.</li>
-    <li>Dependencies are scanned automatically (GitHub Dependabot alerts and security updates),
-    and checked with <code>npm audit</code> before each release.</li>
+    <li>Dependencies are scanned automatically: GitHub Dependabot alerts and security updates, and
+        a vulnerability scan of the app and server dependencies that runs weekly and on every change.</li>
     <li>Security fixes are applied within 7 days for critical issues, 30 days for high, and 90
     days for others. When a fix isn't possible yet, the risk is assessed and written down, along
     with why it doesn't affect user data, until it can be fixed.</li>
@@ -88,14 +95,15 @@
   </ul>
 
   <h2>Retention and deletion</h2>
-  <ul>
-    <li>Bank data is kept only while an account is connected.</li>
-    <li>Disconnecting accounts in the app revokes Daily Dough's access through Plaid and deletes
-    the connected accounts and their transactions.</li>
-    <li>To delete everything else, including budget settings and history, email the contact
-    above. Requests are completed within 30 days.</li>
-  </ul>
-  <p>See the <a href="/daily-dough/privacy">Privacy Policy</a> for what data is collected and how
+      <ul>
+        <li>Bank and budget data lives on the user's phone and is never stored on the server.</li>
+        <li>Disconnecting accounts in the app revokes Daily Dough's access through Plaid, deletes the
+        access tokens from the server, and deletes the bank data from the phone. Deleting the app
+        removes everything else it stored.</li>
+        <li>Requests to delete server data by email are completed within 30 days. Database backups
+        expire after 6 hours, and server logs expire automatically.</li>
+      </ul>
+      <p>See the <a href="/daily-dough/privacy">Privacy Policy</a> for what data is collected and how
   it's used.</p>
 
   <h2>Changes</h2>
