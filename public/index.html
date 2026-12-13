@@ -1,275 +1,288 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jack Sloop • Portfolio</title>
-    <meta
-      name="description"
-      content="Jack Sloop: front-end engineer and designer in San Francisco. iOS apps, interactive web projects, and editorial design."
-    />
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jack Sloop • Portfolio</title>
+<meta name="description" content="Jack Sloop: front-end engineer and designer in San Francisco. iOS apps, interactive web projects, and editorial design.">
+<meta name="theme-color" content="#f5efe3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<style>
+  :root { --paper:#f5efe3; --ink:#161412; --red:#d3361e; --mute:#7a7266; --rule:#161412;
+          --serif:"Instrument Serif", "Iowan Old Style", Georgia, serif; --sans:Inter, system-ui, sans-serif; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans); -webkit-font-smoothing:antialiased; }
+  body::before { content:""; position:fixed; inset:0; pointer-events:none; z-index:50; opacity:.35; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .33 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  a { color:inherit; }
+  .wrap { max-width:1240px; margin:0 auto; padding:0 28px; }
+  .kicker { font:600 11px/1.3 var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--red); }
+  .rl { text-decoration:none; border-bottom:1.5px solid var(--red); padding-bottom:1px; font-weight:600; white-space:nowrap; }
+  .rl:hover, .rl:focus-visible { background:var(--red); color:var(--paper); outline:none; }
+  .links { display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:12px; font-size:15px; }
+  .runhead { display:flex; justify-content:space-between; font:600 11px/1 var(--sans); letter-spacing:.14em; text-transform:uppercase; border-top:1px solid var(--rule); padding-top:8px; margin-bottom:28px; }
 
-    <!-- Fonts -->
-    <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
-    <link rel="stylesheet" href="https://rsms.me/inter/inter-display.css" />
-    <link rel="stylesheet" href="assets/css/styles.css" />
-  </head>
-  <body>
-    <header class="responsive-header">
-      <div class="header-text">
-        <h1>Hi, I’m Jack!</h1>
+  /* cover */
+  .cover-page { padding-top:18px; }
+  .issue { display:flex; justify-content:space-between; gap:12px; font:600 11px/1 var(--sans); letter-spacing:.14em; text-transform:uppercase; border-bottom:1px solid var(--rule); padding-bottom:10px; }
+  .mast { font:400 clamp(88px, 25vw, 340px)/.78 var(--serif); letter-spacing:-.045em; margin:14px 0 0 -.04em; white-space:nowrap; }
+  .mast i { color:var(--red); }
+  .coverrow { display:grid; grid-template-columns:1fr 360px 1fr; gap:28px; border-top:3px double var(--rule); margin-top:18px; padding-top:22px; align-items:start; }
+  .coverline { font:italic 400 30px/1.05 var(--serif); }
+  .coverline b { font-style:normal; display:block; font:600 11px/1.3 var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--red); margin-bottom:6px; }
+  .coverline + .coverline { margin-top:22px; }
+  .portrait { width:100%; aspect-ratio:4/5; object-fit:cover; filter:grayscale(1) contrast(1.1); mix-blend-mode:multiply; border:1px solid var(--rule); }
+  .caption { font-size:12px; color:var(--mute); margin-top:6px; }
+
+  /* contents + letter */
+  .spread { display:grid; grid-template-columns:1fr 1fr; gap:56px; margin-top:80px; }
+  .sect-title { font:400 64px/.9 var(--serif); margin-bottom:22px; }
+  .sect-title em { color:var(--red); }
+  .toc { list-style:none; }
+  .toc a { display:grid; grid-template-columns:48px 1fr; text-decoration:none; padding:9px 0; border-bottom:1px solid color-mix(in srgb, var(--ink) 22%, transparent); }
+  .toc a:hover .tt { color:var(--red); }
+  .pg { font:400 26px/1 var(--serif); color:var(--red); }
+  .tt { font:400 26px/1.05 var(--serif); }
+  .kk { grid-column:2; font-size:12px; color:var(--mute); }
+  .letter p { font:400 21px/1.45 var(--serif); margin-bottom:14px; }
+  .letter p:first-of-type::first-letter { float:left; font:400 108px/.78 var(--serif); color:var(--red); margin:8px 10px 0 -4px; }
+  .sig { font:italic 400 34px/1 var(--serif); }
+  .elsewhere { margin-top:18px; font-size:14px; }
+
+  /* features */
+  .feature { margin-top:96px; }
+  .fgrid { display:grid; grid-template-columns:200px 1fr 200px; gap:36px; align-items:start; }
+  .fnum { font:400 200px/.75 var(--serif); color:var(--red); }
+  .feature h2 { font:italic 400 clamp(64px, 9vw, 132px)/.88 var(--serif); letter-spacing:-.03em; margin:8px 0 22px; }
+  .lede { font:400 23px/1.42 var(--serif); max-width:34em; column-count:1; }
+  .ficon { width:100%; height:auto; border-radius:22%; box-shadow:0 1px 0 var(--rule); }
+
+  /* departments */
+  .depts { margin-top:96px; border:1px solid var(--rule); padding:24px 28px; display:grid; grid-template-columns:auto 1fr 1fr; gap:32px; background:color-mix(in srgb, var(--paper) 70%, #fff); }
+  .depts > h2 { font:400 46px/.9 var(--serif); writing-mode:vertical-rl; transform:rotate(180deg); }
+  .dept { display:flex; gap:16px; }
+  .dept img { width:64px; height:64px; border-radius:14px; flex:none; }
+  .dept h3 { font:400 36px/1 var(--serif); }
+  .dept p { font-size:15px; }
+  .dept .kicker { margin:4px 0 8px; }
+
+  /* shorts */
+  .shorts { margin-top:96px; }
+  .sgrid { columns:3 300px; column-gap:40px; column-rule:1px solid color-mix(in srgb, var(--ink) 25%, transparent); }
+  .short { break-inside:avoid; margin-bottom:30px; padding-bottom:26px; border-bottom:1px solid color-mix(in srgb, var(--ink) 22%, transparent); }
+  .short h3 { font:400 38px/1 var(--serif); margin:6px 0 10px; }
+  .short p { font-size:15px; }
+  .pgn { color:var(--mute); float:right; }
+  .redact { letter-spacing:-.02em; color:var(--ink); }
+
+  /* archive */
+  .archive { margin-top:72px; }
+  .covers { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:22px; }
+  .cover { text-decoration:none; display:flex; flex-direction:column; }
+  .cover img { width:100%; aspect-ratio:3/4; object-fit:cover; border:1px solid var(--rule); transition:transform .2s; background:#ddd5c4; }
+  .cover:hover img { transform:rotate(-1.5deg) translateY(-4px); }
+  .ct { font:400 22px/1.05 var(--serif); margin-top:8px; }
+  .cp { font-size:12px; color:var(--mute); }
+  .colophon { margin:96px 0 40px; border-top:3px double var(--rule); padding-top:14px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:13px; color:var(--mute); }
+  @media (max-width: 900px) {
+    .coverrow, .spread { grid-template-columns:1fr; }
+    .coverrow .portrait-cell { order:-1; }
+    .fgrid { grid-template-columns:1fr; gap:10px; }
+    .fnum { font-size:110px; }
+    .ficon { width:96px; }
+    .depts { grid-template-columns:1fr; }
+    .depts > h2 { writing-mode:horizontal-tb; transform:none; }
+    .issue span:nth-child(3) { display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="cover-page">
+    <div class="issue"><span>Vol. 1 · Winter 2026</span><span>San Francisco</span><span>Hand-coded · Free</span></div>
+    <h1 class="mast" aria-label="Slooops">Slo<i>oo</i>ps</h1>
+    <div class="coverrow">
+      <div>
+        <p class="coverline"><b>Cover story</b>Hi, I’m Jack! A front-end engineer and designer on making iPhone apps and odd little web machines after dark.</p>
+        <p class="coverline"><b>Inside</b>A game about hostile subnets, a machine that writes every horoscope, and two tiny Mac apps.</p>
       </div>
-      <img src="assets/img/jacksloop.png" alt="Jack Sloop" class="portrait" />
-    </header>
+      <div class="portrait-cell">
+        <img class="portrait" src="assets/img/jacksloop.png" alt="Jack Sloop">
+        <p class="caption">Jack Sloop, front-end engineer and designer, San Francisco.</p>
+      </div>
+      <div>
+        <p class="coverline"><b>Plus</b>Thousands of pages from the print archive, lovingly typeset.</p>
+        <p class="coverline"><b>Also</b>The Earth, drawn entirely in text characters.</p>
+      </div>
+    </div>
+  </header>
 
-    <section class="bio">
-      <p>
-        I’m a front-end engineer and designer based in San Francisco. I
-        specialize in building beautiful, reusable UI component systems in
-        Angular and React. During the day I work at Cisco, making big dashboards
-        full of cool data visualizations. After dark, I make iPhone apps and
-        odd little web machines.
-      </p>
-      <p>
-        This site is hand-coded, hosted on Cloudflare, and refreshingly free
-        of div soup.
-      </p>
-
-      <nav class="profile-links" aria-label="Elsewhere">
-        <a class="btn btn-dark" href="https://apps.apple.com/us/developer/jacob-sloop/id6823783185" target="_blank">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.77c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 6.02c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.09 1.76-.96 2.8 1.02.08 2.05-.52 2.68-1.28z"/></svg>
-          My Apps
-        </a>
-        <a class="btn" href="https://github.com/slooops" target="_blank">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-          GitHub
-        </a>
-        <a class="btn" href="https://www.linkedin.com/in/jack-sloop/" target="_blank">LinkedIn</a>
-        <a class="btn" href="mailto:jacobsloop@gmail.com">Email</a>
-      </nav>
+  <section class="spread">
+    <nav aria-labelledby="toc-h">
+      <h2 class="sect-title" id="toc-h">In this <em>issue</em></h2>
+      <ol class="toc"><li><a href="#subnet"><span class="pg">04</span><span class="tt">Subnet</span><span class="kk">iPhone &amp; iPad · Out now</span></a></li><li><a href="#orrery"><span class="pg">10</span><span class="tt">Orrery</span><span class="kk">Web · React &amp; TypeScript</span></a></li><li><a href="#sleepless"><span class="pg">16</span><span class="tt">Sleepless</span><span class="kk">macOS menu bar · Free download</span></a></li><li><a href="#dusk"><span class="pg">18</span><span class="tt">Dusk</span><span class="kk">macOS menu bar · Free download</span></a></li><li><a href="#globe"><span class="pg">20</span><span class="tt">Globe</span><span class="kk">Web · Canvas</span></a></li><li><a href="#moonbeam"><span class="pg">21</span><span class="tt">Moonbeam</span><span class="kk">iPhone &amp; iPad · Coming next</span></a></li><li><a href="#pebbles"><span class="pg">22</span><span class="tt">Pebbles</span><span class="kk">iPhone · In beta</span></a></li><li><a href="#daily-dough"><span class="pg">23</span><span class="tt">Daily Dough</span><span class="kk">iPhone · In testing</span></a></li><li><a href="#storybook"><span class="pg">24</span><span class="tt">Storybook Library</span><span class="kk">Angular · Design system</span></a></li><li><a href="#community"><span class="pg">25</span><span class="tt"><em>Community Magazine</em></span><span class="kk">Web · Full stack</span></a></li><li><a href="#print"><span class="pg">26</span><span class="tt">Print Archive</span><span class="kk">Editorial design</span></a></li><li><a href="#design"><span class="pg">27</span><span class="tt">Design Work</span><span class="kk">Branding · Layout</span></a></li><li><a href="#wordle"><span class="pg">28</span><span class="tt">Wordle Clone</span><span class="kk">Web · JavaScript</span></a></li><li><a href="#cisco"><span class="pg">29</span><span class="tt">Work @ Cisco</span><span class="kk">Angular · Data viz</span></a></li></ol>
+    </nav>
+    <section class="letter" aria-labelledby="ed-h">
+      <h2 class="sect-title" id="ed-h">From the <em>editor</em></h2>
+      <p>I’m a front-end engineer and designer based in San Francisco. I specialize in building beautiful, reusable UI component systems in Angular and React. During the day I work at Cisco, making big dashboards full of cool data visualizations. After dark, I make iPhone apps and odd little web machines.</p>
+      <p>This site is hand-coded, hosted on Cloudflare, and refreshingly free of div soup.</p>
+      <p class="sig">Jack</p>
+      <p class="elsewhere"><a class="rl" href="https://apps.apple.com/us/developer/jacob-sloop/id6823783185" target="_blank" rel="noopener">My Apps</a> · <a class="rl" href="https://github.com/slooops" target="_blank" rel="noopener">GitHub</a> · <a class="rl" href="https://www.linkedin.com/in/jack-sloop/" target="_blank" rel="noopener">LinkedIn</a> · <a class="rl" href="mailto:jacobsloop@gmail.com">Email</a></p>
     </section>
+  </section>
 
-    <h2 class="section-label">Featured</h2>
-    <section class="featured-grid">
-      <article class="callout card">
-        <div class="card-head">
-          <img class="app-icon" src="assets/img/subnet-icon.png" alt="" width="56" height="56" />
-          <div>
-            <h2>Subnet</h2>
-            <p class="card-meta">iPhone &amp; iPad · Out now</p>
-          </div>
+  
+    <article class="feature" id="subnet">
+      <div class="runhead"><span>Feature</span><span>p. 04</span></div>
+      <div class="fgrid">
+        <div class="fnum">01</div>
+        <div class="fbody">
+          <p class="kicker">iPhone &amp; iPad · Out now</p>
+          <h2>Subnet</h2>
+          <p class="lede">A real-time node-conquest game, built in SwiftUI. Push load across a hex or circuit-board grid and take the whole subnet before the red daemon does. No ads, no tracking, fully offline.</p>
+          <p class="links"><a class="rl" href="https://apps.apple.com/us/app/sub-net/id6823783183" target="_blank" rel="noopener">Get It Free on the App Store ↗</a> <a class="rl" href="/subnet/">More</a></p>
         </div>
-        <p>
-          A real-time node-conquest game, built in SwiftUI. Push load across a
-          hex or circuit-board grid and take the whole subnet before the red
-          daemon does. No ads, no tracking, fully offline.
-        </p>
-        <p class="card-actions">
-          <a class="btn btn-dark" href="https://apps.apple.com/us/app/sub-net/id6823783183" target="_blank">Get It Free on the App Store</a>
-          <a class="btn" href="/subnet/">More</a>
-        </p>
-      </article>
-
-      <article class="callout card">
-        <div class="card-head">
-          <img class="app-icon" src="orrery/favicon.svg" alt="" width="56" height="56" />
-          <div>
-            <h2>Orrery</h2>
-            <p class="card-meta">Web · React &amp; TypeScript</p>
-          </div>
+        <img class="ficon" src="assets/img/subnet-icon.png" alt="" width="160" height="160">
+      </div>
+    </article>
+    <article class="feature" id="orrery">
+      <div class="runhead"><span>Feature</span><span>p. 10</span></div>
+      <div class="fgrid">
+        <div class="fnum">02</div>
+        <div class="fbody">
+          <p class="kicker">Web · React &amp; TypeScript</p>
+          <h2>Orrery</h2>
+          <p class="lede">I learned horoscopes are deterministic: a birth date, time, and place go in, planet positions and angles come out, and lookup tables turn them into sentences. Nothing is random, so you can calculate every horoscope ever. Orrery is that machine with the cover off, built on real astronomy.</p>
+          <p class="links"><a class="rl" href="/orrery/">Open the Machine</a></p>
         </div>
-        <p>
-          I learned horoscopes are deterministic: a birth date, time, and place
-          go in, planet positions and angles come out, and lookup tables turn
-          them into sentences. Nothing is random, so you can calculate every
-          horoscope ever. Orrery is that machine with the cover off, built on
-          real astronomy.
-        </p>
-        <p class="card-actions">
-          <a class="btn btn-dark" href="/orrery/">Open the Machine</a>
-        </p>
-      </article>
-    </section>
+        <img class="ficon" src="orrery/favicon.svg" alt="" width="160" height="160">
+      </div>
+    </article>
 
-    <h2 class="section-label">Mac Apps</h2>
-    <section class="featured-grid">
-      <article class="callout card">
-        <div class="card-head">
-          <img class="app-icon" src="sleepless/icon.png" alt="" width="56" height="56" />
-          <div>
-            <h2>Sleepless</h2>
-            <p class="card-meta">macOS menu bar · Free download</p>
-          </div>
-        </div>
-        <p>
-          Keeps your Mac awake for a set time, or forever. Pick a duration in
-          the menu bar and it's on, with a countdown next to the icon. One
-          Swift file, no background processes.
-        </p>
-        <p class="card-actions">
-          <a class="btn btn-dark" href="/sleepless/Sleepless.zip" download>Download for Mac</a>
-          <a class="btn" href="/sleepless/">More</a>
-        </p>
-      </article>
+  <section class="depts" aria-labelledby="dept-h">
+    <h2 id="dept-h">Mac Apps</h2>
+    
+      <div class="dept" id="sleepless">
+        <img src="sleepless/icon.png" alt="" width="64" height="64">
+        <div><h3>Sleepless</h3><p class="kicker">macOS menu bar · Free download</p><p>Keeps your Mac awake for a set time, or forever. Pick a duration in the menu bar and it's on, with a countdown next to the icon. One Swift file, no background processes.</p><p class="links"><a class="rl" href="/sleepless/Sleepless.zip" download>Download for Mac</a> <a class="rl" href="/sleepless/">More</a></p></div>
+      </div>
+      <div class="dept" id="dusk">
+        <img src="dusk/icon.png" alt="" width="64" height="64">
+        <div><h3>Dusk</h3><p class="kicker">macOS menu bar · Free download</p><p>Dims your external monitor's real backlight after sunset and brings it back at sunrise, timed to where you are. Talks to the monitor over DDC, so it's not just a dark overlay.</p><p class="links"><a class="rl" href="/dusk/Dusk.zip" download>Download for Mac</a> <a class="rl" href="/dusk/">More</a></p></div>
+      </div>
+  </section>
 
-      <article class="callout card">
-        <div class="card-head">
-          <img class="app-icon" src="dusk/icon.png" alt="" width="56" height="56" />
-          <div>
-            <h2>Dusk</h2>
-            <p class="card-meta">macOS menu bar · Free download</p>
-          </div>
-        </div>
-        <p>
-          Dims your external monitor's real backlight after sunset and brings
-          it back at sunrise, timed to where you are. Talks to the monitor
-          over DDC, so it's not just a dark overlay.
-        </p>
-        <p class="card-actions">
-          <a class="btn btn-dark" href="/dusk/Dusk.zip" download>Download for Mac</a>
-          <a class="btn" href="/dusk/">More</a>
-        </p>
+  <section class="shorts" aria-labelledby="sh-h">
+    <div class="runhead"><span>Shorts</span><span>More work</span></div>
+    <h2 class="sect-title" id="sh-h">More <em>work</em></h2>
+    <div class="sgrid">
+      <article class="short" id="globe">
+        <p class="kicker">Web · Canvas <span class="pgn">p. 20</span></p>
+        <h3>Globe</h3>
+        <p>A spinnable Earth drawn entirely in dithered text characters, with real coastlines and topography. Drag to rotate, scroll to zoom all the way into the Himalayas, and press M to swap character sets.</p>
+        <p class="links"><a class="rl" href="/globe/">Spin It</a></p>
       </article>
-    </section>
-
-    <h2 class="section-label">More Work</h2>
-    <section class="callouts-grid">
-      <article class="callout card">
-        <h2>Globe</h2>
-        <p class="card-meta">Web · Canvas</p>
-        <p>
-          A spinnable Earth drawn entirely in dithered text characters, with
-          real coastlines and topography. Drag to rotate, scroll to zoom all
-          the way into the Himalayas, and press M to swap character sets.
-        </p>
-        <p class="card-actions">
-          <a class="btn" href="/globe/">Spin It</a>
-        </p>
+      <article class="short" id="moonbeam">
+        <p class="kicker">iPhone &amp; iPad · Coming next <span class="pgn">p. 21</span></p>
+        <h3>Moonbeam</h3>
+        <p>A REM sleep calculator built in Swift, and a frustration with the fact that most sleep apps have a subscription fee? I'm literally just calculating 1.5 hrs onto my bedtime, and I wanted a nice UI to do it. So here we are. Next up on the App Store.</p>
+        <p class="links"><a class="rl" href="/moonbeam/">Coming Soon</a> <a class="rl" href="https://github.com/slooops/Moonbeam" target="_blank" rel="noopener">Repo ↗</a></p>
       </article>
-
-      <article class="callout card">
-        <h2>Moonbeam</h2>
-        <p class="card-meta">iPhone &amp; iPad · Coming next</p>
-        <p>
-          A REM sleep calculator built in Swift, and a frustration with the fact
-          that most sleep apps have a subscription fee? I'm literally just
-          calculating 1.5 hrs onto my bedtime, and I wanted a nice UI to do it.
-          So here we are. Next up on the App Store.
-        </p>
-        <p class="card-actions">
-          <a class="btn" href="/moonbeam/">Coming Soon</a>
-          <a class="btn" href="https://github.com/slooops/Moonbeam" target="_blank">Repo</a>
-        </p>
+      <article class="short" id="pebbles">
+        <p class="kicker">iPhone · In beta <span class="pgn">p. 22</span></p>
+        <h3>Pebbles</h3>
+        <p>A small, private iPhone app for sending everyday photos and videos to friends. No feed, no ads, no phone number. Built in SwiftUI on Supabase.</p>
+        <p class="links"><a class="rl" href="/pebbles/">In Beta</a></p>
       </article>
-
-      <article class="callout card">
-        <h2>Pebbles</h2>
-        <p class="card-meta">iPhone · In beta</p>
-        <p>
-          A small, private iPhone app for sending everyday photos and videos to
-          friends. No feed, no ads, no phone number. Built in SwiftUI on
-          Supabase.
-        </p>
-        <p class="card-actions">
-          <a class="btn" href="/pebbles/">In Beta</a>
-        </p>
+      <article class="short" id="daily-dough">
+        <p class="kicker">iPhone · In testing <span class="pgn">p. 23</span></p>
+        <h3>Daily Dough</h3>
+        <p>A personal finance app that tells you exactly how much you can sustainably spend <em>right now</em>. Uses Plaid to turn your income, bills, and real bank transactions into a reactive daily allowance.</p>
+        <p class="links"><a class="rl" href="/daily-dough/">More</a> <a class="rl" href="https://github.com/slooops/Daily-Dough" target="_blank" rel="noopener">Repo ↗</a></p>
       </article>
-
-      <article class="callout card">
-        <h2>Daily Dough</h2>
-        <p class="card-meta">iPhone · In testing</p>
-        <p>
-          A personal finance app that tells you exactly how much you can
-          sustainably spend <em>right now</em>. Uses Plaid to turn your income,
-          bills, and real bank transactions into a reactive daily allowance.
-        </p>
-        <p class="card-actions">
-          <a class="btn" href="/daily-dough/">More</a>
-          <a class="btn" href="https://github.com/slooops/Daily-Dough" target="_blank">Repo</a>
-        </p>
+      <article class="short" id="storybook">
+        <p class="kicker">Angular · Design system <span class="pgn">p. 24</span></p>
+        <h3>Storybook Library</h3>
+        <p>A component library with polished (and some in-progress-not-yet-polished), accessible components, built with Angular standalone, custom SCSS, and a deep love for typography.</p>
+        <p class="links"><a class="rl" href="https://slooops.github.io/asdf/storybook-static/" target="_blank" rel="noopener">View Storybook ↗</a></p>
       </article>
-
-      <article class="callout card">
-        <h2>Storybook Library</h2>
-        <p class="card-meta">Angular · Design system</p>
-        <p>
-          A component library with polished (and some
-          in-progress-not-yet-polished), accessible components—built with
-          Angular standalone, custom SCSS, and a deep love for typography.
-        </p>
-        <p class="card-actions">
-          <a class="btn" href="https://slooops.github.io/asdf/storybook-static/" target="_blank">View Storybook</a>
-        </p>
+      <article class="short" id="community">
+        <p class="kicker">Web · Full stack <span class="pgn">p. 25</span></p>
+        <h3><em>Community Magazine</em></h3>
+        <p>A full-stack magazine app for showcasing <em>Community Magazine</em>, a zine about Muni Metro, transit in SF, and beyond.</p>
+        <p class="links"><a class="rl" href="https://community-zine.vercel.app/" target="_blank" rel="noopener">Read It ↗</a></p>
       </article>
-
-      <article class="callout card">
-        <h2><em>Community Magazine</em></h2>
-        <p class="card-meta">Web · Full stack</p>
-        <p>
-          A full-stack magazine app for showcasing <em>Community Magazine</em>,
-          a zine about Muni Metro, transit in SF, and beyond.
-        </p>
-        <p class="card-actions">
-          <a class="btn" href="https://community-zine.vercel.app/" target="_blank">Read It</a>
-        </p>
+      <article class="short" id="print">
+        <p class="kicker">Editorial design <span class="pgn">p. 26</span></p>
+        <h3>Print Archive</h3>
+        <p>Thousands of pages of editorial design from my time at St Andrews: spreads, covers, and layouts from <em>The Gay Saint</em> and <em>Hearing Aid</em>. All lovingly typeset.</p>
+        <p class="links"><a class="rl" href="archive.html">Into Print!</a></p>
       </article>
-
-      <article class="callout card">
-        <h2>Print Archive</h2>
-        <p class="card-meta">Editorial design</p>
-        <p>
-          Thousands of pages of editorial design from my time at St
-          Andrews—spreads, covers, and layouts from <em>The Gay Saint</em> and
-          <em>Hearing Aid</em>. All lovingly typeset.
-        </p>
-        <p class="card-actions">
-          <a class="btn" href="archive.html">Into Print!</a>
-        </p>
+      <article class="short" id="design">
+        <p class="kicker">Branding · Layout <span class="pgn">p. 27</span></p>
+        <h3>Design Work</h3>
+        <p>My pre-engineering life: branding, layouts, typography, and magazine design. Includes work for student orgs, clients, and queer community groups.</p>
+        <p class="links"><a class="rl" href="https://jaxks.co" target="_blank" rel="noopener">Design Archive ↗</a></p>
       </article>
-
-      <article class="callout card">
-        <h2>Design Work</h2>
-        <p class="card-meta">Branding · Layout</p>
-        <p>
-          My pre-engineering life: branding, layouts, typography, and magazine
-          design. Includes work for student orgs, clients, and queer community
-          groups.
-        </p>
-        <p class="card-actions">
-          <a class="btn" href="https://jaxks.co" target="_blank">Design Archive</a>
-        </p>
+      <article class="short" id="wordle">
+        <p class="kicker">Web · JavaScript <span class="pgn">p. 28</span></p>
+        <h3>Wordle Clone</h3>
+        <p>A just-for-fun take on the classic word game, made in 2022 because I, too, needed a JavaScript side quest. Still works! Still fun! Still five letters!</p>
+        <p class="links"><a class="rl" href="https://wordle.jaxks.co" target="_blank" rel="noopener">Play Wordle ↗</a></p>
       </article>
+      <article class="short" id="cisco">
+        <p class="kicker">Angular · Data viz <span class="pgn">p. 29</span></p>
+        <h3>Work @ Cisco</h3>
+        <p>Angular dashboards, predictive models, and confidential financial data, so no, you can’t see the code.</p>
+        <p class="links"><span class="redact">██████ ████ ███████</span></p>
+      </article></div>
+  </section>
 
-      <article class="callout card">
-        <h2>Wordle Clone</h2>
-        <p class="card-meta">Web · JavaScript</p>
-        <p>
-          A just-for-fun take on the classic word game, made in 2022 because I,
-          too, needed a JavaScript side quest. Still works! Still fun! Still
-          five letters!
-        </p>
-        <p class="card-actions">
-          <a class="btn" href="https://wordle.jaxks.co" target="_blank">Play Wordle</a>
-        </p>
-      </article>
+  <section class="archive" aria-labelledby="ar-h">
+    <div class="runhead"><span>From the archive</span><span><a class="rl" href="archive.html">See all</a></span></div>
+    <h2 class="sect-title" id="ar-h">Into <em>print</em></h2>
+    <div class="covers">
+      <a class="cover" href="assets/pdfs/CM3.pdf" target="_blank" rel="noopener">
+        <img src="assets/img/CM3.jpg" alt="Keep SF Moving cover, Community Magazine" loading="lazy">
+        <span class="ct">Keep SF Moving</span><span class="cp"><em>Community Magazine</em></span>
+      </a>
+      <a class="cover" href="assets/pdfs/CM2.pdf" target="_blank" rel="noopener">
+        <img src="assets/img/CM2.jpg" alt="Back on Track cover, Community Magazine" loading="lazy">
+        <span class="ct">Back on Track</span><span class="cp"><em>Community Magazine</em></span>
+      </a>
+      <a class="cover" href="assets/pdfs/Outcry.pdf" target="_blank" rel="noopener">
+        <img src="assets/img/Outcry.jpg" alt="Outcry cover, Hearing Aid Magazine" loading="lazy">
+        <span class="ct">Outcry</span><span class="cp"><em>Hearing Aid Magazine</em></span>
+      </a>
+      <a class="cover" href="assets/pdfs/Origin.pdf" target="_blank" rel="noopener">
+        <img src="assets/img/Origin.jpg" alt="Origin cover, Hearing Aid Magazine" loading="lazy">
+        <span class="ct">Origin</span><span class="cp"><em>Hearing Aid Magazine</em></span>
+      </a>
+      <a class="cover" href="assets/pdfs/TGSTJ.pdf" target="_blank" rel="noopener">
+        <img src="assets/img/TGSTJ.jpg" alt="Trans Joy cover, The Gay Saint" loading="lazy">
+        <span class="ct">Trans Joy</span><span class="cp"><em>The Gay Saint</em></span>
+      </a>
+      <a class="cover" href="assets/pdfs/CE.pdf" target="_blank" rel="noopener">
+        <img src="assets/img/CE.png" alt="97th Edition cover, College Echoes" loading="lazy">
+        <span class="ct">97th Edition</span><span class="cp"><em>College Echoes</em></span>
+      </a>
+      <a class="cover" href="assets/pdfs/TGSNB.pdf" target="_blank" rel="noopener">
+        <img src="assets/img/TGSNB.jpg" alt="New Beginnings cover, The Gay Saint" loading="lazy">
+        <span class="ct">New Beginnings</span><span class="cp"><em>The Gay Saint</em></span>
+      </a>
+      <a class="cover" href="assets/pdfs/Reunion.pdf" target="_blank" rel="noopener">
+        <img src="assets/img/Reunion.jpg" alt="Reunion cover, Hearing Aid Magazine" loading="lazy">
+        <span class="ct">Reunion</span><span class="cp"><em>Hearing Aid Magazine</em></span>
+      </a></div>
+  </section>
 
-      <article class="callout card">
-        <h2>Work @ Cisco</h2>
-        <p class="card-meta">Angular · Data viz</p>
-        <p>
-          Angular dashboards, predictive models, and confidential financial
-          data—so no, you can’t see the code.
-        </p>
-      </article>
-    </section>
-
-    <footer class="site-footer">
-      <span>© 2026 Jack Sloop</span>
-      <span>
-        <a href="https://apps.apple.com/us/developer/jacob-sloop/id6823783185" target="_blank">App Store</a> ·
-        <a href="https://github.com/slooops" target="_blank">GitHub</a> ·
-        <a href="https://www.linkedin.com/in/jack-sloop/" target="_blank">LinkedIn</a>
-      </span>
-    </footer>
-  </body>
+  <footer class="colophon">
+    <span>© 2026 Jack Sloop. Set in Instrument Serif and Inter.</span>
+    <span>Hand-coded, hosted on Cloudflare, refreshingly free of div soup.</span>
+  </footer>
+</div>
+</body>
 </html>
