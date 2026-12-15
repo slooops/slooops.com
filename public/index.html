@@ -44,8 +44,12 @@
   .entry .nm { font-weight:700; cursor:pointer; }
   .entry .nm:hover { color:var(--acc); }
   .entry .meta { color:var(--dim); font-size:11px; letter-spacing:.04em; }
-  .entry .desc { max-width:62ch; margin:2px 0 4px 11ch; color:color-mix(in srgb, var(--fg) 82%, var(--bg)); }
-  .entry .acts { margin-left:11ch; }
+  .entry .body { display:grid; grid-template-columns:auto minmax(0, 1fr); gap:6px 2.5ch; margin:6px 0 2px 11ch; align-items:start; }
+  .entry .desc { max-width:62ch; margin:0 0 4px; color:color-mix(in srgb, var(--fg) 82%, var(--bg)); }
+  .art { display:block; font:8px/1 var(--mono); color:var(--dim); margin:2px 0 0; padding:6px 8px; border:1px solid var(--line); }
+  .art b { color:var(--acc); font-weight:400; }
+  canvas.art { box-sizing:content-box; }
+  .entry.sel .art, .entry:hover .art { color:var(--fg); border-color:var(--dim); }
   .entry.sel { border-left-color:var(--acc); background:color-mix(in srgb, var(--fg) 6%, transparent); }
   .entry.sel .nm { background:var(--fg); color:var(--bg); padding:0 3px; margin:0 -3px; }
   #out .line { white-space:pre-wrap; }
@@ -67,7 +71,8 @@
     main { width:100%; padding:8px 16px 30vh; }
     .tr { display:none; }
     .hud.tl { position:absolute; }
-    .entry .desc, .entry .acts { margin-left:0; }
+    .entry .body { margin-left:0; grid-template-columns:1fr; }
+    .art { justify-self:start; max-width:100%; overflow:hidden; }
   }
   @media (prefers-reduced-motion: reduce) { .cursor { animation:none; } }
 </style>
@@ -92,7 +97,7 @@
   <section class="block bio">
     <div class="cmd"><span class="ps1">jack@slooops:~$</span> whoami</div>
     <h1><b>JACK SLOOP</b> FRONT-END ENGINEER + DESIGNER</h1>
-    <p>I’m a front-end engineer and designer based in San Francisco. I specialize in building beautiful, reusable UI component systems in Angular and React. During the day I work at Cisco, making big dashboards full of cool data visualizations. After dark, I make iPhone apps and odd little web machines.</p><p>This site is hand-coded, hosted on Cloudflare, and refreshingly free of div soup.</p>
+    <p>I’m a front-end engineer and designer in San Francisco, and I love building beautiful, reusable UI component systems in Angular and React. By day I’m at Cisco making big dashboards full of data viz, and after dark I make iPhone apps and odd little web machines (some more useful than others!).</p>
   </section>
 
   <section class="block">
@@ -106,14 +111,24 @@
       <div class="dim">total 2</div>
       
       <article class="entry" tabindex="-1" data-id="subnet" data-name="subnet">
-        <div class="ls"><span class="dim">drwxr-xr-x</span> <span class="nm">subnet/</span> <span class="meta">IPHONE &AMP; IPAD · OUT NOW</span></div>
-        <p class="desc">A real-time node-conquest game, built in SwiftUI. Push load across a hex or circuit-board grid and take the whole subnet before the red daemon does. No ads, no tracking, fully offline.</p>
-        <div class="acts"><span class="acc">↳</span> <a class="tlink pri" href="https://apps.apple.com/us/app/sub-net/id6823783183" target="_blank" rel="noopener">[get it free on the app store]</a> <a class="tlink" href="/subnet/">[more]</a></div>
+        <div class="ls"><span class="dim">drwxr-xr-x</span> <span class="nm">subnet/</span> <span class="meta">IPHONE &amp; IPAD · OUT NOW</span></div>
+        <div class="body">
+          <canvas class="art art-img" data-src="assets/img/subnet-icon.png" data-cols="30" aria-hidden="true"></canvas>
+          <div class="txt">
+            <p class="desc">A real-time node conquest game I built in SwiftUI! Push load across a hex or circuit board grid and take the whole subnet before the red daemon does. No ads, no tracking, and it works totally offline.</p>
+            <div class="acts"><span class="acc">↳</span> <a class="tlink pri" href="https://apps.apple.com/us/app/sub-net/id6823783183" target="_blank" rel="noopener">[get it free on the app store]</a> <a class="tlink" href="/subnet/">[more]</a></div>
+          </div>
+        </div>
       </article>
       <article class="entry" tabindex="-1" data-id="orrery" data-name="orrery">
-        <div class="ls"><span class="dim">drwxr-xr-x</span> <span class="nm">orrery/</span> <span class="meta">WEB · REACT &AMP; TYPESCRIPT</span></div>
-        <p class="desc">I learned horoscopes are deterministic: a birth date, time, and place go in, planet positions and angles come out, and lookup tables turn them into sentences. Nothing is random, so you can calculate every horoscope ever. Orrery is that machine with the cover off, built on real astronomy.</p>
-        <div class="acts"><span class="acc">↳</span> <a class="tlink pri" href="/orrery/">[open the machine]</a></div>
+        <div class="ls"><span class="dim">drwxr-xr-x</span> <span class="nm">orrery/</span> <span class="meta">WEB · REACT &amp; TYPESCRIPT</span></div>
+        <div class="body">
+          <canvas class="art art-img" data-src="orrery/favicon.svg" data-cols="30" aria-hidden="true"></canvas>
+          <div class="txt">
+            <p class="desc">Turns out horoscopes are deterministic, so a birth date, time and place go in, planet positions and angles come out, and lookup tables turn them into sentences. Nothing’s random, so you can calculate every horoscope ever! Orrery is that machine with the cover off (built on real astronomy, I promise).</p>
+            <div class="acts"><span class="acc">↳</span> <a class="tlink pri" href="/orrery/">[open the machine]</a></div>
+          </div>
+        </div>
       </article>
     </section>
     <section class="block" aria-label="Mac Apps">
@@ -122,13 +137,23 @@
       
       <article class="entry" tabindex="-1" data-id="sleepless" data-name="sleepless">
         <div class="ls"><span class="dim">drwxr-xr-x</span> <span class="nm">sleepless/</span> <span class="meta">MACOS MENU BAR · FREE DOWNLOAD</span></div>
-        <p class="desc">Keeps your Mac awake for a set time, or forever. Pick a duration in the menu bar and it's on, with a countdown next to the icon. One Swift file, no background processes.</p>
-        <div class="acts"><span class="acc">↳</span> <a class="tlink pri" href="/sleepless/Sleepless.zip" download>[download for mac]</a> <a class="tlink" href="/sleepless/">[more]</a></div>
+        <div class="body">
+          <canvas class="art art-img" data-src="sleepless/icon.png" data-cols="30" aria-hidden="true"></canvas>
+          <div class="txt">
+            <p class="desc">Keeps your Mac awake for a set time, or forever if you want. Pick a duration in the menu bar and you get a countdown right next to the icon, and it’s all one Swift file with no background processes.</p>
+            <div class="acts"><span class="acc">↳</span> <a class="tlink pri" href="/sleepless/Sleepless.zip" download>[download for mac]</a> <a class="tlink" href="/sleepless/">[more]</a></div>
+          </div>
+        </div>
       </article>
       <article class="entry" tabindex="-1" data-id="dusk" data-name="dusk">
         <div class="ls"><span class="dim">drwxr-xr-x</span> <span class="nm">dusk/</span> <span class="meta">MACOS MENU BAR · FREE DOWNLOAD</span></div>
-        <p class="desc">Dims your external monitor's real backlight after sunset and brings it back at sunrise, timed to where you are. Talks to the monitor over DDC, so it's not just a dark overlay.</p>
-        <div class="acts"><span class="acc">↳</span> <a class="tlink pri" href="/dusk/Dusk.zip" download>[download for mac]</a> <a class="tlink" href="/dusk/">[more]</a></div>
+        <div class="body">
+          <canvas class="art art-img" data-src="dusk/icon.png" data-cols="30" aria-hidden="true"></canvas>
+          <div class="txt">
+            <p class="desc">Dims your external monitor’s actual backlight after sunset and brings it back at sunrise, timed to wherever you are. It talks to the monitor over DDC, so it’s not just a dark overlay!</p>
+            <div class="acts"><span class="acc">↳</span> <a class="tlink pri" href="/dusk/Dusk.zip" download>[download for mac]</a> <a class="tlink" href="/dusk/">[more]</a></div>
+          </div>
+        </div>
       </article>
     </section>
     <section class="block" aria-label="More Work">
@@ -137,53 +162,150 @@
       
       <article class="entry" tabindex="-1" data-id="globe" data-name="globe">
         <div class="ls"><span class="dim">drwxr-xr-x</span> <span class="nm">globe/</span> <span class="meta">WEB · CANVAS</span></div>
-        <p class="desc">A spinnable Earth drawn entirely in dithered text characters, with real coastlines and topography. Drag to rotate, scroll to zoom all the way into the Himalayas, and press M to swap character sets.</p>
-        <div class="acts"><span class="acc">↳</span> <a class="tlink pri" href="/globe/">[spin it]</a></div>
+        <div class="body">
+          <canvas class="art art-img" data-src="/globe/land.png" data-cols="40" aria-hidden="true"></canvas>
+          <div class="txt">
+            <p class="desc">A spinnable Earth drawn entirely in dithered text characters, with real coastlines and topography. Drag to rotate, scroll to zoom all the way into the Himalayas, and press M to swap character sets!</p>
+            <div class="acts"><span class="acc">↳</span> <a class="tlink pri" href="/globe/">[spin it]</a></div>
+          </div>
+        </div>
       </article>
       <article class="entry" tabindex="-1" data-id="moonbeam" data-name="moonbeam">
-        <div class="ls"><span class="dim">drwxr-xr-x</span> <span class="nm">moonbeam/</span> <span class="meta">IPHONE &AMP; IPAD · COMING NEXT</span></div>
-        <p class="desc">A REM sleep calculator built in Swift, and a frustration with the fact that most sleep apps have a subscription fee? I'm literally just calculating 1.5 hrs onto my bedtime, and I wanted a nice UI to do it. So here we are. Next up on the App Store.</p>
-        <div class="acts"><span class="acc">↳</span> <a class="tlink pri" href="/moonbeam/">[coming soon]</a> <a class="tlink" href="https://github.com/slooops/Moonbeam" target="_blank" rel="noopener">[repo]</a></div>
+        <div class="ls"><span class="dim">drwxr-xr-x</span> <span class="nm">moonbeam/</span> <span class="meta">IPHONE &amp; IPAD · COMING NEXT</span></div>
+        <div class="body">
+          <pre class="art art-txt" aria-hidden="true">      .        *      .
+  *        _..._          z
+         .'  .-'`      z
+        /   /        Z
+        |  |      *
+        \   \          .
+   .     '._ '-._
+             `''`    *
+ ┌──────────────────────────┐
+ │ bed <b>11:30p</b>  →  wake <b>7:00a</b>│
+ └──────────────────────────┘</pre>
+          <div class="txt">
+            <p class="desc">A REM sleep calculator built in Swift, because why do most sleep apps have a subscription fee? I’m literally just adding 1.5 hrs onto my bedtime, and I wanted a nice UI to do it, so here we are. Next up on the App Store!</p>
+            <div class="acts"><span class="acc">↳</span> <a class="tlink pri" href="/moonbeam/">[coming soon]</a> <a class="tlink" href="https://github.com/slooops/Moonbeam" target="_blank" rel="noopener">[repo]</a></div>
+          </div>
+        </div>
       </article>
       <article class="entry" tabindex="-1" data-id="pebbles" data-name="pebbles">
         <div class="ls"><span class="dim">drwxr-xr-x</span> <span class="nm">pebbles/</span> <span class="meta">IPHONE · IN BETA</span></div>
-        <p class="desc">A small, private iPhone app for sending everyday photos and videos to friends. No feed, no ads, no phone number. Built in SwiftUI on Supabase.</p>
-        <div class="acts"><span class="acc">↳</span> <a class="tlink pri" href="/pebbles/">[in beta]</a></div>
+        <div class="body">
+          <pre class="art art-txt" aria-hidden="true"> ┌────────────┐
+ │ ▓▓▓▓  ▒▒▒▒ │     <b>o</b>
+ │ ▓▓▓▓  ▒▒▒▒ │    <b>O</b>  o
+ │            │  o    <b>O</b>
+ │ ░░░░  ████ │    o
+ │ ░░░░  ████ │
+ │            │  no feed
+ │     ( )    │  no ads
+ └────────────┘  no number</pre>
+          <div class="txt">
+            <p class="desc">A small, private iPhone app for sending everyday photos and videos to friends. No feed, no ads, no phone number, just SwiftUI on Supabase.</p>
+            <div class="acts"><span class="acc">↳</span> <a class="tlink pri" href="/pebbles/">[in beta]</a></div>
+          </div>
+        </div>
       </article>
       <article class="entry" tabindex="-1" data-id="daily-dough" data-name="daily dough">
         <div class="ls"><span class="dim">drwxr-xr-x</span> <span class="nm">daily-dough/</span> <span class="meta">IPHONE · IN TESTING</span></div>
-        <p class="desc">A personal finance app that tells you exactly how much you can sustainably spend <em>right now</em>. Uses Plaid to turn your income, bills, and real bank transactions into a reactive daily allowance.</p>
-        <div class="acts"><span class="acc">↳</span> <a class="tlink pri" href="/daily-dough/">[more]</a> <a class="tlink" href="https://github.com/slooops/Daily-Dough" target="_blank" rel="noopener">[repo]</a></div>
+        <div class="body">
+          <pre class="art art-txt" aria-hidden="true"> ┌──────────────────────────┐
+ │ you can spend right now  │
+ │                          │
+ │       <b>$  4 2 . 1 7</b>       │
+ │                          │
+ │ ▁▂▃▅▆▇█▇▆▅▃▂▁▂▃▅▆▇▆▅▃▂▁▂ │
+ └──────────────────────────┘</pre>
+          <div class="txt">
+            <p class="desc">A personal finance app that tells you exactly how much you can sustainably spend <em>right now</em>. It uses Plaid to turn your income, bills and real bank transactions into a daily allowance that keeps up with you.</p>
+            <div class="acts"><span class="acc">↳</span> <a class="tlink pri" href="/daily-dough/">[more]</a> <a class="tlink" href="https://github.com/slooops/Daily-Dough" target="_blank" rel="noopener">[repo]</a></div>
+          </div>
+        </div>
       </article>
       <article class="entry" tabindex="-1" data-id="storybook" data-name="storybook library">
         <div class="ls"><span class="dim">drwxr-xr-x</span> <span class="nm">storybook/</span> <span class="meta">ANGULAR · DESIGN SYSTEM</span></div>
-        <p class="desc">A component library with polished (and some in-progress-not-yet-polished), accessible components, built with Angular standalone, custom SCSS, and a deep love for typography.</p>
-        <div class="acts"><span class="acc">↳</span> <a class="tlink pri" href="https://slooops.github.io/asdf/storybook-static/" target="_blank" rel="noopener">[view storybook]</a></div>
+        <div class="body">
+          <pre class="art art-txt" aria-hidden="true"> ┌──────────┐ ┌───────────┐
+ │ <b>Button</b>   │ │ [x] Check │
+ └──────────┘ └───────────┘
+ ┌────────────────────────┐
+ │ Aa  Inter  16 / 24     │
+ └────────────────────────┘
+  (<b>●</b>) on   ( ) off   [▬▬▬▭▭]</pre>
+          <div class="txt">
+            <p class="desc">A component library of accessible components (some polished, some still very much in progress), built with standalone Angular, custom SCSS and a deep love for typography.</p>
+            <div class="acts"><span class="acc">↳</span> <a class="tlink pri" href="https://slooops.github.io/asdf/storybook-static/" target="_blank" rel="noopener">[view storybook]</a></div>
+          </div>
+        </div>
       </article>
       <article class="entry" tabindex="-1" data-id="community" data-name="community magazine">
         <div class="ls"><span class="dim">drwxr-xr-x</span> <span class="nm">community/</span> <span class="meta">WEB · FULL STACK</span></div>
-        <p class="desc">A full-stack magazine app for showcasing <em>Community Magazine</em>, a zine about Muni Metro, transit in SF, and beyond.</p>
-        <div class="acts"><span class="acc">↳</span> <a class="tlink pri" href="https://community-zine.vercel.app/" target="_blank" rel="noopener">[read it]</a></div>
+        <div class="body">
+          <canvas class="art art-img" data-src="assets/img/CM3.jpg" data-cols="24" aria-hidden="true"></canvas>
+          <div class="txt">
+            <p class="desc">A full stack magazine app for <em>Community Magazine</em>, our zine about Muni Metro, transit in SF and beyond!</p>
+            <div class="acts"><span class="acc">↳</span> <a class="tlink pri" href="https://community-zine.vercel.app/" target="_blank" rel="noopener">[read it]</a></div>
+          </div>
+        </div>
       </article>
       <article class="entry" tabindex="-1" data-id="print" data-name="print archive">
         <div class="ls"><span class="dim">drwxr-xr-x</span> <span class="nm">print/</span> <span class="meta">EDITORIAL DESIGN</span></div>
-        <p class="desc">Thousands of pages of editorial design from my time at St Andrews: spreads, covers, and layouts from <em>The Gay Saint</em> and <em>Hearing Aid</em>. All lovingly typeset.</p>
-        <div class="acts"><span class="acc">↳</span> <a class="tlink pri" href="archive.html">[into print!]</a></div>
+        <div class="body">
+          <canvas class="art art-img" data-src="assets/img/Outcry.jpg" data-cols="24" aria-hidden="true"></canvas>
+          <div class="txt">
+            <p class="desc">Thousands of pages of editorial design from my time at St Andrews: spreads, covers and layouts from <em>The Gay Saint</em> and <em>Hearing Aid</em>, all lovingly typeset.</p>
+            <div class="acts"><span class="acc">↳</span> <a class="tlink pri" href="archive.html">[into print!]</a></div>
+          </div>
+        </div>
       </article>
       <article class="entry" tabindex="-1" data-id="design" data-name="design work">
         <div class="ls"><span class="dim">drwxr-xr-x</span> <span class="nm">design/</span> <span class="meta">BRANDING · LAYOUT</span></div>
-        <p class="desc">My pre-engineering life: branding, layouts, typography, and magazine design. Includes work for student orgs, clients, and queer community groups.</p>
-        <div class="acts"><span class="acc">↳</span> <a class="tlink pri" href="https://jaxks.co" target="_blank" rel="noopener">[design archive]</a></div>
+        <div class="body">
+          <pre class="art art-txt" aria-hidden="true">   ▄▀▀▀▄
+  █▄▄▄▄▄█   ▄▀▀▀▄
+  █     █   ▄▄▄▄█
+  ▀     ▀   ▀▄▄▄▀<b>▄</b>
+
+  <b>brand</b> . type . layout
+  print . <b>zines</b> . more</pre>
+          <div class="txt">
+            <p class="desc">My pre engineering life! Branding, layouts, typography and magazine design, including work for student orgs, clients and queer community groups.</p>
+            <div class="acts"><span class="acc">↳</span> <a class="tlink pri" href="https://jaxks.co" target="_blank" rel="noopener">[design archive]</a></div>
+          </div>
+        </div>
       </article>
       <article class="entry" tabindex="-1" data-id="wordle" data-name="wordle clone">
         <div class="ls"><span class="dim">drwxr-xr-x</span> <span class="nm">wordle/</span> <span class="meta">WEB · JAVASCRIPT</span></div>
-        <p class="desc">A just-for-fun take on the classic word game, made in 2022 because I, too, needed a JavaScript side quest. Still works! Still fun! Still five letters!</p>
-        <div class="acts"><span class="acc">↳</span> <a class="tlink pri" href="https://wordle.jaxks.co" target="_blank" rel="noopener">[play wordle]</a></div>
+        <div class="body">
+          <pre class="art art-txt" aria-hidden="true"> ┌───┬───┬───┬───┬───┐
+ │ C │ <b>R</b> │ A │ N │ E │
+ ├───┼───┼───┼───┼───┤
+ │ <b>S</b> │ L │ <b>O</b> │ <b>O</b> │ <b>P</b> │
+ └───┴───┴───┴───┴───┘
+  still five letters!</pre>
+          <div class="txt">
+            <p class="desc">A just-for-fun take on the classic word game, made in 2022 because I, too, needed a JavaScript side quest. Still works! Still fun! Still five letters!</p>
+            <div class="acts"><span class="acc">↳</span> <a class="tlink pri" href="https://wordle.jaxks.co" target="_blank" rel="noopener">[play wordle]</a></div>
+          </div>
+        </div>
       </article>
       <article class="entry" tabindex="-1" data-id="cisco" data-name="work @ cisco">
         <div class="ls"><span class="dim">d---------</span> <span class="nm">cisco/</span> <span class="meta">ANGULAR · DATA VIZ</span></div>
-        <p class="desc">Angular dashboards, predictive models, and confidential financial data, so no, you can’t see the code.</p>
-        <div class="acts"><span class="acc">↳</span> <span class="dim">[classified]</span></div>
+        <div class="body">
+          <pre class="art art-txt" aria-hidden="true">  ┃                  ██
+  ┃        ██        ██
+  ┃   ██   ██   ██   ██
+  ┃   ██   ██   ██   ██
+  ┗━━━━━━━━━━━━━━━━━━━━━
+   ████ ███ ██████ ████
+     <b>[ CONFIDENTIAL ]</b></pre>
+          <div class="txt">
+            <p class="desc">Angular dashboards, predictive models and confidential financial data, so no, you can’t see the code (sorry!).</p>
+            <div class="acts"><span class="acc">↳</span> <span class="dim">[classified]</span></div>
+          </div>
+        </div>
       </article>
     </section>
 
@@ -193,7 +315,7 @@
     <div class="help"><kbd>J</kbd>/<kbd>K</kbd> MOVE . <kbd>↵</kbd> OPEN . <kbd>/</kbd> TYPE A COMMAND . <kbd>TAB</kbd> COMPLETE . <kbd>M</kbd> GLOBE MODE . <kbd>I</kbd> INVERT</div>
   </section>
 
-  <footer>© 2026 JACK SLOOP . HAND-CODED . NO DIV SOUP</footer>
+  <footer>© 2026 JACK SLOOP . SAN FRANCISCO</footer>
 </main>
 
 <script>
@@ -212,7 +334,7 @@
       ["mounting ~/mac ......... 2 projects", "ok"],
       ["mounting ~/more ........ 10 projects", "ok"],
       ["loading land.png ....... 1024x512", "ok"],
-      ["div soup ............... none found", "ok"],
+      ["warming up the globe ... spinning", "ok"],
       ["", ""], ["starting shell for jack@slooops", ""],
     ];
     let n = 0, done = false;
@@ -354,6 +476,53 @@
   }
   addEventListener("resize", resize); resize(); requestAnimationFrame(loop);
 
+  // ---------- ASCII previews: dither each project's real image into characters ----------
+  const RAMP = " .:-=+*#%@";
+  const arts = [...document.querySelectorAll("canvas.art-img")];
+  function drawArt(cv) {
+    const im = cv._img; if (!im || !im.complete) return;
+    const cols = +cv.dataset.cols, fs = 8, ctx2 = cv.getContext("2d");
+    ctx2.font = `${fs}px ${css("--mono")}`;
+    const acw = ctx2.measureText("M").width, ach = fs;
+    const iw = im.naturalWidth || 256, ih = im.naturalHeight || 256;
+    const rows = Math.max(4, Math.round(cols * (ih / iw) * (acw / ach)));
+    const S = 4, off = document.createElement("canvas"); off.width = cols * S; off.height = rows * S;
+    const og = off.getContext("2d", { willReadFrequently: true }); og.drawImage(im, 0, 0, off.width, off.height);
+    let px; try { px = og.getImageData(0, 0, off.width, off.height).data; } catch (e) { return; }
+    const d = Math.min(devicePixelRatio || 1, 2), Wc = cols * acw, Hc = rows * ach;
+    cv.width = Math.round(Wc * d); cv.height = Math.round(Hc * d); cv.style.width = Wc + "px"; cv.style.height = Hc + "px";
+    ctx2.setTransform(d, 0, 0, d, 0, 0); ctx2.font = `${fs}px ${css("--mono")}`; ctx2.textBaseline = "top";
+    const inv = document.body.classList.contains("invert"), fg = css("--fg");
+    const cells = [];
+    let lo = 1, hi = 0;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      let R = 0, G = 0, B = 0, A = 0;
+      for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+        const i = ((r * S + y) * off.width + c * S + x) * 4, a = px[i + 3] / 255;
+        R += px[i] * a; G += px[i + 1] * a; B += px[i + 2] * a; A += a;
+      }
+      if (A < S * S * .3) continue;
+      R /= A; G /= A; B /= A;
+      const lum = (.2126 * R + .7152 * G + .0722 * B) / 255;
+      lo = Math.min(lo, lum); hi = Math.max(hi, lum);
+      cells.push([r, c, R, G, B, lum]);
+    }
+    const span = Math.max(.08, hi - lo), k = RAMP.length - 1;
+    for (const [r, c, R, G, B, lum] of cells) {
+      const v = Math.pow(Math.max(0, (lum - lo) / span), 1.15);
+      if (v < .12) continue;
+      const f = v * k, bay = BAYER[(r & 3) * 4 + (c & 3)];
+      let q = Math.floor(f); if (f - q > bay) q++; q = Math.min(k, Math.max(1, q));
+      ctx2.fillStyle = inv ? fg : `rgb(${Math.round(R * .75 + 60)},${Math.round(G * .75 + 58)},${Math.round(B * .75 + 54)})`;
+      ctx2.fillText(RAMP[q], c * acw, r * ach);
+    }
+  }
+  arts.forEach(cv => {
+    const im = new Image(); cv._img = im;
+    im.onload = () => drawArt(cv);
+    im.src = cv.dataset.src;
+  });
+
   // ---------- keyboard navigation ----------
   const entries = [...document.querySelectorAll(".entry")];
   let sel = -1;
@@ -367,7 +536,7 @@
   entries.forEach(e => e.querySelector(".nm").addEventListener("click", () => { const a = e.querySelector("a.pri") || e.querySelector("a"); if (a) a.click(); }));
   entries.forEach((e, i) => e.addEventListener("mouseenter", () => { entries.forEach(x => x.classList.remove("sel")); sel = i; e.classList.add("sel"); }));
   const cli = document.getElementById("cli"), out = document.getElementById("out");
-  const invert = () => { document.body.classList.toggle("invert"); resize(); };
+  const invert = () => { document.body.classList.toggle("invert"); resize(); arts.forEach(drawArt); };
   addEventListener("keydown", e => {
     if (e.target === cli || e.metaKey || e.ctrlKey || e.altKey) return;
     const k = e.key;
@@ -387,7 +556,7 @@
     cat: (a) => { const e = a && find(a.toLowerCase().replace(/\/$/, "")); if (!e) return say(`cat: ${a || "?"}: no such project`); say(e.querySelector(".desc").textContent); },
     neofetch: () => {
       const d = document.createElement("div"); d.className = "card";
-      const rows = [["user", "jack@slooops"], ["role", "front-end engineer + designer"], ["os", "slooops.com (hand-coded html)"], ["host", "cloudflare"], ["shell", "this one"], ["location", "san francisco"], ["projects", String(entries.length)], ["uptime", Math.round(performance.now() / 1000) + "s"]];
+      const rows = [["user", "jack@slooops"], ["role", "front-end engineer + designer"], ["os", "slooops.com"], ["host", "cloudflare"], ["shell", "this one"], ["location", "san francisco"], ["projects", String(entries.length)], ["uptime", Math.round(performance.now() / 1000) + "s"]];
       rows.forEach(([k, v]) => { const b = document.createElement("b"); b.textContent = k; const s = document.createElement("span"); s.textContent = v; d.append(b, s); });
       out.appendChild(d);
     },
