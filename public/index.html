@@ -14,7 +14,7 @@
   body.invert { --bg:#e9e5da; --fg:#0a0a0a; --dim:#8a877d; --line:#c9c5b9; }
   * { box-sizing:border-box; margin:0; padding:0; }
   html { background:var(--bg); }
-  body { background:var(--bg); color:var(--fg); font:13px/1.55 var(--mono); -webkit-font-smoothing:antialiased; min-height:100vh; }
+  body { background:var(--bg); color:var(--fg); font:14px/1.55 var(--mono); -webkit-font-smoothing:antialiased; min-height:100vh; }
   a { color:inherit; text-decoration:none; }
   ::selection { background:var(--acc); color:var(--bg); }
   .dim { color:var(--dim); } .acc { color:var(--acc); }
@@ -41,7 +41,8 @@
   .tlink.pri:hover, .tlink.pri:focus-visible { background:var(--acc); color:var(--bg); }
   .entry { padding:8px 10px; margin:6px -10px; border-left:2px solid transparent; outline:none; }
   .entry .ls { white-space:pre-wrap; }
-  .entry .nm { font-weight:700; }
+  .entry .nm { font-weight:700; cursor:pointer; }
+  .entry .nm:hover { color:var(--acc); }
   .entry .meta { color:var(--dim); font-size:11px; letter-spacing:.04em; }
   .entry .desc { max-width:62ch; margin:2px 0 4px 11ch; color:color-mix(in srgb, var(--fg) 82%, var(--bg)); }
   .entry .acts { margin-left:11ch; }
@@ -54,6 +55,12 @@
   kbd { font:inherit; border:1px solid var(--dim); padding:0 4px; }
   .cursor { display:inline-block; width:.6em; height:1.1em; background:var(--acc); vertical-align:-2px; animation:blink 1.06s steps(1) infinite; }
   @keyframes blink { 50% { opacity:0; } }
+  #boot { position:fixed; inset:0; z-index:10; background:var(--bg); padding:28px 32px; overflow:hidden; cursor:pointer; }
+  #boot .line { white-space:pre; }
+  #boot .ok { color:var(--acc); }
+  #boot.gone { opacity:0; transition:opacity .35s; pointer-events:none; }
+  .card { display:grid; grid-template-columns:auto 1fr; gap:0 2ch; margin:4px 0; }
+  .card b { color:var(--acc); font-weight:400; }
   footer { color:var(--dim); font-size:11px; letter-spacing:.04em; text-transform:uppercase; }
   @media (max-width: 900px) {
     #globe-wrap { position:relative; width:100%; height:62vw; min-height:280px; }
@@ -66,6 +73,7 @@
 </style>
 </head>
 <body>
+<div id="boot" aria-hidden="true"></div>
 <div class="hud tl">
   <div class="title"><b>■</b>SLOOOPS // JACK_SLOOP</div>
   <div class="dim">SAN FRANCISCO . 37.77N 122.42W</div>
@@ -182,7 +190,7 @@
   <section class="block" aria-label="Command line">
     <div id="out" aria-live="polite"></div>
     <label class="prompt"><span class="ps1">jack@slooops:~$</span><input id="cli" autocomplete="off" spellcheck="false" aria-label="Type a command, like help"><span class="cursor" id="cur"></span></label>
-    <div class="help"><kbd>J</kbd>/<kbd>K</kbd> MOVE . <kbd>↵</kbd> OPEN . <kbd>/</kbd> TYPE A COMMAND . <kbd>M</kbd> GLOBE MODE . <kbd>I</kbd> INVERT</div>
+    <div class="help"><kbd>J</kbd>/<kbd>K</kbd> MOVE . <kbd>↵</kbd> OPEN . <kbd>/</kbd> TYPE A COMMAND . <kbd>TAB</kbd> COMPLETE . <kbd>M</kbd> GLOBE MODE . <kbd>I</kbd> INVERT</div>
   </section>
 
   <footer>© 2026 JACK SLOOP . HAND-CODED . NO DIV SOUP</footer>
@@ -190,6 +198,39 @@
 
 <script>
 (() => {
+  // ---------- boot (skippable, off with reduced motion) ----------
+  const bootEl = document.getElementById("boot");
+  const reduceBoot = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let seen = false; try { seen = sessionStorage.getItem("booted") === "1"; } catch (e) {}
+  if (reduceBoot || seen) bootEl.remove();
+  else {
+    try { sessionStorage.setItem("booted", "1"); } catch (e) {}
+    const LINES = [
+      ["SLOOOPS BIOS v26.12", ""], ["", ""],
+      ["checking memory ........ 640K", "ok"],
+      ["mounting ~/featured .... 2 projects", "ok"],
+      ["mounting ~/mac ......... 2 projects", "ok"],
+      ["mounting ~/more ........ 10 projects", "ok"],
+      ["loading land.png ....... 1024x512", "ok"],
+      ["div soup ............... none found", "ok"],
+      ["", ""], ["starting shell for jack@slooops", ""],
+    ];
+    let n = 0, done = false;
+    const finish = () => { if (done) return; done = true; bootEl.classList.add("gone"); setTimeout(() => bootEl.remove(), 400); };
+    const step = () => {
+      if (done) return;
+      if (n >= LINES.length) return setTimeout(finish, 260);
+      const [txt, ok] = LINES[n++], d = document.createElement("div");
+      d.className = "line"; d.textContent = txt;
+      if (ok) { const s = document.createElement("span"); s.className = "ok"; s.textContent = "  [" + ok.toUpperCase() + "]"; d.appendChild(s); }
+      bootEl.appendChild(d); setTimeout(step, 70 + Math.random() * 60);
+    };
+    step();
+    bootEl.addEventListener("click", finish);
+    addEventListener("keydown", finish, { once: true });
+    setTimeout(finish, 3000);
+  }
+
   // ---------- clock ----------
   const clock = document.getElementById("clock");
   const tick = () => {
@@ -239,7 +280,7 @@
     colors = { fg: css("--fg"), dim: css("--dim"), line: css("--line"), acc: css("--acc"), bg: css("--bg") };
     document.getElementById("gridinfo").textContent = `GRID ${cols}×${rows} . ${cols * rows} CELLS`;
   }
-  let yaw = 2.1, pitch = 0.42, vyaw = 0.0025;
+  let yaw = 2.15, pitch = 0.5, vyaw = 0.0025;
   const Lv = (() => { const v = [-.38, .42, .82], n = Math.hypot(...v); return v.map(c => c / n); })();
   function draw(t) {
     const R = Math.min(W, H) * 0.4, cx = W / 2, cy = H / 2;
@@ -280,6 +321,21 @@
         put(m.ocean[q], colors.line, c, r);
       }
     }
+    // San Francisco: 37.77N 122.42W
+    const la = 37.77 * Math.PI / 180, lo = -122.42 * Math.PI / 180;
+    const x2 = Math.cos(la) * Math.sin(lo), y1 = Math.sin(la), z2 = Math.cos(la) * Math.cos(lo);
+    const px = cyw * x2 - syw * z2, z1 = syw * x2 + cyw * z2;
+    const py = cp * y1 + sp * z1, pz = -sp * y1 + cp * z1;
+    if (pz > .05) {
+      const pc = Math.round((px * R + cx) / cw - .5), pr = Math.round((cy - py * R) / ch - .5);
+      const on = Math.floor(t / 500) % 2 === 0 || reduce;
+      ctx.fillStyle = colors.bg; ctx.fillRect(pc * cw - 1, pr * ch, cw + 2, ch);
+      ctx.fillStyle = colors.acc; ctx.fillText(on ? "◉" : "○", pc * cw, pr * ch);
+      const label = "← SF . JACK IS HERE";
+      ctx.fillStyle = colors.bg; ctx.fillRect((pc + 2) * cw - 2, pr * ch, label.length * cw + 4, ch);
+      ctx.fillStyle = colors.fg; ctx.fillText(label, (pc + 2) * cw, pr * ch);
+      last = null;
+    }
   }
   let dragging = null;
   cv.addEventListener("pointerdown", e => { cv.setPointerCapture(e.pointerId); dragging = { x: e.clientX, y: e.clientY }; cv.classList.add("dragging"); vyaw = 0; });
@@ -308,6 +364,7 @@
     entries[sel].focus({ preventScroll: true });
     entries[sel].scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
   };
+  entries.forEach(e => e.querySelector(".nm").addEventListener("click", () => { const a = e.querySelector("a.pri") || e.querySelector("a"); if (a) a.click(); }));
   entries.forEach((e, i) => e.addEventListener("mouseenter", () => { entries.forEach(x => x.classList.remove("sel")); sel = i; e.classList.add("sel"); }));
   const cli = document.getElementById("cli"), out = document.getElementById("out");
   const invert = () => { document.body.classList.toggle("invert"); resize(); };
@@ -326,7 +383,15 @@
   const say = (txt, cls) => { const d = document.createElement("div"); d.className = "line " + (cls || ""); d.textContent = txt; out.appendChild(d); };
   const find = q => entries.find(e => e.dataset.id === q || e.dataset.name === q || e.dataset.id.startsWith(q) || e.dataset.name.startsWith(q));
   const CMDS = {
-    help: () => say("commands: ls . open <project> . cd <project> . whoami . globe . mode . invert . clear . sudo"),
+    help: () => say("commands: ls . cat <project> . open <project> . cd <project> . whoami . neofetch . globe . mode . invert . history . clear . sudo"),
+    cat: (a) => { const e = a && find(a.toLowerCase().replace(/\/$/, "")); if (!e) return say(`cat: ${a || "?"}: no such project`); say(e.querySelector(".desc").textContent); },
+    neofetch: () => {
+      const d = document.createElement("div"); d.className = "card";
+      const rows = [["user", "jack@slooops"], ["role", "front-end engineer + designer"], ["os", "slooops.com (hand-coded html)"], ["host", "cloudflare"], ["shell", "this one"], ["location", "san francisco"], ["projects", String(entries.length)], ["uptime", Math.round(performance.now() / 1000) + "s"]];
+      rows.forEach(([k, v]) => { const b = document.createElement("b"); b.textContent = k; const s = document.createElement("span"); s.textContent = v; d.append(b, s); });
+      out.appendChild(d);
+    },
+    history: () => hist.forEach((h, i) => say(String(i + 1).padStart(4) + "  " + h)),
     ls: () => say(["subnet", "orrery", "sleepless", "dusk", "globe", "moonbeam", "pebbles", "daily-dough", "storybook", "community", "print", "design", "wordle", "cisco"].join("  ")),
     whoami: () => say("jack sloop. front-end engineer + designer. san francisco."),
     globe: () => location.href = "/globe/",
@@ -343,11 +408,25 @@
     },
     cd: (a) => { const e = a && find(a.toLowerCase().replace(/\/$/, "")); if (!e) return say(`cd: ${a || "?"}: no such directory`); select(entries.indexOf(e)); },
   };
+  const hist = []; let hi = 0;
+  const ids = entries.map(e => e.dataset.id);
   cli.addEventListener("keydown", e => {
     if (e.key === "Escape") { cli.blur(); return; }
+    if (e.key === "ArrowUp" && hist.length) { e.preventDefault(); hi = Math.max(0, hi - 1); cli.value = hist[hi]; return; }
+    if (e.key === "ArrowDown" && hist.length) { e.preventDefault(); hi = Math.min(hist.length, hi + 1); cli.value = hist[hi] || ""; return; }
+    if (e.key === "Tab") {
+      e.preventDefault();
+      const parts = cli.value.split(/\s+/), last = (parts[parts.length - 1] || "").toLowerCase();
+      const pool = parts.length > 1 ? ids : Object.keys(CMDS);
+      const hits = pool.filter(x => x.startsWith(last));
+      if (hits.length === 1) { parts[parts.length - 1] = hits[0]; cli.value = parts.join(" ") + " "; }
+      else if (hits.length > 1) say(hits.join("  "), "dim");
+      return;
+    }
     if (e.key !== "Enter") return;
     const raw = cli.value.trim(); cli.value = "";
     if (!raw) return;
+    hist.push(raw); hi = hist.length;
     say("jack@slooops:~$ " + raw, "dim");
     const [c, ...rest] = raw.split(/\s+/);
     (CMDS[c.toLowerCase()] || (() => say(`${c}: command not found. try help`)))(rest.join(" "));
