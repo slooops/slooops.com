@@ -6,6 +6,21 @@
 <title>Jack Sloop • Portfolio</title>
 <meta name="description" content="Jack Sloop: front-end engineer and designer in San Francisco. iOS apps, interactive web projects, and editorial design.">
 <meta name="theme-color" content="#7f7fae">
+<link rel="canonical" href="https://slooops.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23fff' stroke='%23000' stroke-width='3'/%3E%3Cpath d='M16 2a14 14 0 0 1 0 28z' fill='%23000'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://slooops.com/">
+<meta property="og:title" content="Jack Sloop • Portfolio">
+<meta property="og:description" content="Jack Sloop: front-end engineer and designer in San Francisco. iOS apps, interactive web projects, and editorial design.">
+<meta property="og:image" content="https://slooops.com/assets/img/jacksloop.png">
+<meta name="twitter:card" content="summary">
+<noscript><style>
+  #splash, .hint, #w-terminal, #w-trash, .close, .zoom { display:none !important; }
+  body { overflow:auto; }
+  #desk { padding:34px 12px 40px; display:flex; flex-direction:column; align-items:center; gap:14px; }
+  .win, .win[hidden] { display:flex; position:relative; max-height:none; max-width:100%; }
+  .icons { display:none; }
+</style></noscript>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap">
 <style>
   :root { --hi:#fff; --face:#dedede; --sh:#888; --ink:#000; --sel:#2a2acc; }
@@ -90,7 +105,7 @@
   .tbody .tp { color:#ff4f1a; }
   .tbody .dim { color:#6b6a64; }
   .tbody a { color:#ff4f1a; text-decoration:none; }
-  #dglobe { width:100%; height:300px; display:block; cursor:grab; touch-action:none; margin:4px 0; flex:1; }
+  #dglobe { width:100%; height:250px; display:block; cursor:grab; touch-action:none; margin:4px 0; flex:1; }
   .win.max #dglobe { height:auto; }
   .covs { list-style:none; display:grid; grid-template-columns:repeat(auto-fill, minmax(104px, 1fr)); gap:14px 12px; }
   .cov { display:flex; flex-direction:column; align-items:center; text-align:center; text-decoration:none; padding:4px; }
@@ -109,6 +124,16 @@
   .sbar { height:10px; border:1px solid #000; }
   .sbar i { display:block; height:100%; width:0; background:#000; animation:load .9s steps(12) forwards; }
   @keyframes load { to { width:100%; } }
+  .win.shade { max-height:none; }
+  .win.shade > :not(.tbar) { display:none; }
+  .win.shade .tbar { border-bottom:0; }
+  body.pat-plain { background-image:none; background-color:#7d7db0; }
+  body.pat-weave { background-image:repeating-linear-gradient(45deg, rgba(0,0,0,.16) 0 1px, transparent 1px 4px), repeating-linear-gradient(-45deg, rgba(0,0,0,.16) 0 1px, transparent 1px 4px); background-size:auto; background-position:0 0; }
+  body.pat-dots { background-image:radial-gradient(rgba(0,0,0,.25) 1px, transparent 1.2px); background-size:6px 6px; background-position:0 0; }
+  body.pat-tiles { background-color:#5f8f8a; background-image:linear-gradient(rgba(0,0,0,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,.18) 1px, transparent 1px); background-size:12px 12px; background-position:0 0; }
+  .tout { white-space:pre-wrap; margin:0; font:inherit; max-height:7.2em; overflow:auto; }
+  .tin { display:flex; gap:6px; align-items:baseline; }
+  .tin input { flex:1; min-width:0; background:transparent; border:0; outline:none; color:inherit; font:inherit; caret-color:#ff4f1a; }
   .hint { position:fixed; left:16px; bottom:12px; color:#fff; font-size:11px; font-weight:600; text-shadow:1px 1px 0 #000; }
   @media (max-width: 760px) {
     body { overflow:auto; }
@@ -136,7 +161,7 @@
   <div class="m"><button aria-expanded="false" aria-haspopup="true">Elsewhere</button>
     <div class="dd" hidden><a href="https://apps.apple.com/us/developer/jacob-sloop/id6823783185" target="_blank" rel="noopener">My Apps</a><a href="https://github.com/slooops" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/jack-sloop/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:jacobsloop@gmail.com">Email</a></div></div>
   <div class="m opt"><button aria-expanded="false" aria-haspopup="true">Special</button>
-    <div class="dd" hidden><button data-act="restart">Restart…</button><button data-open="trash">Empty Trash…</button><button data-act="shake">Shake Window</button></div></div>
+    <div class="dd" hidden><button data-act="restart">Restart…</button><button data-open="trash">Empty Trash…</button><button data-act="shake">Shake Window</button><hr><button data-act="pattern">Change Desktop Pattern</button></div></div>
   <span class="clock" id="clock"></span>
 </nav>
 
@@ -297,11 +322,13 @@
       <div class="tline"><span class="tp">jack@slooops:~$</span> globe --spin</div>
       <canvas id="dglobe" aria-label="A spinning Earth drawn in text characters. Drag to rotate."></canvas>
       <div class="tline dim">drag to rotate . <a href="/globe/">open the full globe →</a></div>
+      <pre class="tout" id="tout" aria-live="polite"></pre>
+      <form class="tin" id="tin" autocomplete="off"><label class="tp" for="tcmd">jack@slooops:~$</label><input id="tcmd" spellcheck="false" autocapitalize="off" placeholder="type help"></form>
     </div>
   </section>
 </main>
 <div id="splash" aria-hidden="true"><div class="sbox"><div class="slogo">◐</div><div class="stitle">Welcome to Slooops</div><div class="sbar"><i></i></div></div></div>
-<div class="hint">Double-click an icon to open it, and drag windows around by their title bars.</div>
+<div class="hint">Double-click an icon to open it, drag windows around by their title bars, and double-click a title bar to roll it up. The Terminal takes commands too, try help.</div>
 
 <script>
 (() => {
@@ -377,7 +404,7 @@
     w.addEventListener("pointerdown", () => focusWin(w));
     w.querySelector(".close").addEventListener("click", e => { e.stopPropagation(); close(w); });
     const zb = w.querySelector(".zoom");
-    if (zb) zb.addEventListener("click", e => { e.stopPropagation(); w.classList.toggle("max"); focusWin(w); });
+    if (zb) zb.addEventListener("click", e => { e.stopPropagation(); w.classList.remove("shade"); w.classList.toggle("max"); focusWin(w); });
     const bar = w.querySelector(".tbar");
     let drag = null;
     bar.addEventListener("pointerdown", e => {
@@ -387,6 +414,7 @@
       drag = { dx: e.clientX - r.left, dy: e.clientY - r.top };
       bar.style.cursor = "grabbing";
     });
+    bar.addEventListener("dblclick", e => { if (mobile() || e.target.closest(".close, .zoom") || w.classList.contains("max")) return; w.classList.toggle("shade"); });
     bar.addEventListener("pointermove", e => { if (drag) place(w, e.clientX - drag.dx, e.clientY - drag.dy); });
     const end = () => { drag = null; bar.style.cursor = ""; };
     bar.addEventListener("pointerup", end); bar.addEventListener("pointercancel", end);
@@ -412,6 +440,63 @@
     restart: () => { document.body.style.transition = "filter .4s"; document.body.style.filter = "brightness(0)"; setTimeout(() => location.reload(), 500); },
     shake: () => { const a = document.querySelector(".win.active"); if (!a) return; a.animate([{ transform: "translateX(0)" }, { transform: "translateX(-8px)" }, { transform: "translateX(8px)" }, { transform: "translateX(0)" }], { duration: 260, iterations: 2 }); },
   };
+  const PATS = ["dither", "weave", "dots", "tiles", "plain"];
+  const setPat = name => { PATS.forEach(p => document.body.classList.remove("pat-" + p)); if (name !== "dither") document.body.classList.add("pat-" + name); };
+  let pat = "dither"; try { pat = localStorage.getItem("desk-pat") || "dither"; } catch (e) {}
+  if (!PATS.includes(pat)) pat = "dither";
+  setPat(pat);
+  ACTS.pattern = () => { pat = PATS[(PATS.indexOf(pat) + 1) % PATS.length]; setPat(pat); try { localStorage.setItem("desk-pat", pat); } catch (e) {} };
+
+  // ---------- Terminal commands ----------
+  (() => {
+    const out = document.getElementById("tout"), form = document.getElementById("tin"), input = document.getElementById("tcmd");
+    const ids = [...document.querySelectorAll(".win[id^='w-']")].map(w => w.id.slice(2));
+    const say = t => { out.textContent += (out.textContent ? "\n" : "") + t; out.scrollTop = out.scrollHeight; };
+    const hist = []; let hi = 0;
+    const CMDS = {
+      help: () => "try ls, open <thing>, whoami, globe, pattern, clear",
+      ls: () => ids.filter(i => !["terminal", "featured", "mac", "more"].includes(i)).join("  "),
+      whoami: () => "jack, front-end engineer and designer in SF. make yourself at home",
+      pwd: () => "/home/jack (the nice part of the internet)",
+      date: () => new Date().toLocaleString("en-US", { timeZone: "America/Los_Angeles" }),
+      globe: () => { location.href = "/globe/"; return "taking you there..."; },
+      orrery: () => { location.href = "/orrery/"; return "taking you there..."; },
+      pattern: () => { ACTS.pattern(); return "new wallpaper, who dis"; },
+      clear: () => { out.textContent = ""; return null; },
+      exit: () => { close(document.getElementById("w-terminal")); return null; },
+      sudo: () => "nice try",
+      rm: () => "the trash is already empty, I promise",
+      vim: () => "you'll never leave. I'm protecting you",
+      emacs: () => "no",
+      hello: () => "hi!! :)",
+      hi: () => "hey!",
+    };
+    const run = line => {
+      const [cmd, ...rest] = line.trim().split(/\s+/), arg = rest.join(" ").toLowerCase();
+      if (!cmd) return null;
+      const c = cmd.toLowerCase();
+      if (c === "open" || c === "cd") {
+        if (!arg) return "open what? try ls";
+        const id = ids.find(i => i === arg) || ids.find(i => i.startsWith(arg.replace(/\s+/g, "-")));
+        if (!id) return "couldn't find " + arg + " (try ls)";
+        open(id); return "opening " + id;
+      }
+      if (c === "man") return "there's no manual, I just made it up as I went";
+      return CMDS[c] ? CMDS[c](arg) : "command not found: " + cmd + " (try help)";
+    };
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const line = input.value; input.value = "";
+      if (line.trim()) { hist.push(line); hi = hist.length; }
+      say("$ " + line);
+      const r = run(line); if (r) say(r);
+    });
+    input.addEventListener("keydown", e => {
+      if (e.key === "ArrowUp" && hi > 0) { input.value = hist[--hi]; e.preventDefault(); }
+      else if (e.key === "ArrowDown") { hi = Math.min(hist.length, hi + 1); input.value = hist[hi] || ""; e.preventDefault(); }
+      e.stopPropagation();
+    });
+  })();
   document.querySelectorAll("[data-act]").forEach(b => b.addEventListener("click", () => { closeMenus(); ACTS[b.dataset.act](); }));
   // ---------- ASCII globe in the Terminal window ----------
   (() => {
