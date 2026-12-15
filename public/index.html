@@ -57,9 +57,12 @@
   .phead h3 { font-size:18px; font-weight:800; line-height:1.1; }
   .meta { color:#555; font-size:12px; }
   .btns { display:flex; flex-wrap:wrap; gap:10px; margin-top:6px; align-items:center; }
-  .pbtn { display:inline-block; text-decoration:none; font-weight:600; padding:3px 14px; border:1px solid #000; border-radius:8px; background:#fff; white-space:nowrap; }
-  .pbtn.def { box-shadow:0 0 0 2px #fff, 0 0 0 5px #000; margin:0 4px; }
-  .pbtn:active, .pbtn:focus-visible { background:#000; color:#fff; outline:none; }
+  .pbtn { display:inline-block; text-decoration:none; font-weight:700; padding:4px 14px; border:2px solid #000; border-radius:0; background:#fff; white-space:nowrap; box-shadow:3px 3px 0 #000; position:relative; }
+  .pbtn.def { outline:2px solid #000; outline-offset:3px; margin:0 6px 0 4px; }
+  .pbtn:hover { background:#000; color:#fff; }
+  .pbtn:active { box-shadow:none; transform:translate(3px, 3px); background:#000; color:#fff; }
+  .pbtn:focus-visible { background:#000; color:#fff; outline:2px solid #000; outline-offset:3px; }
+  .btns { gap:14px; }
   .locked { color:#555; }
   .finfo { display:flex; justify-content:space-between; border-bottom:1px solid #000; padding:2px 10px; font-size:11px; flex:none; box-shadow:inset 0 -2px 0 #fff, inset 0 -3px 0 #000; padding-bottom:5px; }
   .list { list-style:none; padding:6px; }
@@ -82,6 +85,13 @@
   .win.max { left:8px !important; top:32px !important; width:calc(100vw - 16px) !important; height:calc(100vh - 44px); max-height:none; }
   .win.max .wbody { flex:1; }
   .printwin { width:520px; }
+  .termwin { width:440px; }
+  .tbody { background:#0a0a0a; color:#e9e5da; font:12px/1.4 ui-monospace, Menlo, Consolas, monospace; padding:8px 10px 10px; flex:1; display:flex; flex-direction:column; min-height:0; -webkit-font-smoothing:antialiased; }
+  .tbody .tp { color:#ff4f1a; }
+  .tbody .dim { color:#6b6a64; }
+  .tbody a { color:#ff4f1a; text-decoration:none; }
+  #dglobe { width:100%; height:300px; display:block; cursor:grab; touch-action:none; margin:4px 0; flex:1; }
+  .win.max #dglobe { height:auto; }
   .covs { list-style:none; display:grid; grid-template-columns:repeat(auto-fill, minmax(104px, 1fr)); gap:14px 12px; }
   .cov { display:flex; flex-direction:column; align-items:center; text-align:center; text-decoration:none; padding:4px; }
   .cov img { width:84px; height:112px; object-fit:cover; border:1px solid #000; box-shadow:2px 2px 0 #000; background:#eee; }
@@ -130,14 +140,14 @@
   <span class="clock" id="clock"></span>
 </nav>
 
-<ul class="icons" aria-label="Desktop"><li><button class="dicon" data-open="featured"><span class="ii"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 8h16l4 4h24v26H2z" fill="#c9c9ff" stroke="#000" stroke-width="2"/><path d="M2 14h44" stroke="#000" stroke-width="2"/></svg></span><span class="il">Featured</span></button></li><li><button class="dicon" data-open="mac"><span class="ii"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 8h16l4 4h24v26H2z" fill="#c9c9ff" stroke="#000" stroke-width="2"/><path d="M2 14h44" stroke="#000" stroke-width="2"/></svg></span><span class="il">Mac Apps</span></button></li><li><button class="dicon" data-open="more"><span class="ii"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 8h16l4 4h24v26H2z" fill="#c9c9ff" stroke="#000" stroke-width="2"/><path d="M2 14h44" stroke="#000" stroke-width="2"/></svg></span><span class="il">More Work</span></button></li><li><button class="dicon" data-open="about"><span class="ii"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M2 2h26l10 10v34H2z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M28 2v10h10" fill="#ddd" stroke="#000" stroke-width="2"/><path d="M8 20h24M8 26h24M8 32h24M8 38h16" stroke="#000" stroke-width="2"/></svg></span><span class="il">About Jack</span></button></li><li><button class="dicon" data-open="print-archive"><span class="ii"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 8h16l4 4h24v26H2z" fill="#c9c9ff" stroke="#000" stroke-width="2"/><path d="M2 14h44" stroke="#000" stroke-width="2"/></svg></span><span class="il">Print Archive</span></button></li><li class="trash"><button class="dicon" data-open="trash"><span class="ii"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M6 12h28l-3 33H9z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M3 8h34v5H3zM15 4h10v4H15z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M14 18v22M20 18v22M26 18v22" stroke="#000" stroke-width="1.5"/></svg></span><span class="il">Trash</span></button></li><li><a class="dicon" href="/globe/"><span class="ii"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="#9fd4ff" stroke="#000" stroke-width="2"/><path d="M9 14c6 2 8 8 5 12s2 8 6 10M26 4c-2 6 4 8 8 7s6 6 4 10M22 3v38M3 22h38" fill="none" stroke="#000" stroke-width="1.5"/></svg></span><span class="il">Globe</span></a></li></ul>
+<ul class="icons" aria-label="Desktop"><li><button class="dicon" data-open="featured"><span class="ii"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 8h16l4 4h24v26H2z" fill="#c9c9ff" stroke="#000" stroke-width="2"/><path d="M2 14h44" stroke="#000" stroke-width="2"/></svg></span><span class="il">Featured</span></button></li><li><button class="dicon" data-open="mac"><span class="ii"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 8h16l4 4h24v26H2z" fill="#c9c9ff" stroke="#000" stroke-width="2"/><path d="M2 14h44" stroke="#000" stroke-width="2"/></svg></span><span class="il">Mac Apps</span></button></li><li><button class="dicon" data-open="more"><span class="ii"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 8h16l4 4h24v26H2z" fill="#c9c9ff" stroke="#000" stroke-width="2"/><path d="M2 14h44" stroke="#000" stroke-width="2"/></svg></span><span class="il">More Work</span></button></li><li><button class="dicon" data-open="about"><span class="ii"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M2 2h26l10 10v34H2z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M28 2v10h10" fill="#ddd" stroke="#000" stroke-width="2"/><path d="M8 20h24M8 26h24M8 32h24M8 38h16" stroke="#000" stroke-width="2"/></svg></span><span class="il">About Jack</span></button></li><li><button class="dicon" data-open="print-archive"><span class="ii"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 8h16l4 4h24v26H2z" fill="#c9c9ff" stroke="#000" stroke-width="2"/><path d="M2 14h44" stroke="#000" stroke-width="2"/></svg></span><span class="il">Print Archive</span></button></li><li class="trash"><button class="dicon" data-open="trash"><span class="ii"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M6 12h28l-3 33H9z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M3 8h34v5H3zM15 4h10v4H15z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M14 18v22M20 18v22M26 18v22" stroke="#000" stroke-width="1.5"/></svg></span><span class="il">Trash</span></button></li><li><button class="dicon" data-open="terminal"><span class="ii"><svg viewBox="0 0 44 40" aria-hidden="true"><rect x="2" y="2" width="40" height="32" fill="#000" stroke="#000" stroke-width="2"/><path d="M8 12l6 5-6 5M17 23h9" fill="none" stroke="#fff" stroke-width="2.5"/><rect x="12" y="34" width="20" height="4" fill="#fff" stroke="#000" stroke-width="2"/></svg></span><span class="il">Terminal</span></button></li><li><a class="dicon" href="/globe/"><span class="ii"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="#9fd4ff" stroke="#000" stroke-width="2"/><path d="M9 14c6 2 8 8 5 12s2 8 6 10M26 4c-2 6 4 8 8 7s6 6 4 10M22 3v38M3 22h38" fill="none" stroke="#000" stroke-width="1.5"/></svg></span><span class="il">Globe</span></a></li></ul>
 
 <main id="desk">
   <section class="win about" id="w-about" data-title="About Jack" aria-labelledby="t-about">
     <div class="tbar"><button class="close" aria-label="Close About Jack"></button><h2 id="t-about">About Jack</h2><button class="zoom" aria-label="Zoom About Jack"></button></div>
     <div class="wbody">
       <img class="me" src="assets/img/jacksloop.png" alt="Jack Sloop">
-      <div><h3>Hi, I’m Jack!</h3><p>I’m a front-end engineer and designer based in San Francisco. I specialize in building beautiful, reusable UI component systems in Angular and React. During the day I work at Cisco, making big dashboards full of cool data visualizations. After dark, I make iPhone apps and odd little web machines.</p><p>This site is hand-coded, hosted on Cloudflare, and refreshingly free of div soup.</p></div>
+      <div><h3>Hi, I’m Jack!</h3><p>I’m a front-end engineer and designer in San Francisco, and I love building beautiful, reusable UI component systems in Angular and React. By day I’m at Cisco making big dashboards full of data viz, and after dark I make iPhone apps and odd little web machines (some more useful than others!).</p></div>
       <div class="btns"><a class="pbtn def" href="https://apps.apple.com/us/developer/jacob-sloop/id6823783185" target="_blank" rel="noopener">My Apps</a> <a class="pbtn" href="https://github.com/slooops" target="_blank" rel="noopener">GitHub</a> <a class="pbtn" href="https://www.linkedin.com/in/jack-sloop/" target="_blank" rel="noopener">LinkedIn</a> <a class="pbtn" href="mailto:jacobsloop@gmail.com">Email</a></div>
     </div>
   </section>
@@ -162,7 +172,7 @@
     <div class="tbar"><button class="close" aria-label="Close Subnet"></button><h2 id="t-subnet">Subnet</h2><button class="zoom" aria-label="Zoom Subnet"></button></div>
     <div class="wbody">
       <div class="phead"><span class="picon"><img src="assets/img/subnet-icon.png" alt="" width="40" height="40"></span><div><h3>Subnet</h3><p class="meta">iPhone &amp; iPad · Out now</p></div></div>
-      <p>A real-time node-conquest game, built in SwiftUI. Push load across a hex or circuit-board grid and take the whole subnet before the red daemon does. No ads, no tracking, fully offline.</p>
+      <p>A real-time node conquest game I built in SwiftUI! Push load across a hex or circuit board grid and take the whole subnet before the red daemon does. No ads, no tracking, and it works totally offline.</p>
       <div class="btns"><a class="pbtn def" href="https://apps.apple.com/us/app/sub-net/id6823783183" target="_blank" rel="noopener">Get It Free on the App Store</a> <a class="pbtn" href="/subnet/">More</a></div>
     </div>
   </section>
@@ -170,7 +180,7 @@
     <div class="tbar"><button class="close" aria-label="Close Orrery"></button><h2 id="t-orrery">Orrery</h2><button class="zoom" aria-label="Zoom Orrery"></button></div>
     <div class="wbody">
       <div class="phead"><span class="picon"><img src="orrery/favicon.svg" alt="" width="40" height="40"></span><div><h3>Orrery</h3><p class="meta">Web · React &amp; TypeScript</p></div></div>
-      <p>I learned horoscopes are deterministic: a birth date, time, and place go in, planet positions and angles come out, and lookup tables turn them into sentences. Nothing is random, so you can calculate every horoscope ever. Orrery is that machine with the cover off, built on real astronomy.</p>
+      <p>Turns out horoscopes are deterministic, so a birth date, time and place go in, planet positions and angles come out, and lookup tables turn them into sentences. Nothing’s random, so you can calculate every horoscope ever! Orrery is that machine with the cover off (built on real astronomy, I promise).</p>
       <div class="btns"><a class="pbtn def" href="/orrery/">Open the Machine</a></div>
     </div>
   </section>
@@ -178,7 +188,7 @@
     <div class="tbar"><button class="close" aria-label="Close Sleepless"></button><h2 id="t-sleepless">Sleepless</h2><button class="zoom" aria-label="Zoom Sleepless"></button></div>
     <div class="wbody">
       <div class="phead"><span class="picon"><img src="sleepless/icon.png" alt="" width="40" height="40"></span><div><h3>Sleepless</h3><p class="meta">macOS menu bar · Free download</p></div></div>
-      <p>Keeps your Mac awake for a set time, or forever. Pick a duration in the menu bar and it's on, with a countdown next to the icon. One Swift file, no background processes.</p>
+      <p>Keeps your Mac awake for a set time, or forever if you want. Pick a duration in the menu bar and you get a countdown right next to the icon, and it’s all one Swift file with no background processes.</p>
       <div class="btns"><a class="pbtn def" href="/sleepless/Sleepless.zip" download>Download for Mac</a> <a class="pbtn" href="/sleepless/">More</a></div>
     </div>
   </section>
@@ -186,7 +196,7 @@
     <div class="tbar"><button class="close" aria-label="Close Dusk"></button><h2 id="t-dusk">Dusk</h2><button class="zoom" aria-label="Zoom Dusk"></button></div>
     <div class="wbody">
       <div class="phead"><span class="picon"><img src="dusk/icon.png" alt="" width="40" height="40"></span><div><h3>Dusk</h3><p class="meta">macOS menu bar · Free download</p></div></div>
-      <p>Dims your external monitor's real backlight after sunset and brings it back at sunrise, timed to where you are. Talks to the monitor over DDC, so it's not just a dark overlay.</p>
+      <p>Dims your external monitor’s actual backlight after sunset and brings it back at sunrise, timed to wherever you are. It talks to the monitor over DDC, so it’s not just a dark overlay!</p>
       <div class="btns"><a class="pbtn def" href="/dusk/Dusk.zip" download>Download for Mac</a> <a class="pbtn" href="/dusk/">More</a></div>
     </div>
   </section>
@@ -194,7 +204,7 @@
     <div class="tbar"><button class="close" aria-label="Close Globe"></button><h2 id="t-globe">Globe</h2><button class="zoom" aria-label="Zoom Globe"></button></div>
     <div class="wbody">
       <div class="phead"><span class="picon"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M2 2h26l10 10v34H2z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M28 2v10h10" fill="#ddd" stroke="#000" stroke-width="2"/><path d="M8 20h24M8 26h24M8 32h24M8 38h16" stroke="#000" stroke-width="2"/></svg></span><div><h3>Globe</h3><p class="meta">Web · Canvas</p></div></div>
-      <p>A spinnable Earth drawn entirely in dithered text characters, with real coastlines and topography. Drag to rotate, scroll to zoom all the way into the Himalayas, and press M to swap character sets.</p>
+      <p>A spinnable Earth drawn entirely in dithered text characters, with real coastlines and topography. Drag to rotate, scroll to zoom all the way into the Himalayas, and press M to swap character sets!</p>
       <div class="btns"><a class="pbtn def" href="/globe/">Spin It</a></div>
     </div>
   </section>
@@ -202,7 +212,7 @@
     <div class="tbar"><button class="close" aria-label="Close Moonbeam"></button><h2 id="t-moonbeam">Moonbeam</h2><button class="zoom" aria-label="Zoom Moonbeam"></button></div>
     <div class="wbody">
       <div class="phead"><span class="picon"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M2 2h26l10 10v34H2z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M28 2v10h10" fill="#ddd" stroke="#000" stroke-width="2"/><path d="M8 20h24M8 26h24M8 32h24M8 38h16" stroke="#000" stroke-width="2"/></svg></span><div><h3>Moonbeam</h3><p class="meta">iPhone &amp; iPad · Coming next</p></div></div>
-      <p>A REM sleep calculator built in Swift, and a frustration with the fact that most sleep apps have a subscription fee? I'm literally just calculating 1.5 hrs onto my bedtime, and I wanted a nice UI to do it. So here we are. Next up on the App Store.</p>
+      <p>A REM sleep calculator built in Swift, because why do most sleep apps have a subscription fee? I’m literally just adding 1.5 hrs onto my bedtime, and I wanted a nice UI to do it, so here we are. Next up on the App Store!</p>
       <div class="btns"><a class="pbtn def" href="/moonbeam/">Coming Soon</a> <a class="pbtn" href="https://github.com/slooops/Moonbeam" target="_blank" rel="noopener">Repo</a></div>
     </div>
   </section>
@@ -210,7 +220,7 @@
     <div class="tbar"><button class="close" aria-label="Close Pebbles"></button><h2 id="t-pebbles">Pebbles</h2><button class="zoom" aria-label="Zoom Pebbles"></button></div>
     <div class="wbody">
       <div class="phead"><span class="picon"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M2 2h26l10 10v34H2z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M28 2v10h10" fill="#ddd" stroke="#000" stroke-width="2"/><path d="M8 20h24M8 26h24M8 32h24M8 38h16" stroke="#000" stroke-width="2"/></svg></span><div><h3>Pebbles</h3><p class="meta">iPhone · In beta</p></div></div>
-      <p>A small, private iPhone app for sending everyday photos and videos to friends. No feed, no ads, no phone number. Built in SwiftUI on Supabase.</p>
+      <p>A small, private iPhone app for sending everyday photos and videos to friends. No feed, no ads, no phone number, just SwiftUI on Supabase.</p>
       <div class="btns"><a class="pbtn def" href="/pebbles/">In Beta</a></div>
     </div>
   </section>
@@ -218,7 +228,7 @@
     <div class="tbar"><button class="close" aria-label="Close Daily Dough"></button><h2 id="t-daily-dough">Daily Dough</h2><button class="zoom" aria-label="Zoom Daily Dough"></button></div>
     <div class="wbody">
       <div class="phead"><span class="picon"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M2 2h26l10 10v34H2z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M28 2v10h10" fill="#ddd" stroke="#000" stroke-width="2"/><path d="M8 20h24M8 26h24M8 32h24M8 38h16" stroke="#000" stroke-width="2"/></svg></span><div><h3>Daily Dough</h3><p class="meta">iPhone · In testing</p></div></div>
-      <p>A personal finance app that tells you exactly how much you can sustainably spend <em>right now</em>. Uses Plaid to turn your income, bills, and real bank transactions into a reactive daily allowance.</p>
+      <p>A personal finance app that tells you exactly how much you can sustainably spend <em>right now</em>. It uses Plaid to turn your income, bills and real bank transactions into a daily allowance that keeps up with you.</p>
       <div class="btns"><a class="pbtn def" href="/daily-dough/">More</a> <a class="pbtn" href="https://github.com/slooops/Daily-Dough" target="_blank" rel="noopener">Repo</a></div>
     </div>
   </section>
@@ -226,7 +236,7 @@
     <div class="tbar"><button class="close" aria-label="Close Storybook Library"></button><h2 id="t-storybook">Storybook Library</h2><button class="zoom" aria-label="Zoom Storybook Library"></button></div>
     <div class="wbody">
       <div class="phead"><span class="picon"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M2 2h26l10 10v34H2z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M28 2v10h10" fill="#ddd" stroke="#000" stroke-width="2"/><path d="M8 20h24M8 26h24M8 32h24M8 38h16" stroke="#000" stroke-width="2"/></svg></span><div><h3>Storybook Library</h3><p class="meta">Angular · Design system</p></div></div>
-      <p>A component library with polished (and some in-progress-not-yet-polished), accessible components, built with Angular standalone, custom SCSS, and a deep love for typography.</p>
+      <p>A component library of accessible components (some polished, some still very much in progress), built with standalone Angular, custom SCSS and a deep love for typography.</p>
       <div class="btns"><a class="pbtn def" href="https://slooops.github.io/asdf/storybook-static/" target="_blank" rel="noopener">View Storybook</a></div>
     </div>
   </section>
@@ -234,7 +244,7 @@
     <div class="tbar"><button class="close" aria-label="Close Community Magazine"></button><h2 id="t-community"><em>Community Magazine</em></h2><button class="zoom" aria-label="Zoom Community Magazine"></button></div>
     <div class="wbody">
       <div class="phead"><span class="picon"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M2 2h26l10 10v34H2z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M28 2v10h10" fill="#ddd" stroke="#000" stroke-width="2"/><path d="M8 20h24M8 26h24M8 32h24M8 38h16" stroke="#000" stroke-width="2"/></svg></span><div><h3><em>Community Magazine</em></h3><p class="meta">Web · Full stack</p></div></div>
-      <p>A full-stack magazine app for showcasing <em>Community Magazine</em>, a zine about Muni Metro, transit in SF, and beyond.</p>
+      <p>A full stack magazine app for <em>Community Magazine</em>, our zine about Muni Metro, transit in SF and beyond!</p>
       <div class="btns"><a class="pbtn def" href="https://community-zine.vercel.app/" target="_blank" rel="noopener">Read It</a></div>
     </div>
   </section>
@@ -242,7 +252,7 @@
     <div class="tbar"><button class="close" aria-label="Close Print Archive"></button><h2 id="t-print">Print Archive</h2><button class="zoom" aria-label="Zoom Print Archive"></button></div>
     <div class="wbody">
       <div class="phead"><span class="picon"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M2 2h26l10 10v34H2z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M28 2v10h10" fill="#ddd" stroke="#000" stroke-width="2"/><path d="M8 20h24M8 26h24M8 32h24M8 38h16" stroke="#000" stroke-width="2"/></svg></span><div><h3>Print Archive</h3><p class="meta">Editorial design</p></div></div>
-      <p>Thousands of pages of editorial design from my time at St Andrews: spreads, covers, and layouts from <em>The Gay Saint</em> and <em>Hearing Aid</em>. All lovingly typeset.</p>
+      <p>Thousands of pages of editorial design from my time at St Andrews: spreads, covers and layouts from <em>The Gay Saint</em> and <em>Hearing Aid</em>, all lovingly typeset.</p>
       <div class="btns"><a class="pbtn def" href="archive.html">Into Print!</a></div>
     </div>
   </section>
@@ -250,7 +260,7 @@
     <div class="tbar"><button class="close" aria-label="Close Design Work"></button><h2 id="t-design">Design Work</h2><button class="zoom" aria-label="Zoom Design Work"></button></div>
     <div class="wbody">
       <div class="phead"><span class="picon"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M2 2h26l10 10v34H2z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M28 2v10h10" fill="#ddd" stroke="#000" stroke-width="2"/><path d="M8 20h24M8 26h24M8 32h24M8 38h16" stroke="#000" stroke-width="2"/></svg></span><div><h3>Design Work</h3><p class="meta">Branding · Layout</p></div></div>
-      <p>My pre-engineering life: branding, layouts, typography, and magazine design. Includes work for student orgs, clients, and queer community groups.</p>
+      <p>My pre engineering life! Branding, layouts, typography and magazine design, including work for student orgs, clients and queer community groups.</p>
       <div class="btns"><a class="pbtn def" href="https://jaxks.co" target="_blank" rel="noopener">Design Archive</a></div>
     </div>
   </section>
@@ -266,8 +276,8 @@
     <div class="tbar"><button class="close" aria-label="Close Work @ Cisco"></button><h2 id="t-cisco">Work @ Cisco</h2><button class="zoom" aria-label="Zoom Work @ Cisco"></button></div>
     <div class="wbody">
       <div class="phead"><span class="picon"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M2 2h26l10 10v34H2z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M28 2v10h10" fill="#ddd" stroke="#000" stroke-width="2"/><path d="M8 20h24M8 26h24M8 32h24M8 38h16" stroke="#000" stroke-width="2"/></svg></span><div><h3>Work @ Cisco</h3><p class="meta">Angular · Data viz</p></div></div>
-      <p>Angular dashboards, predictive models, and confidential financial data, so no, you can’t see the code.</p>
-      <div class="btns"><span class="locked">This folder is locked. The data inside is confidential.</span></div>
+      <p>Angular dashboards, predictive models and confidential financial data, so no, you can’t see the code (sorry!).</p>
+      <div class="btns"><span class="locked">This folder is locked, it’s all confidential (sorry!).</span></div>
     </div>
   </section>
   
@@ -279,11 +289,19 @@
   <section class="win" id="w-trash" data-title="Trash" hidden aria-labelledby="t-trash">
     <div class="tbar"><button class="close" aria-label="Close Trash"></button><h2 id="t-trash">Trash</h2><button class="zoom" aria-label="Zoom Trash"></button></div>
     <div class="finfo"><span>0 items</span><span>0K in trash</span></div>
-    <div class="wbody"><p>The Trash is empty. This site is hand-coded and refreshingly free of div soup, so there was nothing to throw out.</p></div>
+    <div class="wbody"><p>The Trash is empty! Nothing to see here.</p></div>
+  </section>
+  <section class="win termwin" id="w-terminal" data-title="Terminal" hidden aria-labelledby="t-terminal">
+    <div class="tbar"><button class="close" aria-label="Close Terminal"></button><h2 id="t-terminal">Terminal</h2><button class="zoom" aria-label="Zoom Terminal"></button></div>
+    <div class="tbody">
+      <div class="tline"><span class="tp">jack@slooops:~$</span> globe --spin</div>
+      <canvas id="dglobe" aria-label="A spinning Earth drawn in text characters. Drag to rotate."></canvas>
+      <div class="tline dim">drag to rotate . <a href="/globe/">open the full globe →</a></div>
+    </div>
   </section>
 </main>
 <div id="splash" aria-hidden="true"><div class="sbox"><div class="slogo">◐</div><div class="stitle">Welcome to Slooops</div><div class="sbar"><i></i></div></div></div>
-<div class="hint">Double-click an icon to open it. Drag windows by their title bar.</div>
+<div class="hint">Double-click an icon to open it, and drag windows around by their title bars.</div>
 
 <script>
 (() => {
@@ -335,6 +353,8 @@
     about.hidden = false; feat.hidden = false;
     place(about, Math.max(24, W * 0.08), 60);
     place(feat, Math.max(60, W * 0.08) + Math.min(380, W * 0.3), Math.min(innerHeight * 0.45, 360));
+    const term = document.getElementById("w-terminal");
+    if (W > 1180) { term.hidden = false; place(term, W - 140 - 440, 44); }
     focusWin(about);
   };
   if (mobile()) document.getElementById("w-featured").hidden = false; else layout();
@@ -393,6 +413,83 @@
     shake: () => { const a = document.querySelector(".win.active"); if (!a) return; a.animate([{ transform: "translateX(0)" }, { transform: "translateX(-8px)" }, { transform: "translateX(8px)" }, { transform: "translateX(0)" }], { duration: 260, iterations: 2 }); },
   };
   document.querySelectorAll("[data-act]").forEach(b => b.addEventListener("click", () => { closeMenus(); ACTS[b.dataset.act](); }));
+  // ---------- ASCII globe in the Terminal window ----------
+  (() => {
+    const cv = document.getElementById("dglobe"), ctx = cv.getContext("2d"), win = document.getElementById("w-terminal");
+    const BG = "#0a0a0a", FG = "#e9e5da", DIM = "#6b6a64", LINE = "#2a2a28", ACC = "#ff4f1a";
+    const RAMP = " .:░▒▓█", BAYER = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v => (v + .5) / 16);
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let LAND = null; const LW = 1024, LH = 512;
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement("canvas"); c.width = LW; c.height = LH;
+      const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(img, 0, 0, LW, LH);
+      const px = g.getImageData(0, 0, LW, LH).data; LAND = new Uint8Array(LW * LH);
+      for (let i = 0; i < LW * LH; i++) LAND[i] = px[i * 4];
+    };
+    img.src = "/globe/land.png";
+    const land = (lon, lat) => {
+      if (!LAND) return false;
+      let u = Math.floor((lon + Math.PI) / (2 * Math.PI) * LW) % LW; if (u < 0) u += LW;
+      const v = Math.max(0, Math.min(LH - 1, Math.floor((Math.PI / 2 - lat) / Math.PI * LH)));
+      return LAND[v * LW + u] >= 128;
+    };
+    let W = 0, H = 0, cw = 6, ch = 9, cols = 0, rows = 0, yaw = 2.15, pitch = .5, drag = null;
+    const fit = () => {
+      const r = cv.getBoundingClientRect(); if (!r.width) return false;
+      if (r.width === W && r.height === H) return true;
+      W = r.width; H = r.height; const d = Math.min(devicePixelRatio || 1, 2);
+      cv.width = Math.round(W * d); cv.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0);
+      ctx.font = "9px ui-monospace, Menlo, Consolas, monospace"; ctx.textBaseline = "top";
+      cw = ctx.measureText("M").width; ch = 9.4; cols = Math.ceil(W / cw); rows = Math.ceil(H / ch);
+      return true;
+    };
+    const draw = t => {
+      if (!fit()) return;
+      ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
+      const R = Math.min(W, H) * .44, cx = W / 2, cy = H / 2;
+      const cp = Math.cos(-pitch), sp = Math.sin(-pitch), cy2 = Math.cos(-yaw), sy2 = Math.sin(-yaw);
+      const L = [-.38, .42, .82], n = Math.hypot(...L);
+      for (let r = 0; r < rows; r++) {
+        const y = -((r + .5) * ch - cy) / R;
+        for (let c = 0; c < cols; c++) {
+          const x = ((c + .5) * cw - cx) / R, d2 = x * x + y * y;
+          if (d2 >= 1) continue;
+          const z = Math.sqrt(1 - d2), y1 = y * cp - z * sp, z1 = y * sp + z * cp;
+          const x2 = x * cy2 + z1 * sy2, z2 = -x * sy2 + z1 * cy2;
+          const s = Math.min(1, Math.max(0, (x * L[0] + y * L[1] + z * L[2]) / n) * .95 + Math.pow(1 - z, 3) * .25);
+          const bay = BAYER[(r & 3) * 4 + (c & 3)];
+          if (land(Math.atan2(x2, z2), Math.asin(Math.max(-1, Math.min(1, y1))))) {
+            const k = RAMP.length - 1, f = (.2 + .8 * s) * k; let q = Math.floor(f); if (f - q > bay) q++; q = Math.max(2, Math.min(k, q));
+            ctx.fillStyle = s < .08 ? DIM : FG; ctx.fillText(RAMP[q], c * cw, r * ch);
+          } else if (s * 1.6 > bay) { ctx.fillStyle = LINE; ctx.fillText("·", c * cw, r * ch); }
+        }
+      }
+      // San Francisco
+      const la = 37.77 * Math.PI / 180, lo = -122.42 * Math.PI / 180;
+      const X = Math.cos(la) * Math.sin(lo), Y = Math.sin(la), Z = Math.cos(la) * Math.cos(lo);
+      const px = cy2 * X - sy2 * Z, pz1 = sy2 * X + cy2 * Z, py = cp * Y + sp * pz1, pz = -sp * Y + cp * pz1;
+      if (pz > .05) {
+        const on = reduce || Math.floor(t / 500) % 2 === 0;
+        ctx.fillStyle = ACC; ctx.fillText(on ? "◉" : "○", px * R + cx - cw / 2, cy - py * R - ch / 2);
+        ctx.fillStyle = FG; ctx.fillText(" ← SF", px * R + cx + cw / 2, cy - py * R - ch / 2);
+      }
+    };
+    cv.addEventListener("pointerdown", e => { cv.setPointerCapture(e.pointerId); drag = { x: e.clientX, y: e.clientY }; cv.style.cursor = "grabbing"; e.stopPropagation(); focusWin(win); });
+    cv.addEventListener("pointermove", e => {
+      if (!drag) return; const R = Math.min(W, H) * .44;
+      yaw += (e.clientX - drag.x) / R; pitch = Math.max(-1.4, Math.min(1.4, pitch + (e.clientY - drag.y) / R)); drag = { x: e.clientX, y: e.clientY };
+    });
+    const up = () => { drag = null; cv.style.cursor = ""; };
+    cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+    let last = 0;
+    const loop = t => {
+      if (!win.hidden && t - last > 40) { if (!drag && !reduce) yaw += .006; draw(t); last = t; }
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  })();
+
   addEventListener("resize", () => { if (!mobile()) wins().forEach(w => { const r = w.getBoundingClientRect(); place(w, r.left, r.top); }); });
 })();
 </script>
