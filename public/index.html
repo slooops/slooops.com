@@ -63,7 +63,6 @@
   .close { position:absolute; left:8px; top:4px; width:13px; height:13px; background:#fff; border:1px solid #000; box-shadow:0 0 0 2px #fff; }
   .close::before { content:""; position:absolute; inset:0; background:currentColor; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11'%3E%3Cpath d='M2 2l7 7M9 2l-7 7' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center/100% no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11'%3E%3Cpath d='M2 2l7 7M9 2l-7 7' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center/100% no-repeat; }
   .close:active { background:#000; color:#fff; }
-  .win:not(.active) .close { visibility:hidden; }
   .wbody { padding:14px 16px 16px; overflow:auto; }
   .wbody > p { margin-bottom:10px; }
   .phead { display:flex; gap:12px; align-items:center; margin-bottom:10px; }
@@ -131,6 +130,12 @@
   .pat-plain, .pat-weave, .pat-dots { background-color:#7d7db0; }
   .pat-stripes { background-color:#b07d8f; background-image:repeating-linear-gradient(90deg, rgba(0,0,0,.16) 0 2px, transparent 2px 6px); background-size:auto; background-position:0 0; }
   .pat-night { background-color:#1d1d3a; background-image:radial-gradient(rgba(255,255,255,.55) 1px, transparent 1.3px), radial-gradient(rgba(255,255,255,.3) 1px, transparent 1.3px); background-size:23px 23px, 11px 11px; background-position:0 0, 5px 7px; }
+  .pat-checker { background-color:#8a9a5b; background-image:conic-gradient(rgba(0,0,0,.18) 25%, transparent 0 50%, rgba(0,0,0,.18) 0 75%, transparent 0); background-size:16px 16px; background-position:0 0; }
+  .pat-bricks { background-color:#a35a48; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath d='M0 .5H16M0 8.5H16M.5 0V8M8.5 8V16' stroke='rgba%280%2C0%2C0%2C.3%29'/%3E%3C/svg%3E"); background-size:16px 16px; background-position:0 0; }
+  .pat-blueprint { background-color:#2b5d9b; background-image:linear-gradient(rgba(255,255,255,.22) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.22) 1px, transparent 1px), linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px); background-size:24px 24px, 24px 24px, 6px 6px, 6px 6px; background-position:0 0; }
+  .pat-hearts { background-color:#d6789c; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M2 3h3v1h2V3h3v1h1v3h-1v1H9v1H8v1H7v1H5v-1H4V9H3V8H2V7H1V4h1z' fill='rgba%28255%2C255%2C255%2C.35%29'/%3E%3C/svg%3E"); background-size:12px 12px; background-position:0 0; }
+  .pat-sunset { background-color:#c65a7a; background-image:linear-gradient(45deg, rgba(0,0,0,.08) 25%, transparent 25%, transparent 75%, rgba(0,0,0,.08) 75%), linear-gradient(45deg, rgba(0,0,0,.08) 25%, transparent 25%, transparent 75%, rgba(0,0,0,.08) 75%), linear-gradient(#f4a259, #d9677a 55%, #4b3a78); background-size:4px 4px, 4px 4px, 100% 100%; background-position:0 0, 2px 2px, 0 0; }
+  body.pat-sunset { background-attachment:fixed; }
   .paperwin { width:380px; }
   .pprev { width:180px; height:112px; margin:0 auto 14px; border:1px solid #000; position:relative; }
   .pprev::before { content:""; position:absolute; left:0; right:0; top:0; height:7px; background:#fff; border-bottom:1px solid #000; }
@@ -160,7 +165,7 @@
   }
 </style>
 </head>
-<body>
+<body class="pat-tiles">
 <nav class="menubar" aria-label="Menu bar">
   <div class="m"><button class="logo" aria-expanded="false" aria-haspopup="true" aria-label="Site menu">◐</button>
     <div class="dd" hidden><button data-open="about">About Jack…</button><hr><a href="https://ascii-globe-nine.vercel.app/" target="_blank" rel="noopener">Globe</a><a href="/orrery/">Orrery</a><button data-open="print-archive">Print Archive</button><hr><button data-open="wallpaper">Desktop Patterns…</button></div></div>
@@ -325,7 +330,7 @@
     <div class="tbar"><button class="close" aria-label="Close Desktop Patterns"></button><h2 id="t-wallpaper">Desktop Patterns</h2><button class="zoom" aria-label="Zoom Desktop Patterns"></button></div>
     <div class="wbody">
       <div class="pprev" id="pprev" aria-hidden="true"></div>
-      <ul class="swatches" aria-label="Patterns"><li><button class="sw" data-pat="dither" aria-pressed="false"><i class="pat-dither"></i><span>Dither</span></button></li><li><button class="sw" data-pat="weave" aria-pressed="false"><i class="pat-weave"></i><span>Weave</span></button></li><li><button class="sw" data-pat="dots" aria-pressed="false"><i class="pat-dots"></i><span>Dots</span></button></li><li><button class="sw" data-pat="tiles" aria-pressed="false"><i class="pat-tiles"></i><span>Tiles</span></button></li><li><button class="sw" data-pat="stripes" aria-pressed="false"><i class="pat-stripes"></i><span>Stripes</span></button></li><li><button class="sw" data-pat="night" aria-pressed="false"><i class="pat-night"></i><span>Night</span></button></li><li><button class="sw" data-pat="plain" aria-pressed="false"><i class="pat-plain"></i><span>Plain</span></button></li></ul>
+      <ul class="swatches" aria-label="Patterns"><li><button class="sw" data-pat="tiles" aria-pressed="false"><i class="pat-tiles"></i><span>Tiles</span></button></li><li><button class="sw" data-pat="dither" aria-pressed="false"><i class="pat-dither"></i><span>Dither</span></button></li><li><button class="sw" data-pat="weave" aria-pressed="false"><i class="pat-weave"></i><span>Weave</span></button></li><li><button class="sw" data-pat="dots" aria-pressed="false"><i class="pat-dots"></i><span>Dots</span></button></li><li><button class="sw" data-pat="checker" aria-pressed="false"><i class="pat-checker"></i><span>Checker</span></button></li><li><button class="sw" data-pat="bricks" aria-pressed="false"><i class="pat-bricks"></i><span>Bricks</span></button></li><li><button class="sw" data-pat="blueprint" aria-pressed="false"><i class="pat-blueprint"></i><span>Blueprint</span></button></li><li><button class="sw" data-pat="hearts" aria-pressed="false"><i class="pat-hearts"></i><span>Hearts</span></button></li><li><button class="sw" data-pat="stripes" aria-pressed="false"><i class="pat-stripes"></i><span>Stripes</span></button></li><li><button class="sw" data-pat="sunset" aria-pressed="false"><i class="pat-sunset"></i><span>Sunset</span></button></li><li><button class="sw" data-pat="night" aria-pressed="false"><i class="pat-night"></i><span>Night</span></button></li><li><button class="sw" data-pat="plain" aria-pressed="false"><i class="pat-plain"></i><span>Plain</span></button></li></ul>
     </div>
   </section>
   <section class="win" id="w-trash" data-title="Trash" hidden aria-labelledby="t-trash">
@@ -455,16 +460,16 @@
     restart: () => { document.body.style.transition = "filter .4s"; document.body.style.filter = "brightness(0)"; setTimeout(() => location.reload(), 500); },
     shake: () => { const a = document.querySelector(".win.active"); if (!a) return; a.animate([{ transform: "translateX(0)" }, { transform: "translateX(-8px)" }, { transform: "translateX(8px)" }, { transform: "translateX(0)" }], { duration: 260, iterations: 2 }); },
   };
-  const PATS = ["dither", "weave", "dots", "tiles", "stripes", "night", "plain"];
+  const PATS = ["tiles", "dither", "weave", "dots", "checker", "bricks", "blueprint", "hearts", "stripes", "sunset", "night", "plain"];
   const pprev = document.getElementById("pprev");
   const setPat = name => {
     PATS.forEach(p => { document.body.classList.remove("pat-" + p); pprev.classList.remove("pat-" + p); });
-    if (name !== "dither") document.body.classList.add("pat-" + name);
+    document.body.classList.add("pat-" + name);
     pprev.classList.add("pat-" + name);
     document.querySelectorAll(".sw").forEach(b => b.setAttribute("aria-pressed", b.dataset.pat === name ? "true" : "false"));
   };
-  let pat = "dither"; try { pat = localStorage.getItem("desk-pat") || "dither"; } catch (e) {}
-  if (!PATS.includes(pat)) pat = "dither";
+  let pat = "tiles"; try { pat = localStorage.getItem("desk-pat") || "tiles"; } catch (e) {}
+  if (!PATS.includes(pat)) pat = "tiles";
   setPat(pat);
   const choosePat = name => { pat = name; setPat(pat); try { localStorage.setItem("desk-pat", pat); } catch (e) {} };
   ACTS.pattern = () => choosePat(PATS[(PATS.indexOf(pat) + 1) % PATS.length]);
