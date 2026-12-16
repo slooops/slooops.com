@@ -61,7 +61,8 @@
   .win:not(.active) .tbar { background:#fff; }
   .tbar h2 { font-size:13px; font-weight:700; background:#fff; padding:0 8px; line-height:14px; }
   .close { position:absolute; left:8px; top:4px; width:14px; height:13px; background:#fff; border:1px solid #000; box-shadow:0 0 0 2px #fff; }
-  .close:active { background:#000; }
+  .close::before { content:"×"; position:absolute; inset:0; display:grid; place-items:center; font:700 13px/1 Inter, system-ui, sans-serif; margin-top:-1px; }
+  .close:active { background:#000; color:#fff; }
   .win:not(.active) .close { visibility:hidden; }
   .wbody { padding:14px 16px 16px; overflow:auto; }
   .wbody > p { margin-bottom:10px; }
@@ -72,12 +73,10 @@
   .phead h3 { font-size:18px; font-weight:800; line-height:1.1; }
   .meta { color:#555; font-size:12px; }
   .btns { display:flex; flex-wrap:wrap; gap:10px; margin-top:6px; align-items:center; }
-  .pbtn { display:inline-block; text-decoration:none; font-weight:700; padding:4px 14px; border:2px solid #000; border-radius:0; background:#fff; white-space:nowrap; box-shadow:3px 3px 0 #000; position:relative; }
-  .pbtn.def { outline:2px solid #000; outline-offset:3px; margin:0 6px 0 4px; }
+  .pbtn { display:inline-block; text-decoration:none; font-weight:700; padding:4px 14px; border:2px solid #000; border-radius:0; background:#fff; white-space:nowrap; }
   .pbtn:hover { background:#000; color:#fff; }
-  .pbtn:active { box-shadow:none; transform:translate(3px, 3px); background:#000; color:#fff; }
-  .pbtn:focus-visible { background:#000; color:#fff; outline:2px solid #000; outline-offset:3px; }
-  .btns { gap:14px; }
+  .pbtn:active { background:#000; color:#fff; }
+  .pbtn:focus-visible { background:#000; color:#fff; outline:none; }
   .locked { color:#555; }
   .finfo { display:flex; justify-content:space-between; border-bottom:1px solid #000; padding:2px 10px; font-size:11px; flex:none; box-shadow:inset 0 -2px 0 #fff, inset 0 -3px 0 #000; padding-bottom:5px; }
   .list { list-style:none; padding:6px; }
@@ -124,9 +123,6 @@
   .sbar { height:10px; border:1px solid #000; }
   .sbar i { display:block; height:100%; width:0; background:#000; animation:load .9s steps(12) forwards; }
   @keyframes load { to { width:100%; } }
-  .win.shade { max-height:none; }
-  .win.shade > :not(.tbar) { display:none; }
-  .win.shade .tbar { border-bottom:0; }
   body.pat-plain { background-image:none; background-color:#7d7db0; }
   body.pat-weave { background-image:repeating-linear-gradient(45deg, rgba(0,0,0,.16) 0 1px, transparent 1px 4px), repeating-linear-gradient(-45deg, rgba(0,0,0,.16) 0 1px, transparent 1px 4px); background-size:auto; background-position:0 0; }
   body.pat-dots { background-image:radial-gradient(rgba(0,0,0,.25) 1px, transparent 1.2px); background-size:6px 6px; background-position:0 0; }
@@ -179,17 +175,17 @@
   
   <section class="win folder" id="w-featured" data-title="Featured" hidden aria-labelledby="t-featured">
     <div class="tbar"><button class="close" aria-label="Close Featured"></button><h2 id="t-featured">Featured</h2><button class="zoom" aria-label="Zoom Featured"></button></div>
-    <div class="finfo"><span>2 items</span><span>Double-click to open</span></div>
+    <div class="finfo"><span>2 items</span><span>Click to open</span></div>
     <ul class="wbody list"><li><button class="row" data-open="subnet"><span class="ri"><img src="assets/img/subnet-icon.png" alt="" width="40" height="40"></span><span class="rn">Subnet</span><span class="rk">iPhone &amp; iPad · Out now</span></button></li><li><button class="row" data-open="orrery"><span class="ri"><img src="orrery/favicon.svg" alt="" width="40" height="40"></span><span class="rn">Orrery</span><span class="rk">Web · React &amp; TypeScript</span></button></li></ul>
   </section>
   <section class="win folder" id="w-mac" data-title="Mac Apps" hidden aria-labelledby="t-mac">
     <div class="tbar"><button class="close" aria-label="Close Mac Apps"></button><h2 id="t-mac">Mac Apps</h2><button class="zoom" aria-label="Zoom Mac Apps"></button></div>
-    <div class="finfo"><span>2 items</span><span>Double-click to open</span></div>
+    <div class="finfo"><span>2 items</span><span>Click to open</span></div>
     <ul class="wbody list"><li><button class="row" data-open="sleepless"><span class="ri"><img src="sleepless/icon.png" alt="" width="40" height="40"></span><span class="rn">Sleepless</span><span class="rk">macOS menu bar · Free download</span></button></li><li><button class="row" data-open="dusk"><span class="ri"><img src="dusk/icon.png" alt="" width="40" height="40"></span><span class="rn">Dusk</span><span class="rk">macOS menu bar · Free download</span></button></li></ul>
   </section>
   <section class="win folder" id="w-more" data-title="More Work" hidden aria-labelledby="t-more">
     <div class="tbar"><button class="close" aria-label="Close More Work"></button><h2 id="t-more">More Work</h2><button class="zoom" aria-label="Zoom More Work"></button></div>
-    <div class="finfo"><span>10 items</span><span>Double-click to open</span></div>
+    <div class="finfo"><span>10 items</span><span>Click to open</span></div>
     <ul class="wbody list"><li><button class="row" data-open="globe"><span class="ri"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M2 2h26l10 10v34H2z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M28 2v10h10" fill="#ddd" stroke="#000" stroke-width="2"/><path d="M8 20h24M8 26h24M8 32h24M8 38h16" stroke="#000" stroke-width="2"/></svg></span><span class="rn">Globe</span><span class="rk">Web · Canvas</span></button></li><li><button class="row" data-open="moonbeam"><span class="ri"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M2 2h26l10 10v34H2z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M28 2v10h10" fill="#ddd" stroke="#000" stroke-width="2"/><path d="M8 20h24M8 26h24M8 32h24M8 38h16" stroke="#000" stroke-width="2"/></svg></span><span class="rn">Moonbeam</span><span class="rk">iPhone &amp; iPad · Coming next</span></button></li><li><button class="row" data-open="pebbles"><span class="ri"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M2 2h26l10 10v34H2z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M28 2v10h10" fill="#ddd" stroke="#000" stroke-width="2"/><path d="M8 20h24M8 26h24M8 32h24M8 38h16" stroke="#000" stroke-width="2"/></svg></span><span class="rn">Pebbles</span><span class="rk">iPhone · In beta</span></button></li><li><button class="row" data-open="daily-dough"><span class="ri"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M2 2h26l10 10v34H2z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M28 2v10h10" fill="#ddd" stroke="#000" stroke-width="2"/><path d="M8 20h24M8 26h24M8 32h24M8 38h16" stroke="#000" stroke-width="2"/></svg></span><span class="rn">Daily Dough</span><span class="rk">iPhone · In testing</span></button></li><li><button class="row" data-open="storybook"><span class="ri"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M2 2h26l10 10v34H2z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M28 2v10h10" fill="#ddd" stroke="#000" stroke-width="2"/><path d="M8 20h24M8 26h24M8 32h24M8 38h16" stroke="#000" stroke-width="2"/></svg></span><span class="rn">Storybook Library</span><span class="rk">Angular · Design system</span></button></li><li><button class="row" data-open="community"><span class="ri"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M2 2h26l10 10v34H2z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M28 2v10h10" fill="#ddd" stroke="#000" stroke-width="2"/><path d="M8 20h24M8 26h24M8 32h24M8 38h16" stroke="#000" stroke-width="2"/></svg></span><span class="rn">Community Magazine</span><span class="rk">Web · Full stack</span></button></li><li><button class="row" data-open="print"><span class="ri"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M2 2h26l10 10v34H2z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M28 2v10h10" fill="#ddd" stroke="#000" stroke-width="2"/><path d="M8 20h24M8 26h24M8 32h24M8 38h16" stroke="#000" stroke-width="2"/></svg></span><span class="rn">Print Archive</span><span class="rk">Editorial design</span></button></li><li><button class="row" data-open="design"><span class="ri"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M2 2h26l10 10v34H2z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M28 2v10h10" fill="#ddd" stroke="#000" stroke-width="2"/><path d="M8 20h24M8 26h24M8 32h24M8 38h16" stroke="#000" stroke-width="2"/></svg></span><span class="rn">Design Work</span><span class="rk">Branding · Layout</span></button></li><li><button class="row" data-open="wordle"><span class="ri"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M2 2h26l10 10v34H2z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M28 2v10h10" fill="#ddd" stroke="#000" stroke-width="2"/><path d="M8 20h24M8 26h24M8 32h24M8 38h16" stroke="#000" stroke-width="2"/></svg></span><span class="rn">Wordle Clone</span><span class="rk">Web · JavaScript</span></button></li><li><button class="row" data-open="cisco"><span class="ri"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M2 2h26l10 10v34H2z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M28 2v10h10" fill="#ddd" stroke="#000" stroke-width="2"/><path d="M8 20h24M8 26h24M8 32h24M8 38h16" stroke="#000" stroke-width="2"/></svg></span><span class="rn">Work @ Cisco</span><span class="rk">Angular · Data viz</span></button></li></ul>
   </section>
   
@@ -328,7 +324,7 @@
   </section>
 </main>
 <div id="splash" aria-hidden="true"><div class="sbox"><div class="slogo">◐</div><div class="stitle">Welcome to Slooops</div><div class="sbar"><i></i></div></div></div>
-<div class="hint">Double-click an icon to open it, drag windows around by their title bars, and double-click a title bar to roll it up. The Terminal takes commands too, try help.</div>
+<div class="hint">Click an icon to open it and drag windows around by their title bars. The Terminal takes commands too, try help.</div>
 
 <script>
 (() => {
@@ -386,16 +382,15 @@
   };
   if (mobile()) document.getElementById("w-featured").hidden = false; else layout();
 
-  // desktop icons: select on click, open on double-click or Enter; one tap opens on touch screens
+  // desktop icons and folder rows: one click or tap opens
   document.querySelectorAll("[data-open]").forEach(el => {
     const id = el.dataset.open;
     if (el.classList.contains("dicon") || el.classList.contains("row")) {
-      el.addEventListener("click", e => {
+      el.addEventListener("click", () => {
         document.querySelectorAll(".sel").forEach(x => x.classList.remove("sel"));
         el.classList.add("sel");
-        if (e.detail === 0 || mobile() || matchMedia("(pointer: coarse)").matches) open(id, el.closest(".win"));
+        open(id, el.closest(".win"));
       });
-      el.addEventListener("dblclick", () => open(id, el.closest(".win")));
     } else el.addEventListener("click", () => { closeMenus(); open(id); });
   });
 
@@ -404,7 +399,7 @@
     w.addEventListener("pointerdown", () => focusWin(w));
     w.querySelector(".close").addEventListener("click", e => { e.stopPropagation(); close(w); });
     const zb = w.querySelector(".zoom");
-    if (zb) zb.addEventListener("click", e => { e.stopPropagation(); w.classList.remove("shade"); w.classList.toggle("max"); focusWin(w); });
+    if (zb) zb.addEventListener("click", e => { e.stopPropagation(); w.classList.toggle("max"); focusWin(w); });
     const bar = w.querySelector(".tbar");
     let drag = null;
     bar.addEventListener("pointerdown", e => {
@@ -414,7 +409,6 @@
       drag = { dx: e.clientX - r.left, dy: e.clientY - r.top };
       bar.style.cursor = "grabbing";
     });
-    bar.addEventListener("dblclick", e => { if (mobile() || e.target.closest(".close, .zoom") || w.classList.contains("max")) return; w.classList.toggle("shade"); });
     bar.addEventListener("pointermove", e => { if (drag) place(w, e.clientX - drag.dx, e.clientY - drag.dy); });
     const end = () => { drag = null; bar.style.cursor = ""; };
     bar.addEventListener("pointerup", end); bar.addEventListener("pointercancel", end);
