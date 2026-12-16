@@ -123,10 +123,24 @@
   .sbar { height:10px; border:1px solid #000; }
   .sbar i { display:block; height:100%; width:0; background:#000; animation:load .9s steps(12) forwards; }
   @keyframes load { to { width:100%; } }
-  body.pat-plain { background-image:none; background-color:#7d7db0; }
-  body.pat-weave { background-image:repeating-linear-gradient(45deg, rgba(0,0,0,.16) 0 1px, transparent 1px 4px), repeating-linear-gradient(-45deg, rgba(0,0,0,.16) 0 1px, transparent 1px 4px); background-size:auto; background-position:0 0; }
-  body.pat-dots { background-image:radial-gradient(rgba(0,0,0,.25) 1px, transparent 1.2px); background-size:6px 6px; background-position:0 0; }
-  body.pat-tiles { background-color:#5f8f8a; background-image:linear-gradient(rgba(0,0,0,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,.18) 1px, transparent 1px); background-size:12px 12px; background-position:0 0; }
+  .pat-dither { background-color:#6f6fa3; background-image:linear-gradient(45deg, rgba(0,0,0,.14) 25%, transparent 25%, transparent 75%, rgba(0,0,0,.14) 75%), linear-gradient(45deg, rgba(0,0,0,.14) 25%, transparent 25%, transparent 75%, rgba(0,0,0,.14) 75%); background-size:4px 4px; background-position:0 0, 2px 2px; }
+  .pat-plain { background-image:none; background-color:#7d7db0; }
+  .pat-weave { background-image:repeating-linear-gradient(45deg, rgba(0,0,0,.16) 0 1px, transparent 1px 4px), repeating-linear-gradient(-45deg, rgba(0,0,0,.16) 0 1px, transparent 1px 4px); background-size:auto; background-position:0 0; }
+  .pat-dots { background-image:radial-gradient(rgba(0,0,0,.25) 1px, transparent 1.2px); background-size:6px 6px; background-position:0 0; }
+  .pat-tiles { background-color:#5f8f8a; background-image:linear-gradient(rgba(0,0,0,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,.18) 1px, transparent 1px); background-size:12px 12px; background-position:0 0; }
+  .pat-plain, .pat-weave, .pat-dots { background-color:#7d7db0; }
+  .pat-stripes { background-color:#b07d8f; background-image:repeating-linear-gradient(90deg, rgba(0,0,0,.16) 0 2px, transparent 2px 6px); background-size:auto; background-position:0 0; }
+  .pat-night { background-color:#1d1d3a; background-image:radial-gradient(rgba(255,255,255,.55) 1px, transparent 1.3px), radial-gradient(rgba(255,255,255,.3) 1px, transparent 1.3px); background-size:23px 23px, 11px 11px; background-position:0 0, 5px 7px; }
+  .paperwin { width:380px; }
+  .pprev { width:180px; height:112px; margin:0 auto 14px; border:1px solid #000; position:relative; }
+  .pprev::before { content:""; position:absolute; left:0; right:0; top:0; height:7px; background:#fff; border-bottom:1px solid #000; }
+  .pprev::after { content:""; position:absolute; left:26px; top:24px; width:70px; height:46px; background:#fff; border:1px solid #000; }
+  .swatches { list-style:none; display:grid; grid-template-columns:repeat(4, 1fr); gap:12px 10px; }
+  .sw { display:flex; flex-direction:column; align-items:center; gap:4px; width:100%; font-size:11px; font-weight:600; }
+  .sw i { display:block; width:56px; height:40px; border:1px solid #000; }
+  .sw[aria-pressed="true"] i { outline:2px solid #000; outline-offset:2px; }
+  .sw[aria-pressed="true"] span, .sw:focus-visible span { background:#000; color:#fff; padding:0 4px; }
+  .sw:focus-visible { outline:none; }
   .tout { white-space:pre-wrap; margin:0; font:inherit; max-height:7.2em; overflow:auto; }
   .tin { display:flex; gap:6px; align-items:baseline; }
   .tin input { flex:1; min-width:0; background:transparent; border:0; outline:none; color:inherit; font:inherit; caret-color:#ff4f1a; }
@@ -149,7 +163,7 @@
 <body>
 <nav class="menubar" aria-label="Menu bar">
   <div class="m"><button class="logo" aria-expanded="false" aria-haspopup="true" aria-label="Site menu">◐</button>
-    <div class="dd" hidden><button data-open="about">About Jack…</button><hr><a href="/globe/">Globe</a><a href="/orrery/">Orrery</a><button data-open="print-archive">Print Archive</button></div></div>
+    <div class="dd" hidden><button data-open="about">About Jack…</button><hr><a href="https://ascii-globe-nine.vercel.app/" target="_blank" rel="noopener">Globe</a><a href="/orrery/">Orrery</a><button data-open="print-archive">Print Archive</button><hr><button data-open="wallpaper">Desktop Patterns…</button></div></div>
   <div class="m"><button aria-expanded="false" aria-haspopup="true">File</button>
     <div class="dd" hidden><button data-open="featured">Open Featured</button><button data-open="mac">Open Mac Apps</button><button data-open="more">Open More Work</button><hr><button data-act="closeall">Close All Windows</button></div></div>
   <div class="m opt"><button aria-expanded="false" aria-haspopup="true">View</button>
@@ -157,11 +171,11 @@
   <div class="m"><button aria-expanded="false" aria-haspopup="true">Elsewhere</button>
     <div class="dd" hidden><a href="https://apps.apple.com/us/developer/jacob-sloop/id6823783185" target="_blank" rel="noopener">My Apps</a><a href="https://github.com/slooops" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/jack-sloop/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:jacobsloop@gmail.com">Email</a></div></div>
   <div class="m opt"><button aria-expanded="false" aria-haspopup="true">Special</button>
-    <div class="dd" hidden><button data-act="restart">Restart…</button><button data-open="trash">Empty Trash…</button><button data-act="shake">Shake Window</button><hr><button data-act="pattern">Change Desktop Pattern</button></div></div>
+    <div class="dd" hidden><button data-act="restart">Restart…</button><button data-open="trash">Empty Trash…</button><button data-act="shake">Shake Window</button><hr><button data-open="wallpaper">Desktop Patterns…</button></div></div>
   <span class="clock" id="clock"></span>
 </nav>
 
-<ul class="icons" aria-label="Desktop"><li><button class="dicon" data-open="featured"><span class="ii"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 8h16l4 4h24v26H2z" fill="#c9c9ff" stroke="#000" stroke-width="2"/><path d="M2 14h44" stroke="#000" stroke-width="2"/></svg></span><span class="il">Featured</span></button></li><li><button class="dicon" data-open="mac"><span class="ii"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 8h16l4 4h24v26H2z" fill="#c9c9ff" stroke="#000" stroke-width="2"/><path d="M2 14h44" stroke="#000" stroke-width="2"/></svg></span><span class="il">Mac Apps</span></button></li><li><button class="dicon" data-open="more"><span class="ii"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 8h16l4 4h24v26H2z" fill="#c9c9ff" stroke="#000" stroke-width="2"/><path d="M2 14h44" stroke="#000" stroke-width="2"/></svg></span><span class="il">More Work</span></button></li><li><button class="dicon" data-open="about"><span class="ii"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M2 2h26l10 10v34H2z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M28 2v10h10" fill="#ddd" stroke="#000" stroke-width="2"/><path d="M8 20h24M8 26h24M8 32h24M8 38h16" stroke="#000" stroke-width="2"/></svg></span><span class="il">About Jack</span></button></li><li><button class="dicon" data-open="print-archive"><span class="ii"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 8h16l4 4h24v26H2z" fill="#c9c9ff" stroke="#000" stroke-width="2"/><path d="M2 14h44" stroke="#000" stroke-width="2"/></svg></span><span class="il">Print Archive</span></button></li><li class="trash"><button class="dicon" data-open="trash"><span class="ii"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M6 12h28l-3 33H9z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M3 8h34v5H3zM15 4h10v4H15z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M14 18v22M20 18v22M26 18v22" stroke="#000" stroke-width="1.5"/></svg></span><span class="il">Trash</span></button></li><li><button class="dicon" data-open="terminal"><span class="ii"><svg viewBox="0 0 44 40" aria-hidden="true"><rect x="2" y="2" width="40" height="32" fill="#000" stroke="#000" stroke-width="2"/><path d="M8 12l6 5-6 5M17 23h9" fill="none" stroke="#fff" stroke-width="2.5"/><rect x="12" y="34" width="20" height="4" fill="#fff" stroke="#000" stroke-width="2"/></svg></span><span class="il">Terminal</span></button></li><li><a class="dicon" href="/globe/"><span class="ii"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="#9fd4ff" stroke="#000" stroke-width="2"/><path d="M9 14c6 2 8 8 5 12s2 8 6 10M26 4c-2 6 4 8 8 7s6 6 4 10M22 3v38M3 22h38" fill="none" stroke="#000" stroke-width="1.5"/></svg></span><span class="il">Globe</span></a></li></ul>
+<ul class="icons" aria-label="Desktop"><li><button class="dicon" data-open="featured"><span class="ii"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 8h16l4 4h24v26H2z" fill="#c9c9ff" stroke="#000" stroke-width="2"/><path d="M2 14h44" stroke="#000" stroke-width="2"/></svg></span><span class="il">Featured</span></button></li><li><button class="dicon" data-open="mac"><span class="ii"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 8h16l4 4h24v26H2z" fill="#c9c9ff" stroke="#000" stroke-width="2"/><path d="M2 14h44" stroke="#000" stroke-width="2"/></svg></span><span class="il">Mac Apps</span></button></li><li><button class="dicon" data-open="more"><span class="ii"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 8h16l4 4h24v26H2z" fill="#c9c9ff" stroke="#000" stroke-width="2"/><path d="M2 14h44" stroke="#000" stroke-width="2"/></svg></span><span class="il">More Work</span></button></li><li><button class="dicon" data-open="about"><span class="ii"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M2 2h26l10 10v34H2z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M28 2v10h10" fill="#ddd" stroke="#000" stroke-width="2"/><path d="M8 20h24M8 26h24M8 32h24M8 38h16" stroke="#000" stroke-width="2"/></svg></span><span class="il">About Jack</span></button></li><li><button class="dicon" data-open="print-archive"><span class="ii"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 8h16l4 4h24v26H2z" fill="#c9c9ff" stroke="#000" stroke-width="2"/><path d="M2 14h44" stroke="#000" stroke-width="2"/></svg></span><span class="il">Print Archive</span></button></li><li class="trash"><button class="dicon" data-open="trash"><span class="ii"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M6 12h28l-3 33H9z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M3 8h34v5H3zM15 4h10v4H15z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M14 18v22M20 18v22M26 18v22" stroke="#000" stroke-width="1.5"/></svg></span><span class="il">Trash</span></button></li><li><button class="dicon" data-open="terminal"><span class="ii"><svg viewBox="0 0 44 40" aria-hidden="true"><rect x="2" y="2" width="40" height="32" fill="#000" stroke="#000" stroke-width="2"/><path d="M8 12l6 5-6 5M17 23h9" fill="none" stroke="#fff" stroke-width="2.5"/><rect x="12" y="34" width="20" height="4" fill="#fff" stroke="#000" stroke-width="2"/></svg></span><span class="il">Terminal</span></button></li><li><a class="dicon" href="https://ascii-globe-nine.vercel.app/" target="_blank" rel="noopener"><span class="ii"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="#9fd4ff" stroke="#000" stroke-width="2"/><path d="M9 14c6 2 8 8 5 12s2 8 6 10M26 4c-2 6 4 8 8 7s6 6 4 10M22 3v38M3 22h38" fill="none" stroke="#000" stroke-width="1.5"/></svg></span><span class="il">Globe</span></a></li></ul>
 
 <main id="desk">
   <section class="win about" id="w-about" data-title="About Jack" aria-labelledby="t-about">
@@ -226,7 +240,7 @@
     <div class="wbody">
       <div class="phead"><span class="picon"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M2 2h26l10 10v34H2z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M28 2v10h10" fill="#ddd" stroke="#000" stroke-width="2"/><path d="M8 20h24M8 26h24M8 32h24M8 38h16" stroke="#000" stroke-width="2"/></svg></span><div><h3>Globe</h3><p class="meta">Web · Canvas</p></div></div>
       <p>A spinnable Earth drawn entirely in dithered text characters, with real coastlines and topography. Drag to rotate, scroll to zoom all the way into the Himalayas, and press M to swap character sets!</p>
-      <div class="btns"><a class="pbtn def" href="/globe/">Spin It</a></div>
+      <div class="btns"><a class="pbtn def" href="https://ascii-globe-nine.vercel.app/" target="_blank" rel="noopener">Spin It</a></div>
     </div>
   </section>
   <section class="win" id="w-moonbeam" data-title="Moonbeam" hidden aria-labelledby="t-moonbeam">
@@ -258,7 +272,7 @@
     <div class="wbody">
       <div class="phead"><span class="picon"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M2 2h26l10 10v34H2z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M28 2v10h10" fill="#ddd" stroke="#000" stroke-width="2"/><path d="M8 20h24M8 26h24M8 32h24M8 38h16" stroke="#000" stroke-width="2"/></svg></span><div><h3>Storybook Library</h3><p class="meta">Angular · Design system</p></div></div>
       <p>A component library of accessible components (some polished, some still very much in progress), built with standalone Angular, custom SCSS and a deep love for typography.</p>
-      <div class="btns"><a class="pbtn def" href="https://slooops.github.io/asdf/storybook-static/" target="_blank" rel="noopener">View Storybook</a></div>
+      <div class="btns"><a class="pbtn def" href="https://preview-stepper.slooops-asdf.pages.dev/" target="_blank" rel="noopener">View Storybook</a></div>
     </div>
   </section>
   <section class="win" id="w-community" data-title="Community Magazine" hidden aria-labelledby="t-community">
@@ -307,6 +321,13 @@
     <div class="finfo"><span>8 items</span><a href="archive.html">See the full archive</a></div>
     <ul class="wbody covs"><li><a class="cov" href="assets/pdfs/CM3.pdf" target="_blank" rel="noopener"><img src="assets/img/CM3.jpg" alt="" loading="lazy"><span class="cn">Keep SF Moving</span><span class="ck">Community Magazine</span></a></li><li><a class="cov" href="assets/pdfs/CM2.pdf" target="_blank" rel="noopener"><img src="assets/img/CM2.jpg" alt="" loading="lazy"><span class="cn">Back on Track</span><span class="ck">Community Magazine</span></a></li><li><a class="cov" href="assets/pdfs/Outcry.pdf" target="_blank" rel="noopener"><img src="assets/img/Outcry.jpg" alt="" loading="lazy"><span class="cn">Outcry</span><span class="ck">Hearing Aid Magazine</span></a></li><li><a class="cov" href="assets/pdfs/Origin.pdf" target="_blank" rel="noopener"><img src="assets/img/Origin.jpg" alt="" loading="lazy"><span class="cn">Origin</span><span class="ck">Hearing Aid Magazine</span></a></li><li><a class="cov" href="assets/pdfs/TGSTJ.pdf" target="_blank" rel="noopener"><img src="assets/img/TGSTJ.jpg" alt="" loading="lazy"><span class="cn">Trans Joy</span><span class="ck">The Gay Saint</span></a></li><li><a class="cov" href="assets/pdfs/CE.pdf" target="_blank" rel="noopener"><img src="assets/img/CE.png" alt="" loading="lazy"><span class="cn">97th Edition</span><span class="ck">College Echoes</span></a></li><li><a class="cov" href="assets/pdfs/TGSNB.pdf" target="_blank" rel="noopener"><img src="assets/img/TGSNB.jpg" alt="" loading="lazy"><span class="cn">New Beginnings</span><span class="ck">The Gay Saint</span></a></li><li><a class="cov" href="assets/pdfs/Reunion.pdf" target="_blank" rel="noopener"><img src="assets/img/Reunion.jpg" alt="" loading="lazy"><span class="cn">Reunion</span><span class="ck">Hearing Aid Magazine</span></a></li></ul>
   </section>
+  <section class="win paperwin" id="w-wallpaper" data-title="Desktop Patterns" hidden aria-labelledby="t-wallpaper">
+    <div class="tbar"><button class="close" aria-label="Close Desktop Patterns"></button><h2 id="t-wallpaper">Desktop Patterns</h2><button class="zoom" aria-label="Zoom Desktop Patterns"></button></div>
+    <div class="wbody">
+      <div class="pprev" id="pprev" aria-hidden="true"></div>
+      <ul class="swatches" aria-label="Patterns"><li><button class="sw" data-pat="dither" aria-pressed="false"><i class="pat-dither"></i><span>Dither</span></button></li><li><button class="sw" data-pat="weave" aria-pressed="false"><i class="pat-weave"></i><span>Weave</span></button></li><li><button class="sw" data-pat="dots" aria-pressed="false"><i class="pat-dots"></i><span>Dots</span></button></li><li><button class="sw" data-pat="tiles" aria-pressed="false"><i class="pat-tiles"></i><span>Tiles</span></button></li><li><button class="sw" data-pat="stripes" aria-pressed="false"><i class="pat-stripes"></i><span>Stripes</span></button></li><li><button class="sw" data-pat="night" aria-pressed="false"><i class="pat-night"></i><span>Night</span></button></li><li><button class="sw" data-pat="plain" aria-pressed="false"><i class="pat-plain"></i><span>Plain</span></button></li></ul>
+    </div>
+  </section>
   <section class="win" id="w-trash" data-title="Trash" hidden aria-labelledby="t-trash">
     <div class="tbar"><button class="close" aria-label="Close Trash"></button><h2 id="t-trash">Trash</h2><button class="zoom" aria-label="Zoom Trash"></button></div>
     <div class="finfo"><span>0 items</span><span>0K in trash</span></div>
@@ -317,7 +338,7 @@
     <div class="tbody">
       <div class="tline"><span class="tp">jack@slooops:~$</span> globe --spin</div>
       <canvas id="dglobe" aria-label="A spinning Earth drawn in text characters. Drag to rotate."></canvas>
-      <div class="tline dim">drag to rotate . <a href="/globe/">open the full globe →</a></div>
+      <div class="tline dim">drag to rotate . <a href="https://ascii-globe-nine.vercel.app/" target="_blank" rel="noopener">open the full globe →</a></div>
       <pre class="tout" id="tout" aria-live="polite"></pre>
       <form class="tin" id="tin" autocomplete="off"><label class="tp" for="tcmd">jack@slooops:~$</label><input id="tcmd" spellcheck="false" autocapitalize="off" placeholder="type help"></form>
     </div>
@@ -434,12 +455,20 @@
     restart: () => { document.body.style.transition = "filter .4s"; document.body.style.filter = "brightness(0)"; setTimeout(() => location.reload(), 500); },
     shake: () => { const a = document.querySelector(".win.active"); if (!a) return; a.animate([{ transform: "translateX(0)" }, { transform: "translateX(-8px)" }, { transform: "translateX(8px)" }, { transform: "translateX(0)" }], { duration: 260, iterations: 2 }); },
   };
-  const PATS = ["dither", "weave", "dots", "tiles", "plain"];
-  const setPat = name => { PATS.forEach(p => document.body.classList.remove("pat-" + p)); if (name !== "dither") document.body.classList.add("pat-" + name); };
+  const PATS = ["dither", "weave", "dots", "tiles", "stripes", "night", "plain"];
+  const pprev = document.getElementById("pprev");
+  const setPat = name => {
+    PATS.forEach(p => { document.body.classList.remove("pat-" + p); pprev.classList.remove("pat-" + p); });
+    if (name !== "dither") document.body.classList.add("pat-" + name);
+    pprev.classList.add("pat-" + name);
+    document.querySelectorAll(".sw").forEach(b => b.setAttribute("aria-pressed", b.dataset.pat === name ? "true" : "false"));
+  };
   let pat = "dither"; try { pat = localStorage.getItem("desk-pat") || "dither"; } catch (e) {}
   if (!PATS.includes(pat)) pat = "dither";
   setPat(pat);
-  ACTS.pattern = () => { pat = PATS[(PATS.indexOf(pat) + 1) % PATS.length]; setPat(pat); try { localStorage.setItem("desk-pat", pat); } catch (e) {} };
+  const choosePat = name => { pat = name; setPat(pat); try { localStorage.setItem("desk-pat", pat); } catch (e) {} };
+  ACTS.pattern = () => choosePat(PATS[(PATS.indexOf(pat) + 1) % PATS.length]);
+  document.querySelectorAll(".sw").forEach(b => b.addEventListener("click", () => choosePat(b.dataset.pat)));
 
   // ---------- Terminal commands ----------
   (() => {
@@ -453,7 +482,7 @@
       whoami: () => "jack, front-end engineer and designer in SF. make yourself at home",
       pwd: () => "/home/jack (the nice part of the internet)",
       date: () => new Date().toLocaleString("en-US", { timeZone: "America/Los_Angeles" }),
-      globe: () => { location.href = "/globe/"; return "taking you there..."; },
+      globe: () => { location.href = "https://ascii-globe-nine.vercel.app/"; return "taking you there..."; },
       orrery: () => { location.href = "/orrery/"; return "taking you there..."; },
       pattern: () => { ACTS.pattern(); return "new wallpaper, who dis"; },
       clear: () => { out.textContent = ""; return null; },
