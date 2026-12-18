@@ -10,7 +10,7 @@
 <main>
   <nav><a href="/daily-dough/">&larr; Daily Dough</a></nav>
   <h1>Privacy Policy</h1>
-  <p class="eyebrow">Effective December 12, 2026</p>
+  <p class="eyebrow">Effective December 18, 2026</p>
 
   <div class="card">
     <p><strong>The short version:</strong> Daily Dough uses your bank data to work out what you can
@@ -37,11 +37,16 @@
       <p>Your budget settings, accounts, balances and transactions are stored only on your iPhone, in
       the app's private storage, and the app opens with Face ID. iOS encrypts that storage, and it's
       included in your device backups like other app data.</p>
-      <p>Daily Dough's server keeps just one thing per connected bank: the Plaid access token that lets
-      the app read it, encrypted with its own key. When the app refreshes, the server fetches the
-      changes from Plaid and passes them straight to your phone without storing them. Only the genuine
-      Daily Dough app, verified by Apple, can make those requests. The
-      <a href="/daily-dough/security">Security Policy</a> has the details.</p>
+      <p>Daily Dough's server keeps two things. For each connected bank, the Plaid access token that
+      lets the app read it, encrypted with its own key. For each install of the app, a device key:
+      a public key Apple uses to prove the app is genuine, and when it was last used. There are no
+      user accounts; each bank connection belongs to the install that made it, so one install can
+      never see another's banks. Plaid receives that install's random identifier, not your name.</p>
+      <p>When the app refreshes, the server fetches the changes from Plaid and passes them straight
+      to your phone without storing them. Only the genuine Daily Dough app, verified by Apple, can
+      make those requests. The <a href="/daily-dough/security">Security Policy</a> has the details.</p>
+      <p>If you choose "Look around with sample data", the app shows a made-up budget and doesn't
+      contact our server or Plaid at all.</p>
 
       <h2>Who we share it with</h2>
       <p>Only Plaid, and the hosting providers that run Daily Dough's server, as needed to operate the
@@ -50,8 +55,9 @@
       <h2>Deleting your data</h2>
       <p>Disconnecting your accounts in the app ends Daily Dough's access through Plaid, deletes the
       access tokens from the server, and deletes the bank data from your phone. Deleting the app removes
-      everything else it stored. You can also email us to have the server's copy of your tokens
-      removed.</p>
+      everything it stored on your phone, but it can't reach the server, so disconnect your accounts
+      first. If you've already deleted the app, email us and we'll remove the server's copy of your
+      tokens and end the connection at Plaid.</p>
 
       <h2>Children</h2>
   <p>Daily Dough isn't intended for children under 13.</p>

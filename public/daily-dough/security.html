@@ -99,7 +99,8 @@
         <li>Bank and budget data lives on the user's phone and is never stored on the server.</li>
         <li>Disconnecting accounts in the app revokes Daily Dough's access through Plaid, deletes the
         access tokens from the server, and deletes the bank data from the phone. Deleting the app
-        removes everything else it stored.</li>
+        removes what it stored on the phone; the server's tokens stay until accounts are disconnected
+        or the user emails to have them removed.</li>
         <li>Requests to delete server data by email are completed within 30 days. Database backups
         expire after 6 hours, and server logs expire automatically.</li>
       </ul>
