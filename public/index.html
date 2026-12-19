@@ -153,20 +153,35 @@
   .tin { display:flex; gap:6px; align-items:baseline; }
   .tin input { flex:1; min-width:0; background:transparent; border:0; outline:none; color:inherit; font:inherit; caret-color:#ff4f1a; }
   .hint { position:fixed; left:16px; bottom:12px; color:#fff; font-size:11px; font-weight:600; text-shadow:1px 1px 0 #000; }
+  .icons .ph, .back { display:none; }
   @media (max-width: 760px) {
+    /* phone: a desktop of icons, and one window at a time filling the screen */
     body { overflow:auto; }
-    .icons { position:static; flex-direction:row; flex-wrap:wrap; justify-content:center; padding:38px 8px 6px; gap:8px; }
+    html.winopen body { overflow:hidden; }
+    .icons { position:static; display:grid; grid-template-columns:repeat(auto-fill, minmax(84px, 1fr)); justify-items:center; padding:44px 8px 28px; gap:18px 4px; }
+    .icons li { order:3; }
+    .icons li.me { order:1; }
+    .icons .ph { display:block; order:2; }
+    .icons .dk { display:none; }
+    .icons .trash { position:static; order:4; }
     .dicon { width:84px; }
-    #desk { padding:8px 10px 40px; display:flex; flex-direction:column; gap:14px; }
-    .win { position:relative !important; left:auto !important; top:auto !important; width:100% !important; max-height:none; }
-    .tbar { cursor:default; }
+    .dicon .ii img.sq { border-radius:10px; }
+    #desk { padding:0; }
+    .js .win, .js .win.max { position:fixed !important; left:0 !important; top:24px !important; right:0; bottom:0; width:100% !important; height:auto; max-height:none; border:0; box-shadow:none; }
+    .js .win .wbody { flex:1; min-height:0; align-content:start; overscroll-behavior:contain; }
+    .tbar { cursor:default; height:30px; padding:5px 3px; }
+    .close { top:8px; }
+    .close::after, .back::after { content:""; position:absolute; inset:-9px; }
+    .back:not([hidden]) { display:block; position:absolute; left:30px; top:7px; height:15px; padding:0 6px; background:#fff; border:1px solid #000; box-shadow:0 0 0 2px #fff; font-size:11px; font-weight:700; line-height:13px; white-space:nowrap; }
+    .back:active { background:#000; color:#fff; }
+    .tbar.hasback h2 { max-width:calc(100% - 2 * var(--bw, 110px)); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .hint { display:none; }
     .menubar .opt { display:none; }
-    .icons .trash { position:static; }
     .zoom { display:none; }
     .printwin { width:100% !important; }
   }
 </style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body class="pat-tiles">
 <nav class="menubar" aria-label="Menu bar">
@@ -183,7 +198,7 @@
   <span class="clock" id="clock"></span>
 </nav>
 
-<ul class="icons" aria-label="Desktop"><li><button class="dicon" data-open="featured"><span class="ii"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 8h16l4 4h24v26H2z" fill="#c9c9ff" stroke="#000" stroke-width="2"/><path d="M2 14h44" stroke="#000" stroke-width="2"/></svg></span><span class="il">Featured</span></button></li><li><button class="dicon" data-open="mac"><span class="ii"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 8h16l4 4h24v26H2z" fill="#c9c9ff" stroke="#000" stroke-width="2"/><path d="M2 14h44" stroke="#000" stroke-width="2"/></svg></span><span class="il">Mac Apps</span></button></li><li><button class="dicon" data-open="more"><span class="ii"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 8h16l4 4h24v26H2z" fill="#c9c9ff" stroke="#000" stroke-width="2"/><path d="M2 14h44" stroke="#000" stroke-width="2"/></svg></span><span class="il">More Work</span></button></li><li><button class="dicon" data-open="about"><span class="ii"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M2 2h26l10 10v34H2z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M28 2v10h10" fill="#ddd" stroke="#000" stroke-width="2"/><path d="M8 20h24M8 26h24M8 32h24M8 38h16" stroke="#000" stroke-width="2"/></svg></span><span class="il">About Jack</span></button></li><li><button class="dicon" data-open="print-archive"><span class="ii"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 8h16l4 4h24v26H2z" fill="#c9c9ff" stroke="#000" stroke-width="2"/><path d="M2 14h44" stroke="#000" stroke-width="2"/></svg></span><span class="il">Print Archive</span></button></li><li class="trash"><button class="dicon" data-open="trash"><span class="ii"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M6 12h28l-3 33H9z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M3 8h34v5H3zM15 4h10v4H15z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M14 18v22M20 18v22M26 18v22" stroke="#000" stroke-width="1.5"/></svg></span><span class="il">Trash</span></button></li><li><button class="dicon" data-open="terminal"><span class="ii"><svg viewBox="0 0 44 40" aria-hidden="true"><rect x="2" y="2" width="40" height="32" fill="#000" stroke="#000" stroke-width="2"/><path d="M8 12l6 5-6 5M17 23h9" fill="none" stroke="#fff" stroke-width="2.5"/><rect x="12" y="34" width="20" height="4" fill="#fff" stroke="#000" stroke-width="2"/></svg></span><span class="il">Terminal</span></button></li><li><a class="dicon" href="https://ascii-globe-nine.vercel.app/" target="_blank" rel="noopener"><span class="ii"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="#9fd4ff" stroke="#000" stroke-width="2"/><path d="M9 14c6 2 8 8 5 12s2 8 6 10M26 4c-2 6 4 8 8 7s6 6 4 10M22 3v38M3 22h38" fill="none" stroke="#000" stroke-width="1.5"/></svg></span><span class="il">Globe</span></a></li></ul>
+<ul class="icons" aria-label="Desktop"><li class="dk"><button class="dicon" data-open="featured"><span class="ii"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 8h16l4 4h24v26H2z" fill="#c9c9ff" stroke="#000" stroke-width="2"/><path d="M2 14h44" stroke="#000" stroke-width="2"/></svg></span><span class="il">Featured</span></button></li><li class="dk"><button class="dicon" data-open="mac"><span class="ii"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 8h16l4 4h24v26H2z" fill="#c9c9ff" stroke="#000" stroke-width="2"/><path d="M2 14h44" stroke="#000" stroke-width="2"/></svg></span><span class="il">Mac Apps</span></button></li><li><button class="dicon" data-open="more"><span class="ii"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 8h16l4 4h24v26H2z" fill="#c9c9ff" stroke="#000" stroke-width="2"/><path d="M2 14h44" stroke="#000" stroke-width="2"/></svg></span><span class="il">More Work</span></button></li><li class="me"><button class="dicon" data-open="about"><span class="ii"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M2 2h26l10 10v34H2z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M28 2v10h10" fill="#ddd" stroke="#000" stroke-width="2"/><path d="M8 20h24M8 26h24M8 32h24M8 38h16" stroke="#000" stroke-width="2"/></svg></span><span class="il">About Jack</span></button></li><li><button class="dicon" data-open="print-archive"><span class="ii"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 8h16l4 4h24v26H2z" fill="#c9c9ff" stroke="#000" stroke-width="2"/><path d="M2 14h44" stroke="#000" stroke-width="2"/></svg></span><span class="il">Print Archive</span></button></li><li class="ph"><button class="dicon" data-open="subnet"><span class="ii"><img class="sq" src="assets/img/subnet-icon.png" alt="" width="44" height="44"></span><span class="il">Subnet</span></button></li><li class="ph"><button class="dicon" data-open="orrery"><span class="ii"><img class="sq" src="orrery/favicon.svg" alt="" width="44" height="44"></span><span class="il">Orrery</span></button></li><li class="ph"><button class="dicon" data-open="sleepless"><span class="ii"><img src="sleepless/icon.png" alt="" width="44" height="44"></span><span class="il">Sleepless</span></button></li><li class="ph"><button class="dicon" data-open="dusk"><span class="ii"><img src="dusk/icon.png" alt="" width="44" height="44"></span><span class="il">Dusk</span></button></li><li class="trash"><button class="dicon" data-open="trash"><span class="ii"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M6 12h28l-3 33H9z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M3 8h34v5H3zM15 4h10v4H15z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M14 18v22M20 18v22M26 18v22" stroke="#000" stroke-width="1.5"/></svg></span><span class="il">Trash</span></button></li><li><button class="dicon" data-open="terminal"><span class="ii"><svg viewBox="0 0 44 40" aria-hidden="true"><rect x="2" y="2" width="40" height="32" fill="#000" stroke="#000" stroke-width="2"/><path d="M8 12l6 5-6 5M17 23h9" fill="none" stroke="#fff" stroke-width="2.5"/><rect x="12" y="34" width="20" height="4" fill="#fff" stroke="#000" stroke-width="2"/></svg></span><span class="il">Terminal</span></button></li><li><a class="dicon" href="https://ascii-globe-nine.vercel.app/" target="_blank" rel="noopener"><span class="ii"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="#9fd4ff" stroke="#000" stroke-width="2"/><path d="M9 14c6 2 8 8 5 12s2 8 6 10M26 4c-2 6 4 8 8 7s6 6 4 10M22 3v38M3 22h38" fill="none" stroke="#000" stroke-width="1.5"/></svg></span><span class="il">Globe</span></a></li></ul>
 
 <main id="desk">
   <section class="win about" id="w-about" data-title="About Jack" aria-labelledby="t-about">
@@ -232,7 +247,7 @@
     <div class="wbody">
       <div class="phead"><span class="picon"><img src="sleepless/icon.png" alt="" width="40" height="40"></span><div><h3>Sleepless</h3><p class="meta">macOS menu bar · Free download</p></div></div>
       <p>Keeps your Mac awake for a set time, or forever if you want. Pick a duration in the menu bar and you get a countdown right next to the icon, and it’s all one Swift file with no background processes.</p>
-      <div class="btns"><a class="pbtn def" href="/sleepless/Sleepless.zip" download>Download for Mac</a> <a class="pbtn" href="/sleepless/">More</a></div>
+      <div class="btns"><a class="pbtn def" href="/sleepless/Sleepless.zip" download>Download for Mac</a> <a class="pbtn" href="/sleepless/">More</a> <a class="pbtn" href="https://github.com/slooops/Sleepless" target="_blank" rel="noopener">Repo</a></div>
     </div>
   </section>
   <section class="win" id="w-dusk" data-title="Dusk" hidden aria-labelledby="t-dusk">
@@ -240,7 +255,7 @@
     <div class="wbody">
       <div class="phead"><span class="picon"><img src="dusk/icon.png" alt="" width="40" height="40"></span><div><h3>Dusk</h3><p class="meta">macOS menu bar · Free download</p></div></div>
       <p>Dims your external monitor’s actual backlight after sunset and brings it back at sunrise, timed to wherever you are. It talks to the monitor over DDC, so it’s not just a dark overlay!</p>
-      <div class="btns"><a class="pbtn def" href="/dusk/Dusk.zip" download>Download for Mac</a> <a class="pbtn" href="/dusk/">More</a></div>
+      <div class="btns"><a class="pbtn def" href="/dusk/Dusk.zip" download>Download for Mac</a> <a class="pbtn" href="/dusk/">More</a> <a class="pbtn" href="https://github.com/slooops/Dusk" target="_blank" rel="noopener">Repo</a></div>
     </div>
   </section>
   <section class="win" id="w-globe" data-title="Globe" hidden aria-labelledby="t-globe">
@@ -381,11 +396,59 @@
     y = Math.max(30, Math.min(innerHeight - 40, y));
     w.style.left = x + "px"; w.style.top = y + "px";
   };
+  const root = document.documentElement;
+  const close = w => { w.hidden = true; w.classList.remove("active"); };
+  const wins = () => [...document.querySelectorAll(".win:not([hidden])")];
+
+  // ---------- phone: one window at a time, the browser's Back steps back too ----------
+  const setBack = (w, folder) => {
+    const bar = w.querySelector(".tbar");
+    let b = bar.querySelector(".back");
+    if (!folder) { if (b) b.hidden = true; bar.classList.remove("hasback"); delete w.dataset.back; return; }
+    if (!b) {
+      b = document.createElement("button"); b.className = "back";
+      b.addEventListener("click", e => { e.stopPropagation(); goBack(w); });
+      bar.insertBefore(b, bar.querySelector("h2"));
+    }
+    b.hidden = false; b.textContent = "‹ " + folder.dataset.title;
+    b.setAttribute("aria-label", "Back to " + folder.dataset.title);
+    bar.classList.add("hasback"); w.dataset.back = folder.id.slice(2);
+    bar.style.setProperty("--bw", (b.offsetLeft + b.offsetWidth + 8) + "px");
+  };
+  const showOnly = (id, backId) => {
+    const w = id && document.getElementById("w-" + id);
+    wins().forEach(x => { if (x !== w) close(x); });
+    if (!w) { root.classList.remove("winopen"); return; }
+    const fresh = w.hidden;
+    w.hidden = false; focusWin(w);
+    setBack(w, backId ? document.getElementById("w-" + backId) : null);
+    if (fresh) { const sb = w.querySelector(".wbody, .tbody"); if (sb) sb.scrollTop = 0; }
+    root.classList.add("winopen");
+  };
+  const st = () => (history.state && history.state.slw) ? history.state : null;
+  const openPhone = (id, from) => {
+    if (!document.getElementById("w-" + id)) return;
+    const folder = from && from.classList.contains("folder") ? from.id.slice(2) : null;
+    const s = st();
+    if (!s) history.pushState({ slw: id, d: 1 }, "");
+    else if (folder) history.pushState({ slw: id, b: folder, d: s.d + 1 }, "");
+    else history.replaceState({ slw: id, d: s.d }, "");
+    showOnly(id, folder);
+  };
+  const goHome = () => { const s = st(); showOnly(null); if (s) history.go(-s.d); };
+  const goBack = w => {
+    const f = w.dataset.back, s = st(); if (!f) return goHome();
+    if (s && s.b === f && s.d > 1) history.back();
+    else { history.replaceState({ slw: f, d: s ? s.d : 1 }, ""); showOnly(f); }
+  };
+  addEventListener("popstate", () => { if (!mobile()) return; const s = st(); showOnly(s ? s.slw : null, s && s.b); });
+  const closeWin = w => { if (mobile()) goHome(); else close(w); };
+
   const open = (id, from) => {
     const w = document.getElementById("w-" + id); if (!w) return;
+    if (mobile()) return openPhone(id, from);
     const wasHidden = w.hidden;
     w.hidden = false;
-    if (mobile()) { desk.prepend(w); focusWin(w); w.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     if (wasHidden) {
       const base = from ? from.getBoundingClientRect() : null;
       const x = base ? base.right + 20 : 120 + (cascade % 6) * 28;
@@ -395,7 +458,6 @@
     }
     focusWin(w);
   };
-  const close = w => { w.hidden = true; w.classList.remove("active"); };
 
   // initial layout: About + Featured open
   const layout = () => {
@@ -409,7 +471,12 @@
     if (W > 1180) { term.hidden = false; place(term, W - 140 - 440, 44); }
     focusWin(about);
   };
-  if (mobile()) document.getElementById("w-featured").hidden = false; else layout();
+  // phone starts on the desktop of icons (or the window it was on, after a reload)
+  if (mobile()) { const s = st(); showOnly(s ? s.slw : null, s && s.b); } else layout();
+  matchMedia("(max-width: 760px)").addEventListener("change", e => {
+    if (e.matches) { const s = st(); showOnly(s ? s.slw : null, s && s.b); }
+    else { root.classList.remove("winopen"); if (!wins().length) layout(); else wins().forEach(w => { const r = w.getBoundingClientRect(); place(w, r.left, r.top); }); }
+  });
 
   // desktop icons and folder rows: one click or tap opens
   document.querySelectorAll("[data-open]").forEach(el => {
@@ -426,7 +493,7 @@
   // windows: focus, close, drag
   document.querySelectorAll(".win").forEach(w => {
     w.addEventListener("pointerdown", () => focusWin(w));
-    w.querySelector(".close").addEventListener("click", e => { e.stopPropagation(); close(w); });
+    w.querySelector(".close").addEventListener("click", e => { e.stopPropagation(); closeWin(w); });
     const zb = w.querySelector(".zoom");
     if (zb) zb.addEventListener("click", e => { e.stopPropagation(); w.classList.toggle("max"); focusWin(w); });
     const bar = w.querySelector(".tbar");
@@ -455,9 +522,8 @@
     b.addEventListener("mouseenter", () => { if (menus.some(x => !x.querySelector(".dd").hidden) && dd.hidden) { closeMenus(); dd.hidden = false; b.setAttribute("aria-expanded", "true"); } });
   });
   addEventListener("click", e => { if (!e.target.closest(".menubar")) closeMenus(); });
-  const wins = () => [...document.querySelectorAll(".win:not([hidden])")];
   const ACTS = {
-    closeall: () => wins().forEach(close),
+    closeall: () => mobile() ? goHome() : wins().forEach(close),
     cleanup: () => wins().forEach((w, i) => place(w, 40 + i * 30, 50 + i * 30)),
     tile: () => { const ws = wins(), cols = Math.max(1, Math.floor((innerWidth - 140) / 460)); ws.forEach((w, i) => place(w, 20 + (i % cols) * 460, 40 + Math.floor(i / cols) * 230)); },
     restart: () => { document.body.style.transition = "filter .4s"; document.body.style.filter = "brightness(0)"; setTimeout(() => location.reload(), 500); },
@@ -494,7 +560,7 @@
       orrery: () => { location.href = "/orrery/"; return "taking you there..."; },
       pattern: () => { ACTS.pattern(); return "new wallpaper, who dis"; },
       clear: () => { out.textContent = ""; return null; },
-      exit: () => { close(document.getElementById("w-terminal")); return null; },
+      exit: () => { closeWin(document.getElementById("w-terminal")); return null; },
       sudo: () => "nice try",
       rm: () => "the trash is already empty, I promise",
       vim: () => "you'll never leave. I'm protecting you",
