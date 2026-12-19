@@ -17,6 +17,7 @@ npx wrangler deploy   # ship to slooops.com
 
 ## Notes
 
+- `public/og.png` is the home page's link preview. It's drawn by `python3 scripts/og.py` (needs Pillow and Inter), so rebuild it after changing the About window or the desktop look.
 - `public/orrery/` is built output from the private `slooops/orrery` repo. Don't edit it here: run `npm run build:site` in that repo (checked out next to this one) and commit the result.
 - `public/sleepless/Sleepless.zip` and `public/dusk/Dusk.zip` are signed, notarized builds. To update one, run `./release.sh` in that app's repo and copy the zip from its `build.noindex/`.
 - `public/globe/` is a copy of `public/` from the private `slooops/ascii-globe` repo. Edit it there and copy it over.
