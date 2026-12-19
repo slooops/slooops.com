@@ -846,11 +846,13 @@
   };
   root.querySelectorAll("[data-app]").forEach(b => b.addEventListener("click", () => {
     if (!isPhone()) return;
-    history.pushState({ phoneApp: b.dataset.app }, ""); show(b.dataset.app, true);
+    try { history.pushState({ phoneApp: b.dataset.app }, ""); } catch (e) {}
+    show(b.dataset.app, true);
   }));
-  $(".back2").addEventListener("click", () => { if (history.state && history.state.phoneApp) history.back(); else hide(true); });
-  addEventListener("popstate", () => { const s = history.state && history.state.phoneApp; if (s) show(s, false); else hide(true); });
-  if (history.state && history.state.phoneApp) show(history.state.phoneApp, false);
+  const st = () => { try { return history.state && history.state.phoneApp; } catch (e) { return null; } };
+  $(".back2").addEventListener("click", () => { if (st()) history.back(); else hide(true); });
+  addEventListener("popstate", () => { const s = st(); if (s) show(s, false); else hide(true); });
+  if (st()) show(st(), false);
 
   // lock screen: once per visit, slide to unlock
   let seen = false; try { seen = sessionStorage.getItem("phone-unlocked") === "1"; } catch (e) {}
