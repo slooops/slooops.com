@@ -5,6 +5,12 @@
   "assets": {
     "directory": "./public"
   },
+  // Branch builds on Cloudflare run `wrangler preview`, which refuses to run
+  // without a `previews` block. Empty is fine: the site has no bindings.
+  "previews": {},
+  // Give each branch preview a workers.dev URL. Production stays on the
+  // custom domains below.
+  "preview_urls": true,
   "routes": [
     { "pattern": "slooops.com", "custom_domain": true },
     { "pattern": "www.slooops.com", "custom_domain": true }
