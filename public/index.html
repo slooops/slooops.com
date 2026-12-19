@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jack Sloop • Portfolio</title>
 <meta name="description" content="Jack Sloop: front-end engineer and designer in San Francisco. iOS apps, interactive web projects, and editorial design.">
+<meta name="theme-color" media="(max-width: 760px)" content="#000000">
 <meta name="theme-color" content="#7f7fae">
 <link rel="canonical" href="https://slooops.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23fff' stroke='%23000' stroke-width='3'/%3E%3Cpath d='M16 2a14 14 0 0 1 0 28z' fill='%23000'/%3E%3C/svg%3E">
@@ -167,6 +168,106 @@
     .printwin { width:100% !important; }
   }
 </style>
+<style>
+  /* ---------- phone: on phones the site is a phone (the computer keeps its desktop) ---------- */
+  #phone { display:none; }
+  @media (max-width: 760px) {
+    .js body { overflow:hidden; background:#000; }
+    .js .menubar, .js .icons, .js #desk, .js .hint, .js #splash { display:none !important; }
+    .js #phone { display:block; }
+  }
+  #phone { position:fixed; inset:0; overflow:hidden; color:#fff; font:13px/1.35 "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing:antialiased; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; z-index:3000; background:#000; }
+  #phone button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+  #phone a { color:inherit; text-decoration:none; }
+  /* status bar */
+  .sbar2 { position:absolute; top:0; left:0; right:0; height:20px; z-index:50; display:flex; align-items:center; justify-content:space-between; padding:0 6px; font-weight:700; font-size:12px; background:linear-gradient(rgba(40,40,40,.85), rgba(0,0,0,.85)); text-shadow:0 -1px 0 #000; }
+  .sbar2 .sig { display:flex; align-items:center; gap:4px; min-width:90px; }
+  .sbar2 .sig svg, .sbar2 .bat svg { display:block; }
+  .sbar2 .bat { min-width:90px; display:flex; justify-content:flex-end; }
+  .sbar2 .lockg { display:none; }
+  #phone.locked .sbar2 .time { display:none; }
+  #phone.locked .sbar2 .lockg { display:block; }
+  /* lock screen */
+  .lock { position:absolute; inset:0; z-index:40; background:#111 url(assets/img/jacksloop.png) center 40% / cover no-repeat; transition:opacity .45s; }
+  .lock .ltop, .lock .lbot { position:absolute; left:0; right:0; background:linear-gradient(rgba(70,70,70,.72), rgba(25,25,25,.78) 50%, rgba(0,0,0,.82) 50%, rgba(0,0,0,.78)); border-color:rgba(255,255,255,.18); border-style:solid; border-width:0; transition:transform .45s ease-in; }
+  .lock .ltop { top:20px; height:96px; border-bottom-width:1px; text-align:center; padding-top:2px; }
+  .lock .lbot { bottom:0; height:96px; border-top-width:1px; display:grid; place-items:center; padding-bottom:env(safe-area-inset-bottom); }
+  .lclock { font-size:64px; font-weight:200; line-height:1.05; letter-spacing:-1px; }
+  .ldate { font-size:15px; font-weight:600; }
+  .slider { position:relative; width:calc(100% - 40px); max-width:300px; height:48px; border-radius:12px; background:rgba(0,0,0,.55); border:1px solid rgba(255,255,255,.18); box-shadow:inset 0 1px 3px #000; }
+  .slider .knob { position:absolute; left:3px; top:3px; width:62px; height:40px; border-radius:9px; background:linear-gradient(#fdfdfd, #d9d9d9 50%, #c4c4c4 50%, #e9e9e9); box-shadow:0 1px 2px rgba(0,0,0,.6); display:grid; place-items:center; touch-action:none; z-index:2; }
+  .slider .knob svg { width:30px; height:22px; }
+  .slider .knob:focus-visible { outline:2px solid #8ab4ff; outline-offset:2px; }
+  .slider .stext { position:absolute; inset:0; padding-left:62px; display:grid; place-items:center; font-size:20px; letter-spacing:.2px;
+    color:transparent; background:linear-gradient(90deg, #6f6f6f 0 40%, #fff 50%, #6f6f6f 60% 100%) 0 0 / 300% 100%; -webkit-background-clip:text; background-clip:text; animation:shine 2.6s linear infinite; }
+  @keyframes shine { from { background-position:100% 0; } to { background-position:0 0; } }
+  .lock.open { opacity:0; pointer-events:none; }
+  .lock.open .ltop { transform:translateY(-120%); }
+  .lock.open .lbot { transform:translateY(120%); }
+  /* home screen */
+  .home { position:absolute; inset:0; padding:30px 0 0; transition:transform .32s ease-in, opacity .32s; }
+  .home.away { transform:scale(1.35); opacity:0; }
+  .grid { list-style:none; display:grid; grid-template-columns:repeat(4, 1fr); row-gap:14px; padding:4px 6px 110px; max-height:100%; overflow:auto; }
+  .app-i { display:flex; flex-direction:column; align-items:center; gap:5px; width:100%; }
+  .ic { position:relative; width:57px; height:57px; border-radius:12px; overflow:hidden; box-shadow:0 2px 3px rgba(0,0,0,.55); display:grid; place-items:center; flex:none; }
+  .ic::after { content:""; position:absolute; inset:0; border-radius:inherit; background:radial-gradient(130% 90% at 50% -36%, rgba(255,255,255,.72) 0%, rgba(255,255,255,.22) 69%, transparent 70%); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); pointer-events:none; }
+  .ic img { width:100%; height:100%; object-fit:cover; display:block; }
+  .ic img.raw { width:112%; height:112%; }
+  .ic svg { width:46px; height:46px; display:block; }
+  .lbl { font-size:11px; font-weight:700; text-shadow:0 1px 2px #000, 0 0 1px #000; white-space:nowrap; max-width:76px; overflow:hidden; text-overflow:ellipsis; }
+  .app-i:active .ic { filter:brightness(.6); }
+  .app-i:focus-visible { outline:none; }
+  .app-i:focus-visible .ic { outline:2px solid #fff; outline-offset:2px; }
+  .dock { position:absolute; left:0; right:0; bottom:0; height:calc(92px + env(safe-area-inset-bottom)); padding-bottom:env(safe-area-inset-bottom); display:grid; grid-template-columns:repeat(4, 1fr); align-items:center;
+    background:linear-gradient(rgba(255,255,255,.42), rgba(255,255,255,.16) 50%, rgba(0,0,0,.18) 50%, rgba(0,0,0,.42)); border-top:1px solid rgba(255,255,255,.55); box-shadow:0 -1px 0 rgba(0,0,0,.5); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); }
+  /* app screens */
+  .appv { position:absolute; left:0; right:0; top:20px; bottom:0; z-index:30; display:flex; flex-direction:column; background:#c5ccd4; color:#000; transform-origin:50% 50%; transition:transform .32s ease-out, opacity .32s; }
+  .appv[hidden] { display:none; }
+  .appv.zoom { opacity:0; }
+  .nav { position:relative; flex:none; height:44px; display:flex; align-items:center; justify-content:center; background:linear-gradient(#b0bccd, #889bb3 50%, #8195af 50%, #6d84a2); border-bottom:1px solid #2d3642; box-shadow:inset 0 1px 0 rgba(255,255,255,.45); }
+  .nav h2 { font-size:19px; font-weight:700; color:#fff; text-shadow:0 -1px 0 rgba(0,0,0,.5); max-width:calc(100% - 170px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .nav .back2 { position:absolute; left:6px; top:7px; height:30px; padding:0 10px 0 17px; font-size:12px; font-weight:700; color:#fff; text-shadow:0 -1px 0 rgba(0,0,0,.45);
+    background:linear-gradient(#8a9cb5, #5b7393 50%, #4d6788 50%, #3f5c80); clip-path:polygon(13px 0, 100% 0, 100% 100%, 13px 100%, 0 50%); border-radius:0 5px 5px 0; }
+  .nav .back2:active { filter:brightness(.75); }
+  .nav .back2::after { content:""; position:absolute; inset:-7px; }
+  .scr { flex:1; min-height:0; overflow:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; padding:10px 10px calc(24px + env(safe-area-inset-bottom)); -webkit-user-select:text; user-select:text;
+    background:repeating-linear-gradient(90deg, #c5ccd4 0 5px, #cbd2d8 5px 7px); }
+  .card { background:#fff; border:1px solid #a9abae; border-radius:10px; padding:14px; font-size:15px; line-height:1.4; }
+  .card + .card { margin-top:12px; }
+  .card .phead { display:flex; gap:12px; align-items:center; margin-bottom:10px; }
+  .card .picon { width:57px; height:57px; flex:none; display:grid; place-items:center; }
+  .card .picon img { width:57px; height:57px; border-radius:12px; }
+  .card .picon svg { width:40px; height:48px; }
+  .card h3 { font-size:20px; font-weight:700; line-height:1.15; }
+  .card .meta { color:#6d6d72; font-size:13px; }
+  .card > p, .card > div > p { margin-bottom:10px; }
+  .card .btns { display:flex; flex-direction:column; gap:8px; margin-top:12px; }
+  .card .pbtn { display:block; text-align:center; padding:11px 12px; border:1px solid #8e96a2; border-radius:9px; font-weight:700; font-size:16px; color:#2f4f86; background:linear-gradient(#fff, #edf0f3 50%, #e0e4e9 50%, #f1f3f5); box-shadow:0 1px 0 rgba(255,255,255,.8); white-space:normal; }
+  .card .pbtn.def { color:#fff; border-color:#284d8c; text-shadow:0 -1px 0 rgba(0,0,0,.35); background:linear-gradient(#86adeb, #4a7fdb 50%, #3367cf 50%, #5389e0); }
+  .card .pbtn:active { filter:brightness(.8); }
+  .card .locked { color:#6d6d72; text-align:center; }
+  .card img.me { display:block; width:120px; height:120px; object-fit:cover; border-radius:10px; border:1px solid #a9abae; margin:0 auto 12px; }
+  .card.aboutc h3 { text-align:center; }
+  .card .covs { list-style:none; display:grid; grid-template-columns:repeat(auto-fill, minmax(96px, 1fr)); gap:14px 10px; }
+  .card .cov { display:flex; flex-direction:column; align-items:center; text-align:center; }
+  .card .cov img { width:84px; height:112px; object-fit:cover; border:1px solid #999; box-shadow:0 2px 3px rgba(0,0,0,.35); background:#eee; }
+  .card .cn { margin-top:6px; font-weight:700; font-size:12px; line-height:1.2; }
+  .card .ck { font-size:11px; color:#6d6d72; line-height:1.2; }
+  .glist { list-style:none; background:#fff; border:1px solid #a9abae; border-radius:10px; overflow:hidden; }
+  .glist li + li { border-top:1px solid #d9d9de; }
+  .glist button { display:flex; align-items:center; gap:12px; width:100%; padding:9px 12px; font-size:16px; font-weight:700; text-align:left; color:#000 !important; }
+  .glist button:active { background:linear-gradient(#058cf5, #015fe6); color:#fff !important; }
+  .glist i { width:44px; height:30px; border:1px solid #888; border-radius:4px; flex:none; }
+  .glist .chk { margin-left:auto; color:#3a5b9b; font-size:18px; visibility:hidden; }
+  .glist [aria-pressed="true"] .chk { visibility:visible; }
+  .ghead { font-size:16px; font-weight:700; color:#4c566c; text-shadow:0 1px 0 #fff; margin:6px 8px 8px; }
+  .gnote { font-size:13px; color:#4c566c; text-shadow:0 1px 0 #fff; margin:10px 8px; text-align:center; }
+  @media (prefers-reduced-motion: reduce) {
+    .home, .appv, .lock, .lock .ltop, .lock .lbot { transition:none; }
+    .slider .stext { animation:none; color:#bbb; background:none; }
+  }
+</style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body class="pat-tiles">
 <nav class="menubar" aria-label="Menu bar">
@@ -352,6 +453,7 @@
     </div>
   </section>
 </main>
+<div id="phone" aria-label="Jack's phone"></div>
 <div id="splash" aria-hidden="true"><div class="sbox"><div class="slogo">◐</div><div class="stitle">Welcome to Slooops</div><div class="sbar"><i></i></div></div></div>
 <div class="hint">Click an icon to open it and drag windows around by their title bars. The Terminal takes commands too, try help.</div>
 
@@ -607,6 +709,170 @@
   })();
 
   addEventListener("resize", () => { if (!mobile()) wins().forEach(w => { const r = w.getBoundingClientRect(); place(w, r.left, r.top); }); });
+})();
+</script>
+<script>
+// ---------- phone: on phones the site is a phone, built from the same windows the desktop uses ----------
+(() => {
+  const root = document.getElementById("phone"); if (!root) return;
+  const isPhone = () => matchMedia("(max-width: 760px)").matches;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const W = "#fff";
+  const svg = (inner, vb = "0 0 60 60") => `<svg viewBox="${vb}" aria-hidden="true">${inner}</svg>`;
+  const gear = (() => { let t = ""; for (let i = 0; i < 10; i++) t += `<rect x="27" y="7" width="6" height="10" rx="1" transform="rotate(${i * 36} 30 30)"/>`; return `<g fill="#e9ecef">${t}<circle cx="30" cy="30" r="15"/></g><circle cx="30" cy="30" r="6" fill="#5c636b"/>`; })();
+  const G = {
+    moonbeam: ["#4553b8", "#131848", svg(`<path d="M37 12a19 19 0 1 0 11 30A15 15 0 1 1 37 12z" fill="#fff4c2"/><circle cx="44" cy="17" r="1.6" fill="#fff"/><circle cx="50" cy="27" r="1.1" fill="#fff"/><circle cx="17" cy="15" r="1.2" fill="#fff"/>`)],
+    pebbles: ["#5fb7b0", "#26706a", svg(`<ellipse cx="30" cy="45" rx="17" ry="7" fill="#efe9de"/><ellipse cx="30" cy="33" rx="12.5" ry="6" fill="#d6cdbd"/><ellipse cx="30" cy="23" rx="8.5" ry="4.6" fill="#faf7f1"/>`)],
+    "daily-dough": ["#6fcf6a", "#1f7a2a", svg(`<circle cx="30" cy="30" r="17" fill="#f6d86d" stroke="#b48d1d" stroke-width="2.5"/><text x="30" y="38.5" text-anchor="middle" font-size="23" font-weight="700" font-family="Helvetica, Arial" fill="#8a6a0c">$</text>`)],
+    globe: ["#5ab0f0", "#1c5fae", svg(`<circle cx="30" cy="30" r="18" fill="none" stroke="${W}" stroke-width="2.6"/><ellipse cx="30" cy="30" rx="8" ry="18" fill="none" stroke="${W}" stroke-width="2.2"/><path d="M12 30h36M14.5 21h31M14.5 39h31" stroke="${W}" stroke-width="2.2"/>`)],
+    storybook: ["#ffae4a", "#c75a12", svg(`<path d="M9 18c7-4 15-4 21 2 6-6 14-6 21-2v27c-7-4-15-4-21 2-6-6-14-6-21-2z" fill="#fff"/><path d="M30 20v27" stroke="#c75a12" stroke-width="2"/><path d="M14 24c4-1.5 8-1.5 12 .5M14 30c4-1.5 8-1.5 12 .5M34 24.5c4-2 8-2 12-.5M34 30.5c4-2 8-2 12-.5" stroke="#e8b27a" stroke-width="1.6" fill="none"/>`)],
+    community: ["#e8574a", "#8f1d17", svg(`<path d="M26 9h8M30 9v5" stroke="${W}" stroke-width="2.4"/><rect x="16" y="14" width="28" height="29" rx="6" fill="#fff"/><rect x="20" y="18" width="20" height="11" rx="2" fill="#a8241c"/><circle cx="23" cy="37" r="2.6" fill="#a8241c"/><circle cx="37" cy="37" r="2.6" fill="#a8241c"/><path d="M22 43l-5 7M38 43l5 7" stroke="${W}" stroke-width="2.6"/>`)],
+    "print-archive": ["#eee6d3", "#a89a7a", svg(`<rect x="20" y="12" width="26" height="34" fill="#fff" stroke="#8a7f68" stroke-width="1.5" transform="rotate(8 33 29)"/><rect x="14" y="14" width="26" height="34" fill="#fff" stroke="#8a7f68" stroke-width="1.5"/><rect x="18" y="19" width="18" height="11" fill="#c94b3a"/><path d="M18 34h18M18 38h18M18 42h12" stroke="#777" stroke-width="1.6"/>`)],
+    design: ["#b27ad9", "#5a237f", svg(`<path d="M30 9l13 19-13 23-13-23z" fill="#fff"/><circle cx="30" cy="30" r="3.4" fill="#5a237f"/><path d="M30 34v16" stroke="#5a237f" stroke-width="2.2"/>`)],
+    wordle: ["#4a4a4c", "#1b1b1c", svg([0,1,2].map(r => [0,1,2].map(c => `<rect x="${11 + c * 13.5}" y="${11 + r * 13.5}" width="11" height="11" rx="1.5" fill="${["#6aaa64","#c9b458","#787c7e"][(r * 2 + c) % 3]}"/>`).join("")).join(""))],
+    cisco: ["#7d8590", "#2f343a", svg(`<path d="M22.5 28v-6a7.5 7.5 0 0 1 15 0v6" fill="none" stroke="${W}" stroke-width="3.6"/><rect x="17" y="27" width="26" height="20" rx="3" fill="#fff"/><circle cx="30" cy="36" r="2.6" fill="#2f343a"/><path d="M30 37v4" stroke="#2f343a" stroke-width="2.4"/>`)],
+    settings: ["#a8afb7", "#4b525a", svg(gear)],
+    mail: ["#7ab8f5", "#1d64c4", svg(`<rect x="9" y="16" width="42" height="28" rx="2.5" fill="#fff"/><path d="M10 17.5l20 15 20-15" fill="none" stroke="#7d9cc6" stroke-width="2.2"/>`)],
+    code: ["#55595f", "#16181b", svg(`<path d="M22 19l-10 11 10 11M38 19l10 11-10 11M34 15l-8 30" stroke="${W}" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`)],
+    work: ["#5d9ad8", "#1f4f8a", svg(`<path d="M23 22v-5.5h14V22" fill="none" stroke="${W}" stroke-width="3"/><rect x="11" y="22" width="38" height="25" rx="3.5" fill="#fff"/><path d="M11 33h38" stroke="#1f4f8a" stroke-width="2"/><rect x="27" y="30" width="6" height="6" rx="1" fill="#1f4f8a"/>`)],
+    apps: ["#9aa8ff", "#4a4fc2", svg(`<rect x="13" y="13" width="15" height="15" rx="4" fill="#fff"/><rect x="32" y="13" width="15" height="15" rx="4" fill="#fff" opacity=".85"/><rect x="13" y="32" width="15" height="15" rx="4" fill="#fff" opacity=".85"/><rect x="32" y="32" width="15" height="15" rx="4" fill="#fff"/>`)],
+  };
+  // id, label, window it shows, icon (image path, or a glyph from G)
+  const APPS = [
+    ["about", "About Jack", "about", "assets/img/jacksloop.png"],
+    ["subnet", "Subnet", "subnet", "assets/img/subnet-icon.png"],
+    ["orrery", "Orrery", "orrery", "orrery/favicon.svg"],
+    ["sleepless", "Sleepless", "sleepless", "sleepless/icon.png", "raw"],
+    ["dusk", "Dusk", "dusk", "dusk/icon.png", "raw"],
+    ["moonbeam", "Moonbeam", "moonbeam"], ["pebbles", "Pebbles", "pebbles"], ["daily-dough", "Daily Dough", "daily-dough"],
+    ["globe", "Globe", "globe"], ["storybook", "Storybook", "storybook"], ["community", "Community", "community"],
+    ["print-archive", "Print", "print-archive"], ["design", "Design", "design"], ["wordle", "Wordle", "wordle"],
+    ["cisco", "Cisco", "cisco"], ["settings", "Settings", null],
+  ];
+  const DOCK = [
+    ["Mail", "mail", "mailto:jacobsloop@gmail.com"],
+    ["GitHub", "code", "https://github.com/slooops"],
+    ["LinkedIn", "work", "https://www.linkedin.com/in/jack-sloop/"],
+    ["My Apps", "apps", "https://apps.apple.com/us/developer/jacob-sloop/id6823783185"],
+  ];
+  const REPO = { sleepless: "https://github.com/slooops/Sleepless", dusk: "https://github.com/slooops/Dusk" };
+  const icon = (key, img, raw) => {
+    if (img) return `<span class="ic"><img ${raw ? 'class="raw" ' : ""}src="${img}" alt=""></span>`;
+    const [a, b, g] = G[key];
+    return `<span class="ic" style="background:linear-gradient(${a}, ${b})">${g}</span>`;
+  };
+  const bars = svg([0,1,2,3,4].map(i => `<rect x="${i * 4}" y="${10 - i * 2}" width="3" height="${2 + i * 2}" fill="#fff"/>`).join(""), "0 0 20 12");
+  const bat = svg(`<rect x=".5" y=".5" width="22" height="11" rx="2" fill="none" stroke="#fff"/><rect x="2" y="2" width="19" height="8" rx="1" fill="#fff"/><rect x="23" y="3.5" width="2" height="5" fill="#fff"/>`, "0 0 26 12");
+  const lockG = svg(`<path d="M3 6V4a3 3 0 0 1 6 0v2" fill="none" stroke="#fff" stroke-width="1.6"/><rect x="1.5" y="6" width="9" height="7" rx="1" fill="#fff"/>`, "0 0 12 14");
+  const arrow = svg(`<path d="M3 8.5h13V3l11 8-11 8v-5.5H3z" fill="#8f8f8f" stroke="#6b6b6b" stroke-width="1"/>`, "0 0 30 22");
+  root.innerHTML = `
+    <div class="sbar2"><span class="sig">${bars.replace("<svg", '<svg width="20" height="12"')}<span>slooops</span></span><span class="time"></span><span class="lockg">${lockG.replace("<svg", '<svg width="12" height="14"')}</span><span class="bat">${bat.replace("<svg", '<svg width="26" height="12"')}</span></div>
+    <div class="home"><ul class="grid" aria-label="Apps">${APPS.map(([id, n, , img, raw]) => `<li><button class="app-i" data-app="${id}">${icon(id, img, raw)}<span class="lbl">${n}</span></button></li>`).join("")}</ul>
+      <nav class="dock" aria-label="Dock">${DOCK.map(([n, k, href]) => `<a class="app-i" href="${href}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${icon(k)}<span class="lbl">${n}</span></a>`).join("")}</nav></div>
+    <section class="appv" hidden aria-live="polite"><div class="nav"><button class="back2">Home</button><h2></h2></div><div class="scr"></div></section>
+    <div class="lock" role="region" aria-label="Lock screen" hidden><div class="ltop"><div class="lclock"></div><div class="ldate"></div></div>
+      <div class="lbot"><div class="slider"><button class="knob" aria-label="Slide to unlock">${arrow}</button><span class="stext" aria-hidden="true">slide to unlock</span></div></div></div>`;
+  const $ = s => root.querySelector(s);
+  const home = $(".home"), appv = $(".appv"), scr = $(".scr"), title = $(".nav h2"), lock = $(".lock");
+
+  // clock: Jack's time, like the menu bar on the computer
+  const tick = () => {
+    const d = new Date(), tz = { timeZone: "America/Los_Angeles" };
+    $(".sbar2 .time").textContent = d.toLocaleTimeString("en-US", { ...tz, hour: "numeric", minute: "2-digit" });
+    $(".lclock").textContent = d.toLocaleTimeString("en-US", { ...tz, hour: "numeric", minute: "2-digit" }).replace(/\s?[AP]M$/, "");
+    $(".ldate").textContent = d.toLocaleDateString("en-US", { ...tz, weekday: "long", month: "long", day: "numeric" });
+  };
+  tick(); setInterval(tick, 10000);
+
+  // wallpaper: the same desktop patterns, picked in Settings
+  const PATS = ["tiles", "dither", "weave", "dots", "checker", "bricks", "blueprint", "hearts", "stripes", "sunset", "night", "plain"];
+  let wall = "night"; try { wall = localStorage.getItem("phone-pat") || "night"; } catch (e) {}
+  if (!PATS.includes(wall)) wall = "night";
+  const setWall = p => { PATS.forEach(x => home.classList.remove("pat-" + x)); home.classList.add("pat-" + p); wall = p; };
+  setWall(wall);
+
+  // app screens are built from the desktop's own windows, so the content stays in one place
+  const fill = id => {
+    scr.textContent = "";
+    if (id === "settings") {
+      scr.innerHTML = `<p class="ghead">Wallpaper</p><ul class="glist">${PATS.map(p => `<li><button data-pat="${p}" aria-pressed="${p === wall}"><i class="pat-${p}"></i>${p[0].toUpperCase() + p.slice(1)}<span class="chk">✓</span></button></li>`).join("")}</ul><p class="gnote">The same patterns as the desktop on a computer.</p>`;
+      scr.querySelectorAll("[data-pat]").forEach(b => b.addEventListener("click", () => {
+        setWall(b.dataset.pat); try { localStorage.setItem("phone-pat", wall); } catch (e) {}
+        scr.querySelectorAll("[data-pat]").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+      }));
+      return;
+    }
+    const win = document.getElementById("w-" + id); if (!win) return;
+    const card = document.createElement("div"); card.className = "card" + (id === "about" ? " aboutc" : "");
+    const body = win.querySelector(".wbody").cloneNode(true);
+    body.querySelectorAll("[id]").forEach(x => x.removeAttribute("id"));
+    if (body.matches("ul")) { body.className = "covs"; card.append(body); }
+    else card.append(...body.childNodes);
+    if (REPO[id]) { const b = card.querySelector(".btns"); if (b && !b.querySelector(`[href="${REPO[id]}"]`)) b.insertAdjacentHTML("beforeend", ` <a class="pbtn" href="${REPO[id]}" target="_blank" rel="noopener">Repo</a>`); }
+    scr.append(card);
+    const more = win.querySelector(".finfo a");
+    if (more) { const c = document.createElement("div"); c.className = "card"; c.innerHTML = `<div class="btns" style="margin:0"><a class="pbtn def" href="${more.getAttribute("href")}">${more.textContent}</a></div>`; scr.append(c); }
+  };
+  const label = id => (APPS.find(a => a[0] === id) || [])[1] || "";
+  const titleOf = id => { const w = document.getElementById("w-" + id); return id === "settings" ? "Settings" : (w ? w.dataset.title : label(id)); };
+
+  // open and close, with the zoom from the icon; the browser's Back closes an app too
+  const iconRect = id => { const b = root.querySelector(`[data-app="${id}"] .ic`); return b && b.getBoundingClientRect(); };
+  const zoomFrom = id => {
+    const r = iconRect(id), a = appv.getBoundingClientRect();
+    if (!r || !a.width) return "scale(.2)";
+    return `translate(${r.left + r.width / 2 - (a.left + a.width / 2)}px, ${r.top + r.height / 2 - (a.top + a.height / 2)}px) scale(${r.width / a.width}, ${r.height / a.height})`;
+  };
+  let cur = null;
+  const show = (id, animate) => {
+    cur = id; fill(id); title.textContent = titleOf(id); scr.scrollTop = 0;
+    appv.hidden = false;
+    if (animate && !reduce) {
+      appv.style.transition = "none"; appv.style.transform = zoomFrom(id); appv.classList.add("zoom");
+      appv.getBoundingClientRect();
+      appv.style.transition = ""; appv.style.transform = ""; appv.classList.remove("zoom");
+    }
+    home.classList.add("away");
+    $(".back2").focus({ preventScroll: true });
+  };
+  const hide = animate => {
+    const id = cur; cur = null; if (appv.hidden) return;
+    home.classList.remove("away");
+    if (animate && !reduce && id) {
+      appv.style.transform = zoomFrom(id); appv.classList.add("zoom");
+      setTimeout(() => { if (!cur) { appv.hidden = true; appv.style.transform = ""; appv.classList.remove("zoom"); } }, 330);
+    } else appv.hidden = true;
+    const b = id && root.querySelector(`[data-app="${id}"]`); if (b) b.focus({ preventScroll: true });
+  };
+  root.querySelectorAll("[data-app]").forEach(b => b.addEventListener("click", () => {
+    if (!isPhone()) return;
+    history.pushState({ phoneApp: b.dataset.app }, ""); show(b.dataset.app, true);
+  }));
+  $(".back2").addEventListener("click", () => { if (history.state && history.state.phoneApp) history.back(); else hide(true); });
+  addEventListener("popstate", () => { const s = history.state && history.state.phoneApp; if (s) show(s, false); else hide(true); });
+  if (history.state && history.state.phoneApp) show(history.state.phoneApp, false);
+
+  // lock screen: once per visit, slide to unlock
+  let seen = false; try { seen = sessionStorage.getItem("phone-unlocked") === "1"; } catch (e) {}
+  const unlock = () => {
+    root.classList.remove("locked"); lock.classList.add("open");
+    try { sessionStorage.setItem("phone-unlocked", "1"); } catch (e) {}
+    setTimeout(() => { lock.hidden = true; }, reduce ? 0 : 460);
+  };
+  if (!seen && !cur) { lock.hidden = false; root.classList.add("locked"); }
+  const knob = $(".knob"), track = $(".slider"), stext = $(".stext");
+  let drag = null;
+  const maxX = () => track.clientWidth - knob.offsetWidth - 6;
+  const setX = x => { knob.style.transform = `translateX(${x}px)`; stext.style.opacity = Math.max(0, 1 - x / (maxX() * .6)); };
+  knob.addEventListener("pointerdown", e => { knob.setPointerCapture(e.pointerId); drag = { x0: e.clientX, x: 0 }; knob.style.transition = "none"; });
+  knob.addEventListener("pointermove", e => { if (!drag) return; drag.x = Math.max(0, Math.min(maxX(), e.clientX - drag.x0)); setX(drag.x); });
+  const release = () => {
+    if (!drag) return; const done = drag.x > maxX() * .85; drag = null;
+    if (done) { setX(maxX()); unlock(); return; }
+    knob.style.transition = "transform .25s"; setX(0); stext.style.transition = "opacity .25s";
+  };
+  knob.addEventListener("pointerup", release); knob.addEventListener("pointercancel", release);
+  knob.addEventListener("click", e => { if (e.detail === 0) unlock(); }); // keyboard: Enter or Space unlocks
 })();
 </script>
 </body>
