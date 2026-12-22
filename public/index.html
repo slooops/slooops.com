@@ -169,99 +169,119 @@
   }
 </style>
 <style>
-  /* ---------- phone: on phones the site is a phone (the computer keeps its desktop) ---------- */
+  /* ---------- phone: on phones the site is a classic glossy phone (the computer keeps its desktop) ---------- */
   #phone { display:none; }
   @media (max-width: 760px) {
     .js body { overflow:hidden; background:#000; }
     .js .menubar, .js .icons, .js #desk, .js .hint, .js #splash { display:none !important; }
     .js #phone { display:block; }
   }
-  #phone { position:fixed; inset:0; overflow:hidden; color:#fff; font:13px/1.35 "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing:antialiased; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; z-index:3000; background:#000; }
-  #phone button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+  #phone { position:fixed; inset:0; overflow:hidden; z-index:3000; background:radial-gradient(120% 80% at 50% 30%, #23262b, #050506 70%); font:13px/1.35 "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing:antialiased; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
+  #phone button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; padding:0; }
   #phone a { color:inherit; text-decoration:none; }
+  /* the phone itself, drawn at 376 x 724 and scaled to fit */
+  .device { position:absolute; left:50%; top:50%; width:376px; height:724px; transform:translate(-50%, -50%) scale(var(--k, 1)); border-radius:58px;
+    background:linear-gradient(145deg, #2c2f33, #050506 38%, #111214 70%, #303338);
+    box-shadow:0 0 0 2px #50565d, 0 0 0 5px #c9d0d6, 0 0 0 6px #f4f7f9, 0 0 0 8px #8c939a, 0 0 0 9px #3b3f44, 0 24px 50px rgba(0,0,0,.7), inset 0 1px 1px rgba(255,255,255,.25); }
+  .device::before { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; background:linear-gradient(115deg, rgba(255,255,255,.13) 0 26%, transparent 26.2%); }
+  .ear { position:absolute; left:50%; top:56px; width:62px; height:9px; margin-left:-31px; border-radius:6px; background:linear-gradient(#0d0e10, #3d4247); box-shadow:inset 0 1px 2px #000, 0 1px 0 rgba(255,255,255,.12); }
+  .sleep { position:absolute; right:58px; top:-11px; width:46px; height:5px; border-radius:3px 3px 0 0; background:linear-gradient(#e6eaee, #8f969d); }
+  .screen { position:absolute; left:28px; top:120px; width:320px; height:480px; overflow:hidden; background:#000; color:#fff; box-shadow:0 0 0 2px #000, 0 0 0 3px #2a2d31; }
+  .hbtn { position:absolute; left:50%; top:622px; width:68px; height:68px; margin-left:-34px; border-radius:50%; display:grid; place-items:center;
+    background:radial-gradient(circle at 50% 30%, #3a3e43, #0b0c0d 70%); box-shadow:inset 0 2px 3px rgba(0,0,0,.9), inset 0 -1px 1px rgba(255,255,255,.18), 0 0 0 1px #000; }
+  .hbtn::after { content:""; width:18px; height:18px; border-radius:5px; border:2px solid rgba(255,255,255,.55); }
+  .hbtn:active { background:radial-gradient(circle at 50% 40%, #2a2d31, #050506 70%); }
+  .hbtn:focus-visible, .sleep:focus-visible { outline:2px solid #8ab4ff; outline-offset:3px; }
   /* status bar */
-  .sbar2 { position:absolute; top:0; left:0; right:0; height:20px; z-index:50; display:flex; align-items:center; justify-content:space-between; padding:0 6px; font-weight:700; font-size:12px; background:linear-gradient(rgba(40,40,40,.85), rgba(0,0,0,.85)); text-shadow:0 -1px 0 #000; }
-  .sbar2 .sig { display:flex; align-items:center; gap:4px; min-width:90px; }
-  .sbar2 .sig svg, .sbar2 .bat svg { display:block; }
-  .sbar2 .bat { min-width:90px; display:flex; justify-content:flex-end; }
+  .sbar2 { position:absolute; top:0; left:0; right:0; height:20px; z-index:50; display:flex; align-items:center; justify-content:space-between; padding:0 5px; font-weight:700; font-size:12px; background:linear-gradient(rgba(60,60,60,.9), rgba(0,0,0,.92)); text-shadow:0 -1px 0 #000; }
+  .sbar2 .sig, .sbar2 .bat { display:flex; align-items:center; gap:4px; min-width:80px; }
+  .sbar2 .bat { justify-content:flex-end; }
+  .sbar2 svg { display:block; }
   .sbar2 .lockg { display:none; }
-  #phone.locked .sbar2 .time { display:none; }
-  #phone.locked .sbar2 .lockg { display:block; }
+  .screen.locked .sbar2 .time { display:none; }
+  .screen.locked .sbar2 .lockg { display:block; }
   /* lock screen */
-  .lock { position:absolute; inset:0; z-index:40; background:#111 url(assets/img/jacksloop.png) center 40% / cover no-repeat; transition:opacity .45s; }
-  .lock .ltop, .lock .lbot { position:absolute; left:0; right:0; background:linear-gradient(rgba(70,70,70,.72), rgba(25,25,25,.78) 50%, rgba(0,0,0,.82) 50%, rgba(0,0,0,.78)); border-color:rgba(255,255,255,.18); border-style:solid; border-width:0; transition:transform .45s ease-in; }
-  .lock .ltop { top:20px; height:96px; border-bottom-width:1px; text-align:center; padding-top:2px; }
-  .lock .lbot { bottom:0; height:96px; border-top-width:1px; display:grid; place-items:center; padding-bottom:env(safe-area-inset-bottom); }
-  .lclock { font-size:64px; font-weight:200; line-height:1.05; letter-spacing:-1px; }
+  .lock { position:absolute; inset:0; z-index:40; background:#111 url(assets/img/jacksloop.png) center 45% / cover no-repeat; transition:opacity .45s; }
+  .lock[hidden] { display:none; }
+  .lock .ltop, .lock .lbot { position:absolute; left:0; right:0; background:linear-gradient(rgba(80,80,80,.7), rgba(30,30,30,.76) 50%, rgba(0,0,0,.82) 50%, rgba(0,0,0,.78)); border-color:rgba(255,255,255,.2); border-style:solid; border-width:0; transition:transform .45s ease-in; }
+  .lock .ltop { top:20px; height:96px; border-bottom-width:1px; text-align:center; }
+  .lock .lbot { bottom:0; height:96px; border-top-width:1px; display:grid; place-items:center; }
+  .lclock { font-size:64px; font-weight:200; line-height:1.08; letter-spacing:-1px; }
   .ldate { font-size:15px; font-weight:600; }
-  .slider { position:relative; width:calc(100% - 40px); max-width:300px; height:48px; border-radius:12px; background:rgba(0,0,0,.55); border:1px solid rgba(255,255,255,.18); box-shadow:inset 0 1px 3px #000; }
-  .slider .knob { position:absolute; left:3px; top:3px; width:62px; height:40px; border-radius:9px; background:linear-gradient(#fdfdfd, #d9d9d9 50%, #c4c4c4 50%, #e9e9e9); box-shadow:0 1px 2px rgba(0,0,0,.6); display:grid; place-items:center; touch-action:none; z-index:2; }
-  .slider .knob svg { width:30px; height:22px; }
+  .slider { position:relative; width:280px; height:50px; border-radius:12px; background:rgba(0,0,0,.55); border:1px solid rgba(255,255,255,.2); box-shadow:inset 0 1px 3px #000; }
+  .slider .knob { position:absolute; left:3px; top:3px; width:64px; height:42px; border-radius:9px; background:linear-gradient(#fdfdfd, #dadada 50%, #c3c3c3 50%, #ececec); box-shadow:0 1px 2px rgba(0,0,0,.6); display:grid; place-items:center; touch-action:none; z-index:2; }
+  .slider .knob svg { width:32px; height:24px; }
   .slider .knob:focus-visible { outline:2px solid #8ab4ff; outline-offset:2px; }
-  .slider .stext { position:absolute; inset:0; padding-left:62px; display:grid; place-items:center; font-size:20px; letter-spacing:.2px;
+  .slider .stext { position:absolute; inset:0; padding-left:64px; display:grid; place-items:center; font-size:20px;
     color:transparent; background:linear-gradient(90deg, #6f6f6f 0 40%, #fff 50%, #6f6f6f 60% 100%) 0 0 / 300% 100%; -webkit-background-clip:text; background-clip:text; animation:shine 2.6s linear infinite; }
   @keyframes shine { from { background-position:100% 0; } to { background-position:0 0; } }
   .lock.open { opacity:0; pointer-events:none; }
   .lock.open .ltop { transform:translateY(-120%); }
   .lock.open .lbot { transform:translateY(120%); }
   /* home screen */
-  .home { position:absolute; inset:0; padding:30px 0 0; transition:transform .32s ease-in, opacity .32s; }
+  .home { position:absolute; inset:0; padding-top:20px; transition:transform .32s ease-in, opacity .32s; }
   .home.away { transform:scale(1.35); opacity:0; }
-  .grid { list-style:none; display:grid; grid-template-columns:repeat(4, 1fr); row-gap:14px; padding:4px 6px 110px; max-height:100%; overflow:auto; }
-  .app-i { display:flex; flex-direction:column; align-items:center; gap:5px; width:100%; }
-  .ic { position:relative; width:57px; height:57px; border-radius:12px; overflow:hidden; box-shadow:0 2px 3px rgba(0,0,0,.55); display:grid; place-items:center; flex:none; }
-  .ic::after { content:""; position:absolute; inset:0; border-radius:inherit; background:radial-gradient(130% 90% at 50% -36%, rgba(255,255,255,.72) 0%, rgba(255,255,255,.22) 69%, transparent 70%); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); pointer-events:none; }
+  .home.wp-photo { background:#000; }
+  .home.wp-photo::before { content:""; position:absolute; inset:-12px; background:url(assets/img/jacksloop.png) center 40% / cover no-repeat; filter:blur(7px) brightness(.55) saturate(1.2); }
+  .grid { position:relative; list-style:none; display:grid; grid-template-columns:repeat(4, 76px); justify-content:center; row-gap:12px; padding:10px 4px 0; }
+  .app-i { display:flex; flex-direction:column; align-items:center; gap:4px; width:76px; }
+  .ic { position:relative; width:57px; height:57px; border-radius:11px; overflow:hidden; display:grid; place-items:center; flex:none;
+    box-shadow:0 2px 3px rgba(0,0,0,.6), inset 0 0 0 1px rgba(0,0,0,.25); }
+  .ic::before { content:""; position:absolute; inset:0; background:radial-gradient(90% 70% at 50% 100%, rgba(255,255,255,.22), transparent 70%); pointer-events:none; }
+  .ic::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+    background:radial-gradient(150% 95% at 50% -48%, rgba(255,255,255,.85) 0%, rgba(255,255,255,.42) 66%, rgba(255,255,255,.08) 69.6%, transparent 70%);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.6), inset 0 -2px 3px rgba(0,0,0,.2); }
   .ic img { width:100%; height:100%; object-fit:cover; display:block; }
-  .ic img.raw { width:112%; height:112%; }
-  .ic svg { width:46px; height:46px; display:block; }
+  .ic img.raw { width:114%; height:114%; }
+  .ic svg { position:relative; width:48px; height:48px; display:block; filter:drop-shadow(0 1px 1px rgba(0,0,0,.35)); }
   .lbl { font-size:11px; font-weight:700; text-shadow:0 1px 2px #000, 0 0 1px #000; white-space:nowrap; max-width:76px; overflow:hidden; text-overflow:ellipsis; }
-  .app-i:active .ic { filter:brightness(.6); }
+  .app-i:active .ic { filter:brightness(.55); }
   .app-i:focus-visible { outline:none; }
   .app-i:focus-visible .ic { outline:2px solid #fff; outline-offset:2px; }
-  .dock { position:absolute; left:0; right:0; bottom:0; height:calc(92px + env(safe-area-inset-bottom)); padding-bottom:env(safe-area-inset-bottom); display:grid; grid-template-columns:repeat(4, 1fr); align-items:center;
-    background:linear-gradient(rgba(255,255,255,.42), rgba(255,255,255,.16) 50%, rgba(0,0,0,.18) 50%, rgba(0,0,0,.42)); border-top:1px solid rgba(255,255,255,.55); box-shadow:0 -1px 0 rgba(0,0,0,.5); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); }
+  .dock { position:absolute; left:0; right:0; bottom:0; height:92px; display:grid; grid-template-columns:repeat(4, 76px); justify-content:center; align-items:center; padding-bottom:4px;
+    background:linear-gradient(rgba(255,255,255,.55), rgba(220,226,232,.32) 46%, rgba(120,128,138,.42) 46%, rgba(40,44,50,.7)); border-top:1px solid rgba(255,255,255,.7); box-shadow:0 -1px 0 rgba(0,0,0,.6); }
+  .dock .lbl { text-shadow:0 1px 1px #000; }
   /* app screens */
   .appv { position:absolute; left:0; right:0; top:20px; bottom:0; z-index:30; display:flex; flex-direction:column; background:#c5ccd4; color:#000; transform-origin:50% 50%; transition:transform .32s ease-out, opacity .32s; }
   .appv[hidden] { display:none; }
   .appv.zoom { opacity:0; }
   .nav { position:relative; flex:none; height:44px; display:flex; align-items:center; justify-content:center; background:linear-gradient(#b0bccd, #889bb3 50%, #8195af 50%, #6d84a2); border-bottom:1px solid #2d3642; box-shadow:inset 0 1px 0 rgba(255,255,255,.45); }
-  .nav h2 { font-size:19px; font-weight:700; color:#fff; text-shadow:0 -1px 0 rgba(0,0,0,.5); max-width:calc(100% - 170px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .nav h2 { font-size:19px; font-weight:700; color:#fff; text-shadow:0 -1px 0 rgba(0,0,0,.5); max-width:180px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .nav .back2 { position:absolute; left:6px; top:7px; height:30px; padding:0 10px 0 17px; font-size:12px; font-weight:700; color:#fff; text-shadow:0 -1px 0 rgba(0,0,0,.45);
     background:linear-gradient(#8a9cb5, #5b7393 50%, #4d6788 50%, #3f5c80); clip-path:polygon(13px 0, 100% 0, 100% 100%, 13px 100%, 0 50%); border-radius:0 5px 5px 0; }
   .nav .back2:active { filter:brightness(.75); }
-  .nav .back2::after { content:""; position:absolute; inset:-7px; }
-  .scr { flex:1; min-height:0; overflow:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; padding:10px 10px calc(24px + env(safe-area-inset-bottom)); -webkit-user-select:text; user-select:text;
+  .scr { flex:1; min-height:0; overflow:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; padding:10px 10px 20px; -webkit-user-select:text; user-select:text;
     background:repeating-linear-gradient(90deg, #c5ccd4 0 5px, #cbd2d8 5px 7px); }
-  .card { background:#fff; border:1px solid #a9abae; border-radius:10px; padding:14px; font-size:15px; line-height:1.4; }
+  .card { background:#fff; border:1px solid #a9abae; border-radius:10px; padding:12px; font-size:14px; line-height:1.4; }
   .card + .card { margin-top:12px; }
   .card .phead { display:flex; gap:12px; align-items:center; margin-bottom:10px; }
   .card .picon { width:57px; height:57px; flex:none; display:grid; place-items:center; }
-  .card .picon img { width:57px; height:57px; border-radius:12px; }
+  .card .picon img { width:57px; height:57px; border-radius:11px; }
   .card .picon svg { width:40px; height:48px; }
-  .card h3 { font-size:20px; font-weight:700; line-height:1.15; }
-  .card .meta { color:#6d6d72; font-size:13px; }
+  .card h3 { font-size:19px; font-weight:700; line-height:1.15; }
+  .card .meta { color:#6d6d72; font-size:12px; }
   .card > p, .card > div > p { margin-bottom:10px; }
   .card .btns { display:flex; flex-direction:column; gap:8px; margin-top:12px; }
-  .card .pbtn { display:block; text-align:center; padding:11px 12px; border:1px solid #8e96a2; border-radius:9px; font-weight:700; font-size:16px; color:#2f4f86; background:linear-gradient(#fff, #edf0f3 50%, #e0e4e9 50%, #f1f3f5); box-shadow:0 1px 0 rgba(255,255,255,.8); white-space:normal; }
+  .card .pbtn { display:block; text-align:center; padding:10px; border:1px solid #8e96a2; border-radius:9px; font-weight:700; font-size:15px; color:#2f4f86; background:linear-gradient(#fff, #edf0f3 50%, #e0e4e9 50%, #f1f3f5); white-space:normal; }
   .card .pbtn.def { color:#fff; border-color:#284d8c; text-shadow:0 -1px 0 rgba(0,0,0,.35); background:linear-gradient(#86adeb, #4a7fdb 50%, #3367cf 50%, #5389e0); }
   .card .pbtn:active { filter:brightness(.8); }
   .card .locked { color:#6d6d72; text-align:center; }
-  .card img.me { display:block; width:120px; height:120px; object-fit:cover; border-radius:10px; border:1px solid #a9abae; margin:0 auto 12px; }
+  .card img.me { display:block; width:110px; height:110px; object-fit:cover; border-radius:10px; border:1px solid #a9abae; margin:0 auto 12px; }
   .card.aboutc h3 { text-align:center; }
-  .card .covs { list-style:none; display:grid; grid-template-columns:repeat(auto-fill, minmax(96px, 1fr)); gap:14px 10px; }
+  .card .covs { list-style:none; display:grid; grid-template-columns:repeat(3, 1fr); gap:12px 8px; }
   .card .cov { display:flex; flex-direction:column; align-items:center; text-align:center; }
-  .card .cov img { width:84px; height:112px; object-fit:cover; border:1px solid #999; box-shadow:0 2px 3px rgba(0,0,0,.35); background:#eee; }
-  .card .cn { margin-top:6px; font-weight:700; font-size:12px; line-height:1.2; }
-  .card .ck { font-size:11px; color:#6d6d72; line-height:1.2; }
+  .card .cov img { width:76px; height:101px; object-fit:cover; border:1px solid #999; box-shadow:0 2px 3px rgba(0,0,0,.35); background:#eee; }
+  .card .cn { margin-top:5px; font-weight:700; font-size:11px; line-height:1.2; }
+  .card .ck { font-size:10px; color:#6d6d72; line-height:1.2; }
   .glist { list-style:none; background:#fff; border:1px solid #a9abae; border-radius:10px; overflow:hidden; }
   .glist li + li { border-top:1px solid #d9d9de; }
-  .glist button { display:flex; align-items:center; gap:12px; width:100%; padding:9px 12px; font-size:16px; font-weight:700; text-align:left; color:#000 !important; }
-  .glist button:active { background:linear-gradient(#058cf5, #015fe6); color:#fff !important; }
-  .glist i { width:44px; height:30px; border:1px solid #888; border-radius:4px; flex:none; }
+  .glist button { display:flex !important; align-items:center; gap:12px; width:100%; padding:8px 12px !important; font-size:16px; font-weight:700; text-align:left; color:#000 !important; }
+  .glist button:active { background:linear-gradient(#058cf5, #015fe6) !important; color:#fff !important; }
+  .glist i { width:40px; height:28px; border:1px solid #888; border-radius:4px; flex:none; }
+  .glist i.wp-photo { background:url(assets/img/jacksloop.png) center / cover; }
   .glist .chk { margin-left:auto; color:#3a5b9b; font-size:18px; visibility:hidden; }
   .glist [aria-pressed="true"] .chk { visibility:visible; }
   .ghead { font-size:16px; font-weight:700; color:#4c566c; text-shadow:0 1px 0 #fff; margin:6px 8px 8px; }
-  .gnote { font-size:13px; color:#4c566c; text-shadow:0 1px 0 #fff; margin:10px 8px; text-align:center; }
   @media (prefers-reduced-motion: reduce) {
     .home, .appv, .lock, .lock .ltop, .lock .lbot { transition:none; }
     .slider .stext { animation:none; color:#bbb; background:none; }
@@ -712,7 +732,7 @@
 })();
 </script>
 <script>
-// ---------- phone: on phones the site is a phone, built from the same windows the desktop uses ----------
+// ---------- phone: on phones the site is a classic glossy phone, built from the same windows the desktop uses ----------
 (() => {
   const root = document.getElementById("phone"); if (!root) return;
   const isPhone = () => matchMedia("(max-width: 760px)").matches;
@@ -765,15 +785,20 @@
   const bat = svg(`<rect x=".5" y=".5" width="22" height="11" rx="2" fill="none" stroke="#fff"/><rect x="2" y="2" width="19" height="8" rx="1" fill="#fff"/><rect x="23" y="3.5" width="2" height="5" fill="#fff"/>`, "0 0 26 12");
   const lockG = svg(`<path d="M3 6V4a3 3 0 0 1 6 0v2" fill="none" stroke="#fff" stroke-width="1.6"/><rect x="1.5" y="6" width="9" height="7" rx="1" fill="#fff"/>`, "0 0 12 14");
   const arrow = svg(`<path d="M3 8.5h13V3l11 8-11 8v-5.5H3z" fill="#8f8f8f" stroke="#6b6b6b" stroke-width="1"/>`, "0 0 30 22");
-  root.innerHTML = `
+  root.innerHTML = `<div class="device"><button class="sleep" aria-label="Sleep"></button><span class="ear"></span><div class="screen">
     <div class="sbar2"><span class="sig">${bars.replace("<svg", '<svg width="20" height="12"')}<span>slooops</span></span><span class="time"></span><span class="lockg">${lockG.replace("<svg", '<svg width="12" height="14"')}</span><span class="bat">${bat.replace("<svg", '<svg width="26" height="12"')}</span></div>
     <div class="home"><ul class="grid" aria-label="Apps">${APPS.map(([id, n, , img, raw]) => `<li><button class="app-i" data-app="${id}">${icon(id, img, raw)}<span class="lbl">${n}</span></button></li>`).join("")}</ul>
       <nav class="dock" aria-label="Dock">${DOCK.map(([n, k, href]) => `<a class="app-i" href="${href}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${icon(k)}<span class="lbl">${n}</span></a>`).join("")}</nav></div>
     <section class="appv" hidden aria-live="polite"><div class="nav"><button class="back2">Home</button><h2></h2></div><div class="scr"></div></section>
     <div class="lock" role="region" aria-label="Lock screen" hidden><div class="ltop"><div class="lclock"></div><div class="ldate"></div></div>
-      <div class="lbot"><div class="slider"><button class="knob" aria-label="Slide to unlock">${arrow}</button><span class="stext" aria-hidden="true">slide to unlock</span></div></div></div>`;
+      <div class="lbot"><div class="slider"><button class="knob" aria-label="Slide to unlock">${arrow}</button><span class="stext" aria-hidden="true">slide to unlock</span></div></div></div>
+    </div><button class="hbtn" aria-label="Home"></button></div>`;
   const $ = s => root.querySelector(s);
-  const home = $(".home"), appv = $(".appv"), scr = $(".scr"), title = $(".nav h2"), lock = $(".lock");
+  const home = $(".home"), appv = $(".appv"), scr = $(".scr"), title = $(".nav h2"), lock = $(".lock"), screen = $(".screen"), device = $(".device");
+  // scale the drawn phone to fit the screen it's on
+  let k = 1;
+  const fit = () => { k = Math.min((innerWidth - 20) / 386, (innerHeight - 20) / 734, 1.6); device.style.setProperty("--k", k); };
+  fit(); addEventListener("resize", fit);
 
   // clock: Jack's time, like the menu bar on the computer
   const tick = () => {
@@ -785,19 +810,20 @@
   tick(); setInterval(tick, 10000);
 
   // wallpaper: the same desktop patterns, picked in Settings
-  const PATS = ["tiles", "dither", "weave", "dots", "checker", "bricks", "blueprint", "hearts", "stripes", "sunset", "night", "plain"];
-  let wall = "night"; try { wall = localStorage.getItem("phone-pat") || "night"; } catch (e) {}
-  if (!PATS.includes(wall)) wall = "night";
-  const setWall = p => { PATS.forEach(x => home.classList.remove("pat-" + x)); home.classList.add("pat-" + p); wall = p; };
+  const PATS = ["photo", "tiles", "dither", "weave", "dots", "checker", "bricks", "blueprint", "hearts", "stripes", "sunset", "night", "plain"];
+  const cls = p => (p === "photo" ? "wp-" : "pat-") + p;
+  let wall = "photo"; try { wall = localStorage.getItem("phone-wall") || "photo"; } catch (e) {}
+  if (!PATS.includes(wall)) wall = "photo";
+  const setWall = p => { PATS.forEach(x => home.classList.remove(cls(x))); home.classList.add(cls(p)); wall = p; };
   setWall(wall);
 
   // app screens are built from the desktop's own windows, so the content stays in one place
   const fill = id => {
     scr.textContent = "";
     if (id === "settings") {
-      scr.innerHTML = `<p class="ghead">Wallpaper</p><ul class="glist">${PATS.map(p => `<li><button data-pat="${p}" aria-pressed="${p === wall}"><i class="pat-${p}"></i>${p[0].toUpperCase() + p.slice(1)}<span class="chk">✓</span></button></li>`).join("")}</ul><p class="gnote">The same patterns as the desktop on a computer.</p>`;
+      scr.innerHTML = `<p class="ghead">Wallpaper</p><ul class="glist">${PATS.map(p => `<li><button data-pat="${p}" aria-pressed="${p === wall}"><i class="${cls(p)}"></i>${p[0].toUpperCase() + p.slice(1)}<span class="chk">✓</span></button></li>`).join("")}</ul>`;
       scr.querySelectorAll("[data-pat]").forEach(b => b.addEventListener("click", () => {
-        setWall(b.dataset.pat); try { localStorage.setItem("phone-pat", wall); } catch (e) {}
+        setWall(b.dataset.pat); try { localStorage.setItem("phone-wall", wall); } catch (e) {}
         scr.querySelectorAll("[data-pat]").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
       }));
       return;
@@ -821,7 +847,7 @@
   const zoomFrom = id => {
     const r = iconRect(id), a = appv.getBoundingClientRect();
     if (!r || !a.width) return "scale(.2)";
-    return `translate(${r.left + r.width / 2 - (a.left + a.width / 2)}px, ${r.top + r.height / 2 - (a.top + a.height / 2)}px) scale(${r.width / a.width}, ${r.height / a.height})`;
+    return `translate(${(r.left + r.width / 2 - (a.left + a.width / 2)) / k}px, ${(r.top + r.height / 2 - (a.top + a.height / 2)) / k}px) scale(${r.width / a.width}, ${r.height / a.height})`;
   };
   let cur = null;
   const show = (id, animate) => {
@@ -857,17 +883,20 @@
   // lock screen: once per visit, slide to unlock
   let seen = false; try { seen = sessionStorage.getItem("phone-unlocked") === "1"; } catch (e) {}
   const unlock = () => {
-    root.classList.remove("locked"); lock.classList.add("open");
+    screen.classList.remove("locked"); lock.classList.add("open");
     try { sessionStorage.setItem("phone-unlocked", "1"); } catch (e) {}
     setTimeout(() => { lock.hidden = true; }, reduce ? 0 : 460);
   };
-  if (!seen && !cur) { lock.hidden = false; root.classList.add("locked"); }
+  const relock = () => {
+    knob.style.transition = "none"; setX(0); lock.classList.remove("open"); lock.hidden = false; screen.classList.add("locked");
+  };
   const knob = $(".knob"), track = $(".slider"), stext = $(".stext");
   let drag = null;
   const maxX = () => track.clientWidth - knob.offsetWidth - 6;
   const setX = x => { knob.style.transform = `translateX(${x}px)`; stext.style.opacity = Math.max(0, 1 - x / (maxX() * .6)); };
+  if (!seen && !cur) relock();
   knob.addEventListener("pointerdown", e => { knob.setPointerCapture(e.pointerId); drag = { x0: e.clientX, x: 0 }; knob.style.transition = "none"; });
-  knob.addEventListener("pointermove", e => { if (!drag) return; drag.x = Math.max(0, Math.min(maxX(), e.clientX - drag.x0)); setX(drag.x); });
+  knob.addEventListener("pointermove", e => { if (!drag) return; drag.x = Math.max(0, Math.min(maxX(), (e.clientX - drag.x0) / k)); setX(drag.x); });
   const release = () => {
     if (!drag) return; const done = drag.x > maxX() * .85; drag = null;
     if (done) { setX(maxX()); unlock(); return; }
@@ -875,6 +904,9 @@
   };
   knob.addEventListener("pointerup", release); knob.addEventListener("pointercancel", release);
   knob.addEventListener("click", e => { if (e.detail === 0) unlock(); }); // keyboard: Enter or Space unlocks
+  // the hardware buttons: Home closes the open app, Sleep locks the phone
+  $(".hbtn").addEventListener("click", () => { if (!lock.hidden || appv.hidden) return; if (st()) history.back(); else hide(true); });
+  $(".sleep").addEventListener("click", () => { if (lock.hidden) relock(); });
 })();
 </script>
 </body>
